@@ -35,12 +35,13 @@
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id={{ site.metaPixelId }}&ev=PageView&noscript=1" alt=""></noscript>
 {%- endif %}
 </head>
-<body>
+<body{% if not hideStickyCta %} class="has-sticky-cta"{% endif %}>
 {% include "partials/header.njk" %}
 <main id="main">
 {{ content | safe }}
 </main>
 {% include "partials/footer.njk" %}
+{% if not hideStickyCta %}{% include "partials/sticky-cta.njk" %}{% endif %}
 <script src="/assets/js/main.js?v={{ buildTime }}" defer></script>
 </body>
 </html>

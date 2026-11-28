@@ -131,6 +131,8 @@ p { margin: 0 0 1em; }
   }
   .nav.is-open { display: flex; }
   .nav a:not(.btn) { padding: 16px 0; border-bottom: 1px solid var(--mist); font-size: 1.1rem; }
+  .site-header--transparent .nav.is-open a:not(.btn) { color: var(--ink); }
+  .site-header--transparent .nav.is-open a:not(.btn):hover, .site-header--transparent .nav.is-open a[aria-current="page"] { color: var(--cobalt); }
   .nav .btn { margin-top: 18px; padding: 16px; }
   .nav-item.has-dropdown { position: static; }
   .nav-item .dropdown { position: static; display: flex; box-shadow: none; border: 0; padding: 0 0 0 16px; background: transparent; }
@@ -145,6 +147,28 @@ p { margin: 0 0 1em; }
 .hero .lede { margin-bottom: 36px; color: #AEB9CC; max-width: 34em; }
 .hero-note { margin-top: 20px; font-size: .92rem; color: #8B97AC; }
 @media (max-width: 960px) { .hero .wrap { grid-template-columns: 1fr; } }
+
+/* Hero — embedded compact lead-capture form + trust bullets + resized mockup strip */
+.hero-trust { list-style: none; padding: 0; margin: 28px 0 0; max-width: 34em; }
+.hero-trust li { padding: 11px 0 11px 30px; position: relative; font-size: .95rem; color: #C7D0E0; border-top: 1px solid rgba(255,255,255,.14); }
+.hero-trust li::before { content: ""; position: absolute; left: 2px; top: 19px; width: 12px; height: 7px; border-left: 2.5px solid var(--mint); border-bottom: 2.5px solid var(--mint); transform: rotate(-45deg); }
+.hero-form-wrap h2 { color: #fff; font-size: 1.4rem; margin-bottom: 8px; }
+.hero-form-wrap > p { color: #AEB9CC; margin-bottom: 20px; font-size: .95rem; }
+.hero-trust-note { margin-top: 14px; font-size: .82rem; color: #8B97AC; text-align: center; }
+.hero-visual-strip { grid-column: 1 / -1; margin: 56px auto 0; max-width: 640px; }
+.hero-visual-strip img { width: 100%; height: auto; display: block; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+.hero-visual-strip figcaption { margin-top: 12px; text-align: center; font-size: .85rem; color: #8B97AC; }
+@media (max-width: 960px) { .hero-visual-strip { margin-top: 40px; } }
+
+/* Sticky mobile CTA bar */
+.sticky-cta { display: none; }
+@media (max-width: 760px) {
+  body.has-sticky-cta { padding-bottom: 72px; }
+  .sticky-cta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgba(8,15,30,.12); padding: 10px 12px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); gap: 10px; }
+  .sticky-cta__call, .sticky-cta__preview { flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; font: 700 .9rem var(--body); border-radius: var(--radius-sm); padding: 13px 10px; text-align: center; }
+  .sticky-cta__call { background: var(--mist); color: var(--ink); }
+  .sticky-cta__preview { background: var(--cobalt); color: #fff; }
+}
 
 /* Before/after slider — the signature element */
 .ba { position: relative; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgba(16,33,63,.45); background: #fff; aspect-ratio: 1 / 0.92; user-select: none; touch-action: pan-y; }
@@ -534,9 +558,11 @@ body.ba-lock { overflow: hidden; }
 .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5) var(--space-4); }
 .work-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .work-card:last-child:nth-child(odd) .work-frame { max-width: 640px; margin: 0 auto; }
-.work-frame { border-radius: var(--radius-xl); overflow: hidden; margin-bottom: var(--space-3); box-shadow: var(--shadow-lg); }
+.work-frame { position: relative; border-radius: var(--radius-xl); overflow: hidden; margin-bottom: var(--space-3); box-shadow: var(--shadow-lg); }
 .work-frame img { width: 100%; height: auto; display: block; transition: transform .4s ease; }
 .work-card:hover .work-frame img { transform: scale(1.03); }
+.work-frame .work-accent { position: absolute; width: 42%; right: 16px; bottom: 16px; border-radius: 10px; border: 3px solid #fff; box-shadow: 0 10px 24px rgba(8,15,30,.35); transition: transform .4s ease; }
+.work-card:hover .work-frame .work-accent { transform: scale(1.03); }
 .work-meta h3 { color: #fff; font-size: 1.3rem; margin-bottom: 6px; }
 .work-industry { color: var(--green); font-size: .85rem; font-weight: 600; margin: 0 0 10px; }
 .work-meta p:not(.work-industry) { color: #AEB9CC; margin-bottom: 10px; }

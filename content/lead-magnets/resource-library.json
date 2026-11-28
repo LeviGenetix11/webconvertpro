@@ -1,0 +1,420 @@
+{
+  "_note": "Structured inventory for the WebConvertPro lead-magnet library, matching the CRM integration fields requested for crm.webconvertpro.com. That CRM does not exist yet / is not accessible to this project, so nothing here is wired to a live integration — this is the data to import once it is. fulfillment values: 'instant_download' (no CRM needed to deliver), 'personalized_manual' (a person reviews and writes the report), 'interactive_tool' (no delivery step, the tool is the resource).",
+  "resources": [
+    {
+      "id": "WCP-01",
+      "title": "The Contractor's Digital Growth Playbook",
+      "slug": "contractor-growth-playbook",
+      "category": "01-Guides",
+      "audience": "Any home improvement business owner wanting a full picture of their online presence",
+      "related_service": "web-design, google-business-profile, branding, social-media",
+      "landing_page": "/resources/contractor-growth-playbook/",
+      "associated_tool": null,
+      "pdf_filename": "contractor-growth-playbook.pdf",
+      "cover_image": "contractor-growth-playbook-cover.jpg",
+      "fulfillment": "instant_download",
+      "crm_lead_tag": "growth_playbook_lead",
+      "follow_up_sequence": "educational_resource_sequence",
+      "headline": "Discover what could be holding back your business online.",
+      "supporting_headline": "A practical guide to building a stronger online presence and winning more home improvement customers — website, local SEO, branding, social and a 30-day action plan.",
+      "benefits": [
+        "26 short, practical sections across five parts",
+        "Written specifically for home improvement trades, not generic marketing advice",
+        "No guaranteed rankings, enquiries or revenue — just what you control",
+        "A 30-day action plan and one-page checklist to work from"
+      ],
+      "meta_title": "Free Guide: The Contractor's Digital Growth Playbook | WebConvertPro",
+      "meta_description": "A free, practical guide to building a stronger online presence and winning more home improvement customers.",
+      "social_description": "A free, no-fluff guide to website, local SEO and branding for contractors — written for busy owners, not marketers.",
+      "confirmation_message": "Here's your guide. Download it below, or bookmark this page to come back to it later.",
+      "delivery_email_subject": "Your Contractor's Digital Growth Playbook",
+      "delivery_email_body": "Thanks for requesting the guide. Download it here: webconvertpro.com/assets/downloads/contractor-growth-playbook.pdf. It covers your website, local SEO, branding and a 30-day action plan — skim it in 20 minutes or work through it over a month.",
+      "social_captions": [
+        "Most contractor websites lose jobs to preventable problems, not bad craftsmanship. We wrote down the 11 most common ones — free guide, link in bio.",
+        "26 sections. Zero guaranteed-ranking promises. Just what's actually in your control online. Free download, link in bio.",
+        "If your website, Google profile and listings all told the same accurate story, would more homeowners call you first? Free playbook, link in bio."
+      ],
+      "video_script_15_30s": "Open on text: 'Most contractors lose jobs before the phone even rings.' Cut to: 'Not from bad work — from an outdated website, an unclaimed Google profile, or a phone number that doesn't match across listings.' Cut to: 'We wrote down exactly what to fix, in order.' End card: 'The Contractor's Digital Growth Playbook — free, link in bio.'"
+    },
+    {
+      "id": "WCP-02",
+      "title": "Contractor Website Health Report",
+      "slug": "website-health-report",
+      "category": "02-Audit-Templates",
+      "audience": "Businesses with an outdated or underperforming website",
+      "related_service": "web-design",
+      "landing_page": "/free-website-audit/",
+      "associated_tool": null,
+      "internal_template": "content/templates/website-health-report-template.md",
+      "fulfillment": "personalized_manual",
+      "crm_lead_tag": "website_audit_lead",
+      "follow_up_sequence": "website_audit_sequence",
+      "headline": "Is your website costing you customers?",
+      "supporting_headline": "A free, honestly reviewed audit of your website's design, mobile experience, speed and ability to convert visitors into enquiries.",
+      "benefits": [
+        "Real PageSpeed data where your site supports it",
+        "A person reviews the rest — no fabricated score",
+        "Priority recommendations, not a generic checklist",
+        "No payment details, no obligation"
+      ],
+      "meta_title": "Free Website Audit for Contractors | WebConvertPro",
+      "meta_description": "A free audit of your website's design, mobile experience, speed and conversion opportunities.",
+      "social_description": "Free, honest website audit for contractors — real PageSpeed data, a real person reviewing the rest.",
+      "confirmation_message": "Got it. We're reviewing your website.",
+      "delivery_email_subject": "Your website audit is underway",
+      "delivery_email_body": "We're checking your page loading performance against Google's PageSpeed Insights where it's testable, then reviewing design, mobile experience and credibility by hand. Expect your summary by email.",
+      "social_captions": [
+        "We'll check your website's speed, mobile experience and calls to action — free, honest, no fabricated score. Link in bio.",
+        "A slow, confusing website is still losing you jobs right now. Free audit, link in bio.",
+        "Real PageSpeed data + a real person reviewing the rest. That's our free website audit. Link in bio."
+      ],
+      "video_script_15_30s": "Open on a phone struggling to load a slow website. Text: 'Is your website actually working for you?' Cut to a clean, fast site loading instantly. 'Get a free, honest audit — what's measured, what's reviewed, no fake scores.' End card: 'Free website audit — link in bio.'"
+    },
+    {
+      "id": "WCP-03",
+      "title": "Local Visibility Scorecard",
+      "slug": "local-visibility-scorecard",
+      "category": "02-Audit-Templates",
+      "audience": "Businesses unsure why they aren't showing up in local search",
+      "related_service": "google-business-profile",
+      "landing_page": "/local-seo-audit/",
+      "associated_tool": null,
+      "internal_template": "content/templates/local-visibility-scorecard-template.md",
+      "fulfillment": "personalized_manual",
+      "crm_lead_tag": "local_seo_lead",
+      "follow_up_sequence": "local_seo_sequence",
+      "headline": "Can local customers find your business online?",
+      "supporting_headline": "A free, manually reviewed look at your Google Business Profile, reviews and local search visibility.",
+      "benefits": [
+        "Reviewed by hand against real local-visibility categories",
+        "No guaranteed-ranking promises — honest gaps and fixes",
+        "Covers Google Business Profile, reviews and website relevance",
+        "No payment details, no obligation"
+      ],
+      "meta_title": "Free Local SEO Audit for Contractors | WebConvertPro",
+      "meta_description": "A free audit of your Google Business Profile, reviews and local search visibility.",
+      "social_description": "Free local visibility report for contractors — what's holding back your Google profile and local search.",
+      "confirmation_message": "Got it. We're reviewing your local visibility.",
+      "delivery_email_subject": "Your local visibility report is underway",
+      "delivery_email_body": "We'll check your Google Business Profile, website and review presence by hand, then send your written summary by email.",
+      "social_captions": [
+        "If a homeowner searched for your trade in your city right now, would they find you? Free local visibility report, link in bio.",
+        "Your Google profile is often seen before your website. Is yours actually complete? Free audit, link in bio.",
+        "No guaranteed rankings here — just an honest look at your local visibility gaps. Link in bio."
+      ],
+      "video_script_15_30s": "Open on a phone searching '[trade] near me' with a map pack appearing. Text: 'Are you even in the running?' Cut to a Google Business Profile with missing hours and old photos. 'We'll check your profile, reviews and website — free.' End card: 'Free local visibility report — link in bio.'"
+    },
+    {
+      "id": "WCP-04",
+      "title": "30+ Directory Visibility Report",
+      "slug": "directory-visibility-report",
+      "category": "02-Audit-Templates",
+      "audience": "Businesses with inconsistent listings across directories",
+      "related_service": "google-business-profile",
+      "landing_page": "/directory-scan/",
+      "associated_tool": null,
+      "internal_template": "content/templates/directory-visibility-report-template.md",
+      "directory_registry": "src/_data/directories.json",
+      "fulfillment": "personalized_manual",
+      "crm_lead_tag": "directory_scan_lead",
+      "follow_up_sequence": "directory_visibility_sequence",
+      "headline": "Your business should be visible in more places than just Google.",
+      "supporting_headline": "Discover where your listings are missing, inconsistent or outdated across the directories and local discovery platforms customers actually use.",
+      "benefits": [
+        "Manually reviewed, platform by platform",
+        "Never labelled ‘missing’ unless actually checked",
+        "Works for service-area businesses with no public address",
+        "No obligation to buy anything afterward"
+      ],
+      "meta_title": "Business Directory Visibility Scan | WebConvertPro",
+      "meta_description": "Find out where your business is missing, inconsistent or outdated across Google and other local directories.",
+      "social_description": "Free directory visibility scan — see where your business listings are missing or inconsistent.",
+      "confirmation_message": "Got it. We're checking your listings.",
+      "delivery_email_subject": "Your directory visibility scan is underway",
+      "delivery_email_body": "We'll manually review the relevant directories for your trade and service area, then send your results by email — verified, missing, inconsistent or pending, never guessed.",
+      "social_captions": [
+        "An old phone number on one directory can quietly hurt you everywhere else. Free directory scan, link in bio.",
+        "Is your business even listed on the directories customers actually use? Find out free. Link in bio.",
+        "We never guess at 'missing' — every listing is actually checked. Free directory visibility scan, link in bio."
+      ],
+      "video_script_15_30s": "Open on a split screen: same business, two different phone numbers on two directories. Text: 'Which one is right?' Cut to: 'We check 10+ directories by hand and tell you exactly what's wrong — free.' End card: 'Free directory visibility scan — link in bio.'"
+    },
+    {
+      "id": "WCP-05",
+      "title": "Local Competitor Analysis Report",
+      "slug": "competitor-analysis",
+      "category": "03-Sample-Reports",
+      "audience": "Businesses wanting to see how they compare locally",
+      "related_service": "web-design, branding",
+      "landing_page": "/resources/competitor-analysis/",
+      "associated_tool": null,
+      "internal_template": "content/templates/competitor-analysis-report-template.md",
+      "fulfillment": "personalized_manual",
+      "crm_lead_tag": "competitor_analysis_lead",
+      "follow_up_sequence": "educational_resource_sequence",
+      "headline": "See how you stack up against the competitors homeowners compare you to.",
+      "supporting_headline": "A manually reviewed comparison of your website, branding and visible online presence against up to three local competitors.",
+      "benefits": [
+        "Only publicly visible information — never fabricated competitor data",
+        "You name competitors, or we identify them for you",
+        "Side-by-side comparison of website, branding and reviews",
+        "No payment details, no obligation"
+      ],
+      "meta_title": "Free Local Competitor Analysis for Contractors | WebConvertPro",
+      "meta_description": "See how your website, branding and online presence compare to up to three local competitors.",
+      "social_description": "Free competitor comparison — see how your online presence stacks up, honestly.",
+      "confirmation_message": "Got it, thanks.",
+      "delivery_email_subject": "Your competitor comparison is underway",
+      "delivery_email_body": "We're reviewing the competitors you named (or identifying a few, if you asked us to) and will send your written comparison by email.",
+      "social_captions": [
+        "Ever wondered how your website actually compares to the business that keeps beating you to the job? Free comparison, link in bio.",
+        "No fabricated traffic or revenue numbers — just an honest look at what's publicly visible. Free competitor analysis, link in bio.",
+        "You name up to 3 competitors, we compare honestly. Free, link in bio."
+      ],
+      "video_script_15_30s": "Open on two websites side by side, one clearly more polished. Text: 'How do you actually compare?' Cut to: 'We compare your website, branding and reviews to up to 3 competitors — free, no guesswork.' End card: 'Free competitor analysis — link in bio.'"
+    },
+    {
+      "id": "WCP-06",
+      "title": "Contractor Brand Makeover Kit",
+      "slug": "brand-makeover-kit",
+      "category": "03-Sample-Reports",
+      "audience": "Businesses with inconsistent or no professional branding",
+      "related_service": "branding",
+      "landing_page": "/branding-preview/",
+      "associated_tool": null,
+      "internal_template": "content/templates/brand-makeover-kit-template.md",
+      "fulfillment": "personalized_manual",
+      "crm_lead_tag": "branding_lead",
+      "follow_up_sequence": "branding_sequence",
+      "headline": "Make your business look as professional as the work you do.",
+      "supporting_headline": "See how a stronger visual identity could help your home improvement business communicate quality, credibility and professionalism.",
+      "benefits": [
+        "Concepts clearly labelled illustrative, not a finished deliverable",
+        "Logo, colour and typography direction",
+        "Upload your current logo if you'd like it factored in",
+        "No payment details, no obligation"
+      ],
+      "meta_title": "Free Branding Preview for Contractors | WebConvertPro",
+      "meta_description": "See how a stronger logo, colour palette and visual identity could help your business look as professional as your work.",
+      "social_description": "Free branding preview — see a direction for a stronger visual identity, illustrative, no obligation.",
+      "confirmation_message": "Got it. We're putting together your preview.",
+      "delivery_email_subject": "Your brand preview is underway",
+      "delivery_email_body": "You'll get a short set of illustrative visual directions by email, built around what you told us.",
+      "social_captions": [
+        "Your work is professional. Does your branding say the same? Free brand preview, link in bio.",
+        "A mismatched logo quietly raises doubt before you've said a word. Free preview, link in bio.",
+        "See a direction for your brand — logo, colours, typography. Free, illustrative, no obligation. Link in bio."
+      ],
+      "video_script_15_30s": "Open on a worn, inconsistent logo across a truck, card and website. Text: 'Does your brand match the quality of your work?' Cut to a clean, consistent concept. 'See a free brand direction for your business.' End card: 'Free brand preview — link in bio.'"
+    },
+    {
+      "id": "WCP-07",
+      "title": "Website Opportunity Calculator",
+      "slug": "website-opportunity-calculator",
+      "category": "07-Website-and-CRM-Integration",
+      "audience": "Businesses wanting to see the financial impact of conversion improvements",
+      "related_service": "web-design",
+      "landing_page": "/tools/website-opportunity-calculator/",
+      "associated_tool": "/tools/website-opportunity-calculator/",
+      "fulfillment": "interactive_tool",
+      "crm_lead_tag": "calculator_lead",
+      "follow_up_sequence": "educational_resource_sequence",
+      "headline": "What could a better website be worth to your business?",
+      "supporting_headline": "Adjust the numbers to estimate how improving your website's inquiry conversion rate could affect your monthly revenue. No email required.",
+      "benefits": [
+        "Real-time results as you adjust the sliders",
+        "No email required to see your results",
+        "Clear revenue-vs-profit distinction",
+        "A visible disclaimer: hypothetical, not a guarantee"
+      ],
+      "meta_title": "Website Opportunity Calculator | WebConvertPro",
+      "meta_description": "See what improving your website's inquiry conversion rate could mean for your home improvement business.",
+      "social_description": "Free calculator — see what a better-converting website could be worth. No email required.",
+      "confirmation_message": null,
+      "delivery_email_subject": null,
+      "delivery_email_body": null,
+      "social_captions": [
+        "What's a 1% better conversion rate actually worth to your business? Try the free calculator, link in bio.",
+        "No email required — just drag the sliders and see your own numbers. Link in bio.",
+        "Revenue, not profit. Hypothetical, not guaranteed. But a genuinely useful free calculator. Link in bio."
+      ],
+      "video_script_15_30s": "Open on hands adjusting sliders on a phone screen, numbers updating live. Text: 'What's a better website actually worth to you?' Cut to the revenue comparison bars. 'Try it free, no email needed.' End card: 'Website opportunity calculator — link in bio.'"
+    },
+    {
+      "id": "WCP-08",
+      "title": "Google Business Profile Optimization Checklist",
+      "slug": "gbp-checklist",
+      "category": "04-Checklists",
+      "audience": "Any business wanting to self-manage their Google profile",
+      "related_service": "google-business-profile",
+      "landing_page": "/resources/",
+      "associated_tool": null,
+      "pdf_filename": "google-business-profile-checklist.pdf",
+      "fulfillment": "instant_download",
+      "crm_lead_tag": "gbp_checklist_download",
+      "follow_up_sequence": "educational_resource_sequence",
+      "headline": "A printable checklist for getting your Google Business Profile working for you.",
+      "benefits": [
+        "Essential setup, optimization, trust and ongoing management, in order",
+        "A monthly maintenance checklist you can actually keep up with",
+        "References Google's own published guidance",
+        "Instant download, no form required"
+      ],
+      "meta_title": "Google Business Profile Checklist | WebConvertPro",
+      "meta_description": "A printable checklist for getting your Google Business Profile complete, accurate and working for your business.",
+      "social_description": "Free printable Google Business Profile checklist for contractors.",
+      "social_captions": [
+        "Essential setup, optimization, trust and monthly maintenance — one printable checklist. Free, link in bio.",
+        "Your Google profile needs more than just ‘claimed.’ Here's everything, in order. Link in bio."
+      ],
+      "video_script_15_30s": "Open on a checklist being ticked off one item at a time. Text: 'Your Google Business Profile, fully optimized.' End card: 'Free printable checklist — link in bio.'"
+    },
+    {
+      "id": "WCP-09",
+      "title": "Contractor Website Essentials Checklist",
+      "slug": "website-essentials-checklist",
+      "category": "04-Checklists",
+      "audience": "Any business wanting a quick self-assessment of their website",
+      "related_service": "web-design",
+      "landing_page": "/resources/",
+      "associated_tool": null,
+      "pdf_filename": "contractor-website-essentials-checklist.pdf",
+      "fulfillment": "instant_download",
+      "crm_lead_tag": "website_checklist_download",
+      "follow_up_sequence": "educational_resource_sequence",
+      "headline": "What a home improvement website actually needs.",
+      "benefits": [
+        "Essential, recommended and advanced items, clearly separated",
+        "A self-assessment score and a top-five worksheet",
+        "Instant download, no form required"
+      ],
+      "meta_title": "Contractor Website Essentials Checklist | WebConvertPro",
+      "meta_description": "A concise, actionable checklist for what a home improvement website needs to turn visitors into enquiries.",
+      "social_description": "Free website essentials checklist for contractors — essential, recommended and advanced, in order.",
+      "social_captions": [
+        "Essential, recommended, advanced — score your own website in five minutes. Free checklist, link in bio.",
+        "Not every website fix matters equally. Here's what actually does, in order. Link in bio."
+      ],
+      "video_script_15_30s": "Open on a phone struggling with a cluttered site, then a clean one. Text: 'What does your website actually need?' End card: 'Free website essentials checklist — link in bio.'"
+    },
+    {
+      "id": "WCP-10",
+      "title": "Website Revenue Opportunity Report",
+      "slug": "revenue-opportunity-report",
+      "category": "05-Workbooks",
+      "audience": "Businesses wanting to understand their own numbers before using the live calculator",
+      "related_service": "web-design",
+      "landing_page": "/resources/",
+      "associated_tool": "/tools/website-opportunity-calculator/",
+      "pdf_filename": "website-revenue-opportunity-report.pdf",
+      "fulfillment": "instant_download",
+      "crm_lead_tag": "revenue_report_download",
+      "follow_up_sequence": "educational_resource_sequence",
+      "headline": "What could improving your conversion rate actually be worth?",
+      "benefits": [
+        "Plain-language explanation of the five numbers that matter",
+        "A printable worksheet, plus a live calculator for instant results",
+        "Clearly labelled hypothetical examples, never a forecast"
+      ],
+      "meta_title": "Website Revenue Opportunity Report | WebConvertPro",
+      "meta_description": "A plain-language guide and worksheet on how website conversion-rate improvements can affect revenue.",
+      "social_description": "Free worksheet on the math behind website conversion — plus a live calculator.",
+      "social_captions": [
+        "Revenue vs. profit, inquiries vs. customers — the five numbers that actually matter for your website. Free worksheet, link in bio.",
+        "Prefer pen and paper first? Free printable worksheet, then try the live calculator. Link in bio."
+      ],
+      "video_script_15_30s": "Open on a simple whiteboard-style formula: visitors times conversion rate. Text: 'The math behind a better website.' End card: 'Free worksheet + live calculator — link in bio.'"
+    },
+    {
+      "id": "WCP-11",
+      "title": "Digital Marketing Budget Planner for Contractors",
+      "slug": "budget-planner",
+      "category": "05-Workbooks",
+      "audience": "Businesses deciding how to allocate a limited marketing budget",
+      "related_service": "web-design, google-business-profile, branding",
+      "landing_page": "/resources/",
+      "associated_tool": null,
+      "pdf_filename": "digital-marketing-budget-planner.pdf",
+      "fulfillment": "instant_download",
+      "crm_lead_tag": "budget_planner_download",
+      "follow_up_sequence": "educational_resource_sequence",
+      "headline": "Where should your marketing dollars actually go?",
+      "benefits": [
+        "Monthly and annual budget worksheets",
+        "Customer acquisition cost and break-even worksheets",
+        "Illustrative allocation examples by business stage, clearly labelled as examples"
+      ],
+      "meta_title": "Digital Marketing Budget Planner for Contractors | WebConvertPro",
+      "meta_description": "A practical worksheet for deciding where your marketing budget should go, by business stage.",
+      "social_description": "Free budget planning workbook for contractor marketing spend.",
+      "social_captions": [
+        "Most marketing budgets get built backwards. Start with your numbers instead. Free planner, link in bio.",
+        "Website, local SEO, branding, directories, social, ads — where should your dollars actually go? Free workbook, link in bio."
+      ],
+      "video_script_15_30s": "Open on a pie chart being redrawn. Text: 'Is your marketing budget actually working?' End card: 'Free budget planning workbook — link in bio.'"
+    },
+    {
+      "id": "WCP-12",
+      "title": "The 30-Day Contractor Marketing Action Plan",
+      "slug": "30-day-action-plan",
+      "category": "05-Workbooks",
+      "audience": "Business owners ready to actually do the work themselves",
+      "related_service": "web-design, google-business-profile, branding",
+      "landing_page": "/resources/",
+      "associated_tool": null,
+      "pdf_filename": "30-day-contractor-marketing-plan.pdf",
+      "fulfillment": "instant_download",
+      "crm_lead_tag": "30day_plan_download",
+      "follow_up_sequence": "educational_resource_sequence",
+      "headline": "One month, four weeks of focus, a stronger online presence.",
+      "benefits": [
+        "Five practical assignments per week across four weeks",
+        "A KPI tracker and weekly reflection pages",
+        "A 90-day roadmap at the end"
+      ],
+      "meta_title": "30-Day Contractor Marketing Action Plan | WebConvertPro",
+      "meta_description": "A week-by-week workbook for strengthening your online presence, with practical daily assignments.",
+      "social_description": "Free 30-day marketing workbook for contractors — one focus area per week.",
+      "social_captions": [
+        "30 days, four weeks of focus, zero marketing jargon. Free workbook, link in bio.",
+        "Week 1: your foundation. Week 2: local visibility. Week 3: branding. Week 4: conversion. Free plan, link in bio."
+      ],
+      "video_script_15_30s": "Open on a calendar with days being checked off. Text: 'One month to a stronger online presence.' End card: 'Free 30-day action plan — link in bio.'"
+    },
+    {
+      "id": "WCP-13",
+      "title": "Complete Digital Growth Assessment",
+      "slug": "digital-growth-assessment",
+      "category": "03-Sample-Reports",
+      "audience": "Businesses wanting a comprehensive, premium consultation-style review",
+      "related_service": "web-design, google-business-profile, branding, social-media",
+      "landing_page": "/digital-growth-assessment/",
+      "associated_tool": null,
+      "internal_template": "content/templates/digital-growth-assessment-template.md",
+      "public_sample_pdf": "digital-growth-assessment-sample.pdf",
+      "fulfillment": "personalized_manual",
+      "crm_lead_tag": "growth_assessment_lead",
+      "follow_up_sequence": "educational_resource_sequence",
+      "headline": "Discover what could be holding back your business online.",
+      "supporting_headline": "A personalized assessment of your website, local visibility and brand presence, scoped to what actually applies to your business.",
+      "benefits": [
+        "Scoped to what you ask for, not every section by default",
+        "Manually reviewed by a person, not an automated score",
+        "An illustrative sample PDF shows the format before you request yours",
+        "No payment details, no obligation"
+      ],
+      "meta_title": "Digital Growth Assessment for Contractors | WebConvertPro",
+      "meta_description": "A personalized assessment of your website, local visibility and brand presence, with practical recommendations.",
+      "social_description": "Our most comprehensive, personalized assessment — website, local SEO, branding and revenue opportunity, scoped to you.",
+      "confirmation_message": "Got it, thanks.",
+      "delivery_email_subject": "Your digital growth assessment request",
+      "delivery_email_body": "We've received your request and will follow up to confirm scope before we begin — this one takes real time to do properly.",
+      "social_captions": [
+        "Website, local SEO, branding and revenue opportunity, in one personalized report. Free, link in bio.",
+        "See a full illustrative sample before you request your own assessment. Link in bio.",
+        "Not every business needs every section — this one is scoped to what you actually ask for. Link in bio."
+      ],
+      "video_script_15_30s": "Open on a stack of individual reports merging into one document. Text: 'One comprehensive view of your online presence.' Cut to the sample report cover. 'See the sample, then request your own.' End card: 'Free digital growth assessment — link in bio.'"
+    }
+  ]
+}

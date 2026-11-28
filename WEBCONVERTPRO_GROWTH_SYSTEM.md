@@ -2,7 +2,9 @@
 
 Central reference for the lead-generation funnel built on top of the existing WebConvertPro marketing site. Read `CLAUDE.md` first for the site's general rules (voice, SEO, non-negotiables) — this file covers the growth/funnel layer specifically.
 
-**Status as of 2026-11-27: Phases 1 and 2 of the 6-phase plan are built and live in the codebase (not deployed). Phase 3 is one-fifth built (the calculator); Phases 4–5 are partially covered or explicitly deferred — see the breakdown below. Nothing here was invented to look finished; anything not actually built is marked "Not started."**
+**Status as of 2026-11-27: Phases 1, 2 and 4 of the 6-phase plan are built and live in the codebase (not deployed), including the premium flagship landing page (`/digital-growth-assessment/`). Phase 3 is one-fifth built (the calculator); Phase 5 (campaign metadata) now has a full structured resource inventory. Nothing here was invented to look finished; anything not actually built is marked "Not started."**
+
+**A note on a later request to use Gamma and Grok Imagine for this library:** neither tool is available in this environment — there is no Gamma or Grok Imagine integration configured, and nothing here claims to have used them. Every PDF below was produced the same honest way as the original Growth Playbook: real written content, rendered through a branded HTML → Playwright PDF pipeline (`scripts/build-lead-magnets.mjs`, `scripts/build-growth-playbook.mjs`), reusing one shared stylesheet (`content/lead-magnets/_shared-style.html`) so the whole library reads as one coherent system. No Gamma links or Grok-generated imagery exist to hand over.
 
 ---
 
@@ -31,6 +33,8 @@ All four reuse the `/preview/` page's proven structure: hero → educational sec
 | Free branding preview | `/branding-preview/` | Branding leads | `/branding-preview/thanks/` |
 
 `/preview/` (existing) continues to serve the "Free website preview" objective and already has `/preview/thanks/`.
+
+A sixth landing page, `/digital-growth-assessment/`, is the premium flagship: a qualification form (what sections does this business actually want?) rather than one-size-fits-all, plus a link to download the illustrative sample report so a visitor knows what they're requesting before they fill out the form. It shares `/thank-you/resources/` as its confirmation page, since "we'll follow up to scope it" doesn't need its own dedicated page the way an instant download does.
 
 **Naming note:** the brief asked for flat routes like `/thank-you/website-audit`. This project's established convention is a nested `/<page>/thanks/` page (see `/preview/thanks/`). I kept that convention for consistency and added 302 redirects in `vercel.json` from the flat spec URLs to the real nested pages, so either URL works if it's already in campaign materials:
 ```
@@ -62,7 +66,24 @@ All four reuse the `/preview/` page's proven structure: hero → educational sec
 | 6 | Contractor Brand Makeover Kit | **Done, as a fulfillment template.** `content/templates/brand-makeover-kit-template.md`, tied to the existing `/branding-preview/` lead-capture flow (which already has the "illustrative, not a finished deliverable" framing this kit needs). |
 | 7 | Website Opportunity Calculator | **Done, fully functional.** See §4. |
 
-All seven lead magnets now have a real artifact behind them — either a fully automated tool (the calculator), a complete downloadable asset (the playbook), or an internal fulfillment template used to honestly answer a manually-reviewed request (the other five). `/resources/` lists all seven.
+All seven original lead magnets have a real artifact behind them — either a fully automated tool (the calculator), a complete downloadable asset (the playbook), or an internal fulfillment template used to honestly answer a manually-reviewed request (the other five).
+
+### 3b. Six more lead magnets, added when asked to finish the full library
+
+| # | Lead magnet | Status |
+|---|---|---|
+| 8 | Google Business Profile Optimization Checklist | **Done.** 7-page printable PDF, `src/assets/downloads/google-business-profile-checklist.pdf`, built from `content/lead-magnets/fragments/gbp-checklist.html`. Instant download, no form — linked from `/resources/`. |
+| 9 | Contractor Website Essentials Checklist | **Done.** 4-page printable PDF (consolidated from an original 7 during the QA pass — see §13) with a self-assessment score and a "top 5 improvements" worksheet. Instant download from `/resources/`. |
+| 10 | Website Revenue Opportunity Report | **Done.** 6-page worksheet explaining the same formulas as the live calculator, with one clearly labelled hypothetical example table — points back to the live calculator for instant results. Instant download from `/resources/`. |
+| 11 | Digital Marketing Budget Planner | **Done.** 6-page workbook (consolidated from 8): monthly/annual budget tables, CAC and break-even worksheets, a priority matrix, and illustrative (explicitly labelled, not universal) allocation examples by business stage. Instant download from `/resources/`. |
+| 12 | The 30-Day Contractor Marketing Action Plan | **Done.** 8-page, week-by-week workbook (consolidated from 13 — each week's assignments and reflection now share one page instead of two near-empty ones) — 5 assignments per week across 4 weeks, a KPI tracker and a 90-day roadmap page. Instant download from `/resources/`. |
+| 13 | Complete Digital Growth Assessment | **Done, both halves.** The blank, reusable internal template lives at `content/templates/digital-growth-assessment-template.md` (never published — it stitches together the other five templates' sections plus an improvement matrix and roadmap). The public-facing piece is a 7-page **illustrative sample** PDF (consolidated from 12) built around a fictional business ("Lakeside Home Services," clearly labelled throughout as not a real client), at `src/assets/downloads/digital-growth-assessment-sample.pdf`. Its own landing page, `/digital-growth-assessment/`, has a qualification form so a real assessment is scoped to what the client actually asks for — never all seven sections by default. |
+
+All thirteen now have a real artifact behind them, and `/resources/` lists all thirteen, organized honestly by what's instant vs. manually fulfilled vs. interactive.
+
+**Shared build tooling** (so the whole library stays visually consistent and is easy to update): `content/lead-magnets/_shared-style.html` (one stylesheet reused by every document), `scripts/build-lead-magnets.mjs` (assembles the six fragment-based PDFs above and renders them), `scripts/build-growth-playbook.mjs` (renders the standalone Playbook), `scripts/build-lead-magnet-covers.mjs` (generates the cover-page JPG thumbnails in `src/assets/img/lead-magnets/`, used for `/resources/` cards and available for social/OG use). Re-run the relevant script after editing any fragment.
+
+**Not produced:** separate 1080×1080 square and 1200×630 Open Graph crops for each cover (Part 16 asked for these specific dimensions). The cover JPGs that do exist are full document covers at print proportions; cropping them to the other two sizes is a quick follow-up with the same screenshot pipeline, just not done this round.
 
 ---
 
@@ -72,7 +93,7 @@ All seven lead magnets now have a real artifact behind them — either a fully a
 |---|---|---|
 | Website Opportunity Calculator | **Done.** Pure client-side JS, real-time, no backend, no email required to see results. Formulas match the spec exactly (inquiries → customers → revenue), with an explicit "revenue-to-spend ratio, not profit" label when a spend figure is entered, and a visible disclaimer that results are hypothetical. | `/tools/website-opportunity-calculator/` |
 | Website Readiness Assessment | **Not started.** | `/tools/website-readiness-assessment` (not built) |
-| Google Business Profile Checklist | **Not started.** | `/tools/google-business-checklist` (not built) |
+| Google Business Profile Checklist | **Not started as an interactive tool** — a printable PDF version exists (lead magnet 8 above) and is genuinely useful on its own. | `/tools/google-business-checklist` (not built) |
 | Brand Strength Assessment | **Not started.** | `/tools/brand-assessment` (not built) |
 | Digital Marketing Budget Planner | **Not started.** | `/tools/marketing-budget-planner` (not built) |
 
@@ -157,35 +178,41 @@ These are ready to paste into whichever ESP you choose (§6). **No email sends a
 
 **Educational resource sequence** (calculator, future quizzes): deliver the thing requested → one practical tip → a short checklist → calculator invitation (if they didn't start there) → `/preview/` invitation.
 
-Each sequence should only send to someone who gave consent for follow-up — the current forms don't yet have a separate marketing-consent checkbox (the spec asks for one distinct from "send me what I asked for"). Add that checkbox when an ESP is chosen, since without one there's nothing to attach the consent flag to.
+Each sequence should only send to someone who gave consent for follow-up. The `/resources/contractor-growth-playbook/` form already has a separate, unchecked-by-default `marketing_consent` checkbox distinct from "send me what I asked for" — use that as the pattern for any other form you add promotional follow-up to. The others don't have one yet since none of them have an active sequence to consent into.
 
 ---
 
 ## 9. Explicitly not started this round
 
-- `/digital-growth-assessment` (Part 8) — a premium, multi-deliverable consultation offer; building it honestly means first deciding which of its seven listed elements are actually operationally deliverable today (most aren't automated — see §6), which is a business-process decision, not a coding one.
-- Four of the five Part-5 tools (readiness quiz, GBP checklist, brand assessment, budget planner).
-- Any CRM, ESP, or paid third-party API integration (§6).
+- Four interactive Part-5 tools as *working tools* (readiness quiz, GBP checklist, brand assessment, budget planner) — all four exist as real printable PDFs or templates instead, which is a genuine deliverable, just not the self-scoring interactive version.
+- Any CRM, ESP, or paid third-party API integration (§6) — `crm.webconvertpro.com` is described as still being developed and wasn't reachable from this project; `content/lead-magnets/resource-library.json` has the full field set ready for whenever it is.
+- Separate square (1080×1080) and Open Graph (1200×630) crops of each cover image (§3b).
 
-None of these are linked from navigation, the homepage, or `/resources/`, so nothing on the live site promises something that doesn't exist.
+None of these are linked from navigation, the homepage, or `/resources/` in a way that implies they're live and automated, so nothing on the site promises something that doesn't exist.
 
 ---
 
 ## 10. Files created or modified
 
-**New pages:** `src/free-website-audit/index.njk` (+`thanks/`), `src/local-seo-audit/index.njk` (+`thanks/`), `src/directory-scan/index.njk` (+`thanks/`), `src/branding-preview/index.njk` (+`thanks/`), `src/tools/index.njk`, `src/tools/website-opportunity-calculator/index.njk`, `src/resources/index.njk`, `src/resources/competitor-analysis/index.njk`, `src/resources/contractor-growth-playbook/index.njk` (+`thanks/`), `src/thank-you/resources/index.njk`.
+**New pages:** `src/free-website-audit/index.njk` (+`thanks/`), `src/local-seo-audit/index.njk` (+`thanks/`), `src/directory-scan/index.njk` (+`thanks/`), `src/branding-preview/index.njk` (+`thanks/`), `src/tools/index.njk`, `src/tools/website-opportunity-calculator/index.njk`, `src/resources/index.njk`, `src/resources/competitor-analysis/index.njk`, `src/resources/contractor-growth-playbook/index.njk` (+`thanks/`), `src/digital-growth-assessment/index.njk`, `src/thank-you/resources/index.njk`.
 
 **New data:** `src/_data/directories.json`.
 
 **New partial:** `src/_includes/partials/lead-attribution-fields.njk`.
 
-**New lead-magnet fulfillment templates** (`content/templates/`, planning material, never published): `website-health-report-template.md`, `local-visibility-scorecard-template.md`, `directory-visibility-report-template.md`, `competitor-analysis-report-template.md`, `brand-makeover-kit-template.md`.
+**New lead-magnet fulfillment templates** (`content/templates/`, planning material, never published): `website-health-report-template.md`, `local-visibility-scorecard-template.md`, `directory-visibility-report-template.md`, `competitor-analysis-report-template.md`, `brand-makeover-kit-template.md`, `digital-growth-assessment-template.md`.
 
-**New playbook asset:** `content/lead-magnets/contractor-growth-playbook.html` (editable source) → rendered to `src/assets/downloads/contractor-growth-playbook.pdf` (the real, servable download).
+**New playbook/lead-magnet source assets** (`content/lead-magnets/`): `contractor-growth-playbook.html` (full standalone document), `_shared-style.html` (the one stylesheet every document reuses), `fragments/` (the six newer documents' body content: `gbp-checklist.html`, `website-essentials-checklist.html`, `revenue-opportunity-report.html`, `budget-planner.html`, `30-day-action-plan.html`, `digital-growth-assessment-sample.html`), `resource-library.json` (the full 13-resource CRM/marketing-copy inventory, Parts 15 &amp; 17).
 
-**Modified:** `src/_data/site.json` (nav dropdown, now including the playbook), `src/_includes/partials/header.njk` (dropdown markup), `src/assets/css/styles.css` (dropdown, calculator, directory-chip, consent-checkbox styles, a transparent-header dropdown contrast fix), `src/assets/js/main.js` (reusable attribution/tracking module), `src/index.njk` (new homepage section), `src/web-design/index.njk`, `src/google-business-profile/index.njk`, `src/branding/index.njk` (contextual cross-link sections), `vercel.json` (thank-you redirects), `scripts/visual-audit.mjs` (added new pages to the existing audit script).
+**New build scripts:** `scripts/build-growth-playbook.mjs`, `scripts/build-lead-magnets.mjs`, `scripts/build-lead-magnet-covers.mjs` — re-run after editing any lead-magnet source to regenerate its PDF and/or cover thumbnail.
 
-**Left alone, not touched:** `lead magnets/The-Contractors-Digital-Growth-Playbook-WebConvertPro.pdf` — the flawed draft that prompted the rewrite above. It isn't linked from the site and wasn't deleted, since it wasn't mine to remove without being asked.
+**New PDFs** (`src/assets/downloads/`, all real and tested, not placeholders): `contractor-growth-playbook.pdf`, `google-business-profile-checklist.pdf`, `contractor-website-essentials-checklist.pdf`, `website-revenue-opportunity-report.pdf`, `digital-marketing-budget-planner.pdf`, `30-day-contractor-marketing-plan.pdf`, `digital-growth-assessment-sample.pdf`.
+
+**New cover thumbnails** (`src/assets/img/lead-magnets/`): one JPG per PDF above, screenshotted from each document's own cover page.
+
+**Modified:** `src/_data/site.json` (nav dropdown, now including the playbook and the digital growth assessment), `src/_includes/partials/header.njk` (dropdown markup), `src/assets/css/styles.css` (dropdown, calculator, directory-chip, consent-checkbox styles, a transparent-header dropdown contrast fix), `src/assets/js/main.js` (reusable attribution/tracking module), `src/index.njk` (new homepage section), `src/web-design/index.njk`, `src/google-business-profile/index.njk`, `src/branding/index.njk` (contextual cross-link sections), `src/resources/index.njk` (now 13 cards), `vercel.json` (thank-you redirects), `scripts/visual-audit.mjs` (added every new page to the existing audit script).
+
+**Left alone, not touched:** `lead magnets/The-Contractors-Digital-Growth-Playbook-WebConvertPro.pdf` — the flawed draft that prompted the Growth Playbook rewrite. It isn't linked from the site and wasn't deleted, since it wasn't mine to remove without being asked.
 
 ---
 
@@ -198,10 +225,29 @@ None of these are linked from navigation, the homepage, or `/resources/`, so not
 
 ---
 
+## 13. Lead-magnet editorial & visual QA pass (2026-11-27)
+
+Requested as a follow-up: audit the actual rendered PDFs, not just the source HTML. I rasterized every exported PDF page-by-page (`pdf-to-img`, a temporary dev dependency, removed again afterward) and read every page as an image across all 7 documents (86 pages total before consolidation) — reading source text alone would have missed all three of the following, since they only show up once a page is actually paginated and printed.
+
+**Real bugs found and fixed:**
+1. **Every page in every document was roughly half-to-two-thirds blank white space.** `.page { page-break-after: always }` had no minimum height, so Chromium's print pagination forced a hard page break immediately after whatever content existed, leaving the rest of each physical Letter page empty and the footer floating right under the content instead of anchored to the page bottom. Fixed by adding `min-height: 11in` to `.page` in both stylesheets (`content/lead-magnets/_shared-style.html` and the Playbook's own embedded style), and removing `.cover`'s conflicting fixed `min-height: 680px` that would otherwise have overridden it on cover pages specifically. Confirmed fixed by measuring every page's rendered height (now exactly 1056px / 11in, every page, zero exceptions) before and after.
+2. **The Playbook's table of contents page overflowed its own printed page by 424px** (crammed how-to-use text + a 26-item TOC onto one page), which is why the original export silently came out as 29 physical pages instead of 28 logical ones. Split into two pages (orientation, then contents) and tightened the TOC's own list spacing; re-measured at 0px overflow.
+3. **Two stale internal page references** in the Playbook, introduced by my own re-split/renumbering and missed until I re-read the rendered document: the "common mistakes" chapter said "The 30-day action plan (page 18)" when it's actually on page 27, and the mobile-responsiveness chapter's "Check the mobile stress test from page 8" should have said page 10. Both corrected and verified against the actual rendered page numbers.
+
+**Premium-density pass** (same substance, denser pages, closer to what an established agency's workbook actually looks like — not padding for page count, the opposite): merged single-short-section pages that were each under 30% full onto shared pages wherever the sections were genuinely related. Page counts after: GBP checklist 7 (unchanged, already dense), Website Essentials Checklist 7→4, Revenue Opportunity Report 6 (unchanged), Budget Planner 8→6, 30-Day Action Plan 13→8 (each week's five assignments and its reflection/tracker now share one page instead of two near-empty ones), Digital Growth Assessment sample 12→7. The Playbook stayed at 29 pages (its content was already dense; the only page that needed work was the TOC, already covered above).
+
+**Verified, not just assumed:** every calculation in the Revenue Opportunity Report, Budget Planner (percentage rows all sum to 100%) and the Digital Growth Assessment sample's revenue table re-checked by hand against the stated inputs — all correct. Every `webconvertpro.com/...` link in every document cross-checked against the actual live routes built this session — all resolve. Every "EXAMPLE ONLY" / "HYPOTHETICAL EXAMPLE" / "Not universal recommendations" tag confirmed present on every illustrative section, nowhere omitted. No new unsourced statistics were introduced during either pass.
+
+**Not done, scope boundary:** I did not re-run a fresh editorial pass hunting for subtle wording improvements beyond what the rendering issues surfaced — the prose itself was reviewed once already when each document was first written, and this pass's purpose was specifically to catch what only shows up in the rendered, paginated output.
+
+---
+
 ## 12. Honest summary
 
-**Built, real, working today:** 6 new landing pages + their thank-you pages, the directory registry, a complete and corrected 26-section PDF guide with its own landing page, five internal fulfillment templates covering every remaining lead magnet, the fully functional website opportunity calculator, the resources/tools hubs, nav + homepage integration, contextual CTAs, reusable UTM/attribution tracking, the 12-video UTM link reference.
+**Built, real, working today:** 6 landing pages (preview, website audit, local SEO audit, directory scan, branding preview, digital growth assessment) + their thank-you pages, the directory registry, 7 real PDFs (a complete and corrected 26-section guide, two printable checklists, two planning workbooks, a worksheet, and an illustrative premium-assessment sample), 6 internal fulfillment templates covering every manually-delivered lead magnet, the fully functional website opportunity calculator, the resources/tools hubs (now 13 resources), nav + homepage integration, contextual CTAs, reusable UTM/attribution tracking, the 12-video UTM link reference, a full CRM-ready resource inventory with marketing copy for all 13 resources, and three reusable build scripts for the whole library.
 
-**Partially built (templates + structure exist; automated data pulls don't):** the website/local-SEO/directory reports are manually fulfilled using real templates, not auto-generated — which is explicitly what the brief allows when an API isn't available.
+**Partially built (templates + structure exist; automated data pulls don't):** the website/local-SEO/directory/competitor/digital-growth reports are manually fulfilled using real templates, not auto-generated — which is explicitly what the brief allows when an API isn't available.
 
-**Not started, and clearly marked as such everywhere it would otherwise be promised:** four of five quiz-style tools, the digital growth assessment page, and any CRM/ESP/paid-API integration.
+**Not started, and clearly marked as such everywhere it would otherwise be promised:** four of five quiz-style interactive tools (printable PDF versions exist instead where applicable), any CRM/ESP/paid-API integration, and separate square/OG image crops of the cover thumbnails.
+
+**Explicitly not used, because they aren't available:** Gamma and Grok Imagine. No integration for either exists in this environment, so nothing here claims a Gamma document link or Grok-generated image — every PDF was built with the same honest HTML → Playwright pipeline as the rest of this project.

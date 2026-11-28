@@ -410,5 +410,13 @@
       "pexelsUrl": "https://www.pexels.com/photo/workers-renovating-building-in-new-york-city-30024169/",
       "publicPath": "/assets/img/industries/renovations.jpg"
     }
+  },
+  "homepage-bento-social": {
+    "alt": "Smartphone taking a photo of finished contractor work to post on social media",
+    "query": "smartphone photographing construction site work",
+    "photographer": "Alejandro Vergara",
+    "photographerUrl": "https://www.pexels.com/@jalekho",
+    "pexelsUrl": "https://www.pexels.com/photo/female-engineer-inspecting-construction-site-37779772/",
+    "publicPath": "/assets/img/portfolio/social-content-concept.jpg"
   }
 }

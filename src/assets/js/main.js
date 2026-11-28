@@ -111,7 +111,16 @@
     form.addEventListener("focusin", function () {
       if (!started) { started = true; track(eventBase + "_form_start"); }
     });
-    form.addEventListener("submit", function () { track(eventBase + "_form_submit"); trackMeta("Lead"); });
+    form.addEventListener("submit", function () {
+      track(eventBase + "_form_submit");
+      trackMeta("Lead");
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn && form.checkValidity()) {
+        btn.disabled = true;
+        btn.dataset.label = btn.dataset.label || btn.textContent;
+        btn.textContent = "Sending…";
+      }
+    });
   });
 
   document.querySelectorAll("[data-track-cta]").forEach(function (el) {

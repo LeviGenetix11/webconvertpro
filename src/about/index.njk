@@ -13,10 +13,7 @@ video:
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/"}, {"@type": "ListItem", "position": 2, "name": "About", "item": "{{ site.url }}/about/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Levi Lindsay", "jobTitle": "Founder", "url": "{{ site.url }}/about/", "worksFor": {"@id": "{{ site.url }}/#business"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "{{ video.title }}", "description": "{{ video.description }}", "thumbnailUrl": "{{ site.url }}{{ video.thumbnail }}", "uploadDate": "{% raw %}{{UPLOAD_DATE}}{% endraw %}", "duration": "{% raw %}{{DURATION}}{% endraw %}", "contentUrl": "{{ site.url }}{{ video.contentUrl }}"}</script>
-{#- TODO(Levi): uploadDate and duration above are literal placeholders, not valid ISO 8601 values — this makes the VideoObject block fail schema validation until you replace them.
-  uploadDate: the date you published/recorded the video, as YYYY-MM-DD (e.g. "2026-11-21").
-  duration: the video's actual length in ISO 8601 duration format, e.g. "PT1M42S" for 1 minute 42 seconds. I have no way to read the file's real runtime without ffprobe or similar, which isn't available here — check it in any video player and fill it in. -#}
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "{{ video.title }}", "description": "{{ video.description }}", "thumbnailUrl": "{{ site.url }}{{ video.thumbnail }}", "uploadDate": "2026-11-28", "duration": "PT45S", "contentUrl": "{{ site.url }}{{ video.contentUrl }}"}</script>
 
 <section class="page-hero">
   <div class="wrap">

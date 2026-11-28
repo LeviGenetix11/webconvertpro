@@ -16,14 +16,56 @@ transparentHeader: true
       <span class="eyebrow" style="color:var(--green)">Your digital growth partner</span>
       <h1>Get Found.<br>Get Chosen.<br><em>Get More Enquiries.</em></h1>
       <p class="lede">Professional websites, local SEO and branding built for ambitious small businesses across the GTA.</p>
-      <div class="btn-row">
-        {% if site.calendarUrl %}<a class="btn btn--primary" href="{{ site.calendarUrl }}">Get My Free Preview</a>{% else %}<a class="btn btn--primary" href="/contact/">Get My Free Preview</a>{% endif %}
-        <a class="btn btn--ghost" href="#portfolio">Explore Our Work</a>
-      </div>
-      <p class="hero-note">See your new homepage before you pay. No obligation. Starter goes live the next business day after you approve it; Growth and Growth Partner are custom builds over 2 to 3 weeks.</p>
+      <ul class="hero-trust">
+        <li>See your new homepage before you pay — no obligation</li>
+        <li>Starter goes live the next business day after you approve it</li>
+        <li>One business per trade per city, so your competitor can't get the same site</li>
+      </ul>
+      <div class="btn-row"><a class="btn btn--ghost" href="#portfolio" data-track-cta="hero_explore_work">Explore Our Work</a></div>
     </div>
-    <figure class="hero-visual">
+    <div class="hero-form-wrap">
+      <h2>Get your free website preview</h2>
+      <p>Tell us about your business. We'll build a working draft of your new homepage, free, within one business day.</p>
+      {%- if site.formspreeId %}
+      <form class="form" data-lead-form="hero" name="hero-preview" method="POST" action="https://formspree.io/f/{{ site.formspreeId }}">
+        <input type="hidden" name="_next" value="{{ site.url }}/thank-you/">
+        <input type="hidden" name="_subject" value="New lead: hero">
+        <input type="hidden" name="source" value="hero">
+        {%- include "partials/lead-attribution-fields.njk" %}
+        <p class="hidden"><label>Leave this empty <input name="_gotcha"></label></p>
+      {%- else %}
+      <form class="form" data-lead-form="hero" name="hero-preview" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="hero-preview">
+        <input type="hidden" name="source" value="hero">
+        <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
+      {%- endif %}
+        <div class="full"><label for="h-business">Business name <span class="req" aria-hidden="true">*</span></label><input id="h-business" name="business" autocomplete="organization" required aria-required="true"></div>
+        <div><label for="h-trade">Industry <span class="req" aria-hidden="true">*</span></label>
+          <select id="h-trade" name="trade" required aria-required="true">
+            <option value="" disabled selected>Select one</option>
+            <option>General contracting</option>
+            <option>Renovations</option>
+            <option>Roofing</option>
+            <option>Plumbing</option>
+            <option>Electrical</option>
+            <option>HVAC</option>
+            <option>Landscaping</option>
+            <option>Painting</option>
+            <option>Cleaning</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div><label for="h-city">Service area <span class="req" aria-hidden="true">*</span></label><input id="h-city" name="city" placeholder="e.g. Whitby" required aria-required="true"></div>
+        <div><label for="h-email">Email <span class="req" aria-hidden="true">*</span></label><input id="h-email" type="email" name="email" autocomplete="email" required aria-required="true"></div>
+        <div><label for="h-phone">Phone <span>(optional)</span></label><input id="h-phone" type="tel" name="phone" autocomplete="tel"></div>
+        <div class="full"><label for="h-site">Current website <span>(optional — leave blank if you don't have one)</span></label><input id="h-site" name="website" inputmode="url" placeholder="yourbusiness.ca"></div>
+        <div class="full"><button class="btn btn--primary" type="submit" data-track-cta="hero_submit">Build My Free Website Preview</button></div>
+      </form>
+      <p class="hero-trust-note">No credit card. No obligation — you only pay if you approve your preview.</p>
+    </div>
+    <figure class="hero-visual-strip">
       <img src="/assets/img/portfolio/hero-device-mockup.jpg" width="1200" height="600" alt="Website for a renovation company, shown on laptop and phone" loading="eager" decoding="async">
+      <figcaption>An example of what your free preview could look like</figcaption>
     </figure>
   </div>
 </section>
@@ -70,13 +112,13 @@ transparentHeader: true
         <a class="more" href="/google-business-profile/">Explore Local SEO</a>
       </article>
       <article class="bento-card reveal">
-        <div class="bento-icon"><svg viewBox="0 0 40 40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="13" r="7"/><circle cx="27" cy="27" r="7"/><path d="M18 18l4 4"/></svg></div>
+        <div class="bento-photo"><img src="/assets/img/portfolio/branding-merch-concept.jpg" alt="Branded hard hat, business cards and uniform for a fictional renovation company" loading="lazy"></div>
         <h3>Build a brand worth remembering <span class="tag-new">New</span></h3>
         <p>Create a consistent visual identity that reflects the quality of your work: logo, colours, business cards and more.</p>
         <a class="more" href="/branding/">Explore Branding</a>
       </article>
       <article class="bento-card reveal">
-        <div class="bento-icon"><svg viewBox="0 0 40 40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="13" height="13" rx="3"/><rect x="22" y="5" width="13" height="13" rx="3"/><rect x="5" y="22" width="13" height="13" rx="3"/><path d="M26 28.5l3 3 5-6"/></svg></div>
+        <div class="bento-photo"><img src="/assets/img/portfolio/social-content-concept.jpg" alt="Contractor checking their phone on a job site" loading="lazy"></div>
         <h3>Stay top of mind</h3>
         <p>Consistent, on-brand social content that shows your work between jobs, without you having to think about what to post.</p>
         <a class="more" href="/social-media/">Explore Social Content</a>
@@ -145,6 +187,7 @@ transparentHeader: true
       </div>
       <figcaption class="ba-caption">Drag the slider, or use arrow keys if you're on a keyboard. What changes: typography, mobile responsiveness, navigation, service information, visual consistency and contact accessibility.</figcaption>
     </figure>
+    <div class="btn-row" style="justify-content:center;margin-top:32px">{% if site.calendarUrl %}<a class="btn btn--primary" href="{{ site.calendarUrl }}" data-track-cta="transform_preview">Get My Free Preview</a>{% else %}<a class="btn btn--primary" href="#plan" data-track-cta="transform_preview">Get My Free Preview</a>{% endif %}</div>
   </div>
 </section>
 
@@ -162,55 +205,6 @@ transparentHeader: true
     <figure class="results-concept">
       <img src="/assets/img/portfolio/results-ranking-concept.jpg" width="1000" height="500" alt="Website traffic growth and a top search ranking" loading="lazy">
     </figure>
-  </div>
-</section>
-
-<section class="path-split" aria-labelledby="paths">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="paths">Choose your <span class="script">path</span></h2>
-      <p class="lede">Pick speed or pick a custom build. Both are written to convert, built for speed and come with local SEO built in.</p>
-    </div>
-    <div class="path-grid">
-      <article class="path-card path-card--featured">
-        <div class="path-copy">
-          <div class="path-icons">
-            <span class="path-icon path-icon--fill" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
-            <span class="path-icon path-icon--outline" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
-          </div>
-          <h3>Starter</h3>
-          <p>A proven, high-converting layout for your trade, filled with your services, city, photos and reviews.</p>
-          <ul class="path-list">
-            <li>Conversion-focused design and copy</li>
-            <li>Mobile-first build</li>
-            <li>Contact form and click-to-call</li>
-            <li>Basic on-page SEO</li>
-            <li>Lead tracking with GA4</li>
-            <li>Starting at $799, one-time, quoted in writing before you commit</li>
-          </ul>
-          {% if site.calendarUrl %}<a class="btn path-btn--mint" href="{{ site.calendarUrl }}">Book a free audit</a>{% else %}<a class="btn path-btn--mint" href="/contact/?service=starter">Get my free preview</a>{% endif %}
-          <a class="path-more" href="/starter/">How Starter works &rarr;</a>
-        </div>
-        <div class="path-photo" style="background-image:url('/assets/img/home/path-starter.jpg')" role="img" aria-label="Home services business owner reviewing their new website on a laptop"></div>
-      </article>
-      <article class="path-card">
-        <div class="path-icons">
-          <span class="path-icon path-icon--outline" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L3 8l9 5 9-5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg></span>
-        </div>
-        <h3>Growth</h3>
-        <p>Custom design around your brand, built to grow your traffic and rank your business locally — not just a one-off build.</p>
-        <ul class="path-list">
-          <li>Custom website build</li>
-          <li>Directory and listings setup and management</li>
-          <li>Local SEO, including Google Business Profile optimization</li>
-          <li>Hosting and ongoing maintenance</li>
-          <li>Starting at $1,499 setup, then $349/month</li>
-        </ul>
-        {% if site.calendarUrl %}<a class="btn path-btn--dark" href="{{ site.calendarUrl }}">Book a free audit</a>{% else %}<a class="btn path-btn--dark" href="/contact/?service=growth">Get my free preview</a>{% endif %}
-        <a class="path-more" href="/web-design/">How Growth works &rarr;</a>
-      </article>
-    </div>
-    <p class="path-more-tiers">Need more than Growth? See <a href="#pricing">Growth Partner</a> for a fully managed setup — website, phone, local visibility and content.</p>
   </div>
 </section>
 
@@ -281,8 +275,21 @@ transparentHeader: true
           <a class="more" href="/services/">How we build this</a>
         </div>
       </article>
+      <article class="work-card reveal">
+        <div class="work-frame">
+          <img src="/assets/img/portfolio/portfolio-renorise-website.webp" alt="Concept website homepage for a fictional basement renovation company" loading="lazy">
+          <img class="work-accent" src="/assets/img/portfolio/portfolio-renorise-dashboard.webp" alt="Concept lead-tracking dashboard for the same fictional company" loading="lazy">
+        </div>
+        <div class="work-meta">
+          <h3>Renovation lead system concept</h3>
+          <p class="work-industry">Basement renovations &middot; Website &amp; CRM</p>
+          <p>A website paired with a connected dashboard, built to capture renovation leads and track every follow-up in one place.</p>
+          <a class="more" href="/services/">How we build this</a>
+        </div>
+      </article>
     </div>
     <p class="portfolio-note" style="color:#8591A8">We work exclusively with home services (home improvement) businesses — contractors, renovators, roofers, plumbers, electricians, HVAC, landscapers, painters and cleaners.</p>
+    <div class="btn-row" style="justify-content:center;margin-top:32px">{% if site.calendarUrl %}<a class="btn btn--primary" href="{{ site.calendarUrl }}" data-track-cta="portfolio_preview">Get My Free Preview</a>{% else %}<a class="btn btn--primary" href="#plan" data-track-cta="portfolio_preview">Get My Free Preview</a>{% endif %}</div>
   </div>
 </section>
 
@@ -311,14 +318,9 @@ transparentHeader: true
       <div><strong>Everything in writing</strong><span>Every proposal lists pages, revisions, content volume and any third-party fees.</span></div>
       <div><strong>All prices in CAD</strong><span>Plus HST. Domain registration not included.</span></div>
     </div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="starter-addons-h">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="starter-addons-h">Add-ons for Starter clients</h2>
-      <p class="lede">Growth and Growth Partner already include this work. Starter clients can add any of it separately. Cancel any time with 30 days' notice.</p>
+    <div class="section-head" style="margin-top:56px">
+      <h3 style="margin-bottom:8px">Add-ons for Starter clients</h3>
+      <p class="lede">Growth and Growth Partner already include this work. Starter clients can add any of it separately — <a href="/google-business-profile/">local SEO support</a> and <a href="/social-media/">organic content creation</a> are the two that send more of the right people to your site. Cancel any time with 30 days' notice.</p>
     </div>
     {# TODO(Levi): confirm exactly how the $299/mo Local SEO support add-on differs in scope from the local SEO/listings management already bundled into Growth's $349/mo — e.g. does Growth include weekly GBP posts and review-request handling, or just listings/profile upkeep? #}
     <div class="addon-card">
@@ -329,41 +331,7 @@ transparentHeader: true
       </dl>
       <a class="btn btn--ghost" href="/contact/?service=not-sure">Ask about add-ons</a>
     </div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="addons-h">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="addons-h">Add more ways for customers to find you</h2>
-      <p class="lede">For Starter clients — Growth and Growth Partner already include this work. These two services send more of the right people to your site.</p>
-    </div>
-    <div class="addons">
-      <article class="addon">
-        <svg viewBox="0 0 40 40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 36s11-10.2 11-19a11 11 0 1 0-22 0c0 8.8 11 19 11 19z"/><circle cx="20" cy="17" r="4"/></svg>
-        <h3>Local SEO support</h3>
-        <p>Starting at $299/month. For a home services business, your Google profile is often seen before your website. We optimize it to rank in the map pack and turn views into calls.</p>
-        <ul>
-          <li>Full profile optimization and category setup</li>
-          <li>Weekly Google posts with photos and offers</li>
-          <li>Review request system and review replies</li>
-          <li>Monthly calls, directions and clicks report</li>
-        </ul>
-        <a class="more" href="/google-business-profile/">How local SEO support works</a>
-      </article>
-      <article class="addon">
-        <svg viewBox="0 0 40 40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="13" height="13" rx="3"/><rect x="22" y="5" width="13" height="13" rx="3"/><rect x="5" y="22" width="13" height="13" rx="3"/><path d="M26 28.5l3 3 5-6"/></svg>
-        <h3>Organic content creation</h3>
-        <p>Starting at $399/month. Consistent, on-brand posts and short videos that show your work and keep you top of mind, without you having to think about what to post.</p>
-        <ul>
-          <li>Monthly content plan built around your services</li>
-          <li>Designed posts, captions and short-form video</li>
-          <li>Scheduling on Instagram, Facebook and more</li>
-          <li>Comment and message monitoring</li>
-        </ul>
-        <a class="more" href="/social-media/">How organic content creation works</a>
-      </article>
-    </div>
+    <div class="btn-row" style="justify-content:center;margin-top:40px">{% if site.calendarUrl %}<a class="btn btn--primary" href="{{ site.calendarUrl }}" data-track-cta="pricing_preview">Get My Free Preview</a>{% else %}<a class="btn btn--primary" href="#plan" data-track-cta="pricing_preview">Get My Free Preview</a>{% endif %}</div>
   </div>
 </section>
 
@@ -418,23 +386,6 @@ transparentHeader: true
       <p class="lede">Based in Ajax. We work with contractors, renovators, roofers, plumbers, electricians, HVAC, landscapers, painters and cleaners throughout:</p>
     </div>
     <div class="areas"><span>Durham Region</span><span>Toronto</span><span>York Region</span><span>Peel Region</span><span>Halton Region</span><span>Ajax</span><span>Pickering</span><span>Whitby</span><span>Oshawa</span><span>Scarborough</span><span>Markham</span><span>Richmond Hill</span><span>Mississauga</span><span>Oakville</span></div>
-  </div>
-</section>
-
-<section class="section section--deep" aria-labelledby="preview-cta-h">
-  <div class="ambient-glow"></div>
-  <div class="wrap" style="position:relative;z-index:1">
-    <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto">
-      <span class="eyebrow" style="display:inline-block">See it before you pay</span>
-      <h2 id="preview-cta-h">Here's exactly how it works</h2>
-      <p class="lede" style="margin:0 auto">Three steps between where you are now and a working homepage preview — built around your services, branding and service area.</p>
-    </div>
-    <ol class="steps steps--deep" style="max-width:860px;margin:0 auto">
-      <li><h3>Tell us about your business</h3><p>Your business name, trade and the city you serve.</p></li>
-      <li><h3>See your homepage preview</h3><p>A working draft, free, ready within one business day.</p></li>
-      <li><h3>Decide if you want to move forward</h3><p>No obligation to purchase &mdash; you only pay once you approve it.</p></li>
-    </ol>
-    <div class="btn-row" style="justify-content:center;margin-top:36px"><a class="btn btn--primary" href="#plan">Get My Free Homepage Preview</a></div>
   </div>
 </section>
 

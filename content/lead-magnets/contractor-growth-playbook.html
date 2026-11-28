@@ -18,13 +18,13 @@
   body { margin: 0; font-family: var(--body); color: var(--ink); font-size: 11.5pt; line-height: 1.5; }
   h1, h2, h3, h4 { font-family: var(--display); color: var(--ink); margin: 0 0 10px; }
   p { margin: 0 0 10px; }
-  .page { padding: 48px 56px; page-break-after: always; position: relative; }
+  .page { min-height: 11in; padding: 48px 56px; page-break-after: always; position: relative; }
   .page:last-child { page-break-after: auto; }
   .eyebrow { display: block; font-size: 9.5pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-bottom: 10px; }
   .footer-row { position: absolute; bottom: 24px; left: 56px; right: 56px; display: flex; justify-content: space-between; font-size: 8.5pt; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: 8px; }
 
   /* Cover */
-  .cover { background: linear-gradient(160deg, var(--ink-deep) 0%, var(--ink) 65%); color: #fff; height: 100%; min-height: 680px; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover { background: linear-gradient(160deg, var(--ink-deep) 0%, var(--ink) 65%); color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
   .cover .brand { font-family: var(--display); font-weight: 800; font-size: 14pt; }
   .cover .brand span { color: var(--green); }
   .cover h1 { color: #fff; font-size: 34pt; line-height: 1.12; margin: 160px 0 16px; max-width: 9.5in; }
@@ -33,8 +33,9 @@
 
   /* TOC */
   .toc ol { margin: 0; padding-left: 22px; }
-  .toc li { margin-bottom: 7px; font-size: 10.8pt; }
-  .toc .part-label { font-family: var(--display); font-weight: 700; color: var(--cobalt); margin: 18px 0 6px; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+  .toc li { margin-bottom: 4px; font-size: 10.8pt; }
+  .toc .part-label { font-family: var(--display); font-weight: 700; color: var(--cobalt); margin: 13px 0 5px; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+  .toc .part-label:first-of-type { margin-top: 6px; }
   .how-to-use { background: var(--mist); border-radius: 12px; padding: 18px 20px; margin-bottom: 20px; font-size: 10.5pt; }
   .honesty-note { border-left: 3px solid var(--green); padding-left: 14px; font-size: 10pt; color: var(--ink-soft); }
 
@@ -82,8 +83,12 @@
     <p>Read Part 1 to see where your business stands today. Use Parts 2 to 5 as a reference when you plan improvements. Finish with the 30-day action plan and the checklist at the back &mdash; most tasks take under an hour and need no technical skills.</p>
   </div>
   <p class="honesty-note">A note on honesty: nothing in this guide can guarantee rankings, enquiries or revenue. Search engines and customers decide those. What you can control is how clear, accurate, trustworthy and easy to contact your business looks online &mdash; that's what this playbook focuses on. Every number in this guide is either cited to its real source or stated as general guidance, never invented.</p>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 2</span></div>
+</div>
 
-  <h2 style="margin-top:22px">Contents</h2>
+<div class="page toc">
+  <span class="eyebrow">Orientation</span>
+  <h2>Contents</h2>
   <div class="part-label">Part 1 &middot; Foundations</div>
   <ol start="1">
     <li>Introduction: your reputation now starts online</li>
@@ -126,6 +131,7 @@
     <li>Next steps</li>
   </ol>
   <p style="margin-top:14px;font-size:9.5pt;color:var(--ink-soft)">References are listed at the back.</p>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 3</span></div>
 </div>
 
 <div class="page">
@@ -141,7 +147,7 @@
     <div class="card"><strong>3. Unified business information</strong>Exact matching name, address and phone number across every directory.</div>
     <div class="card"><strong>4. Social proof</strong>Fresh reviews from local customers and authentic project photography, supported by a recognisable brand.</div>
   </div>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 2</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 4</span></div>
 </div>
 
 <div class="page">
@@ -159,7 +165,7 @@
     <div class="card"><strong>Urgent need: roofing after a windstorm</strong>A homeowner searches "roof leak repair Ajax" on their phone. Show that you serve Ajax, handle emergency repairs and offer tap-to-call.</div>
     <div class="card"><strong>Planned investment: custom kitchen renovation</strong>A couple may spend weeks researching. Show finished kitchens, your process, and how quotes and timelines work.</div>
   </div>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 3</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 5</span></div>
 </div>
 
 <div class="page">
@@ -176,7 +182,7 @@
     <tr><td>Customer</td><td>Job is complete; may review or refer.</td><td>A simple review request, warranty details and follow-up.</td></tr>
   </table>
   <div class="callout">Key diagnostic: great visibility without reviews loses people at Trust. Great reviews with a confusing contact form loses them at Inquiry. Audit each transition &mdash; especially if visits are high but calls are rare.</div>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 4</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 6</span></div>
 </div>
 
 <div class="page">
@@ -196,8 +202,8 @@
     <li>Running paid ads too early, driving paid clicks to a site that can't convert visitors.</li>
     <li>Zero source tracking, leaving the owner unable to tell which channel produces their best jobs.</li>
   </ol>
-  <div class="callout">Self-check: take three minutes to audit your business against this list. If three or more apply, your digital footprint is actively sending prospects to a competitor. The 30-day action plan (page 18) gives non-technical steps to resolve each one.</div>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 5</span></div>
+  <div class="callout">Self-check: take three minutes to audit your business against this list. If three or more apply, your digital footprint is actively sending prospects to a competitor. The 30-day action plan (page 27) gives non-technical steps to resolve each one.</div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 7</span></div>
 </div>
 
 <div class="page">
@@ -212,7 +218,7 @@
     <div class="card"><strong>Anchors local search visibility</strong>Describes services and service area fully &mdash; the same information Google's own guidance recommends keeping complete and accurate.</div>
   </div>
   <p>Make enquiries easy with click-to-call, a short quote form and clear next steps. A well-built site works around the clock as your primary sales representative.</p>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 6</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 8</span></div>
 </div>
 
 <div class="page">
@@ -235,7 +241,7 @@
     <tr><td>HVAC companies</td><td>Furnace installation, air conditioning, maintenance plans, emergency service.</td></tr>
     <tr><td>Basement renovators</td><td>Basement finishing, legal secondary suites where permitted, waterproofing.</td></tr>
   </table>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 7</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 9</span></div>
 </div>
 
 <div class="page">
@@ -250,7 +256,7 @@
     <div class="card"><strong>No covering pop-ups</strong>Nothing that blocks content on a small screen and is hard to close.</div>
   </div>
   <div class="callout">Action exercise &mdash; the 60-second mobile stress test: on your phone, turn off Wi-Fi, open your website, find your service area and try to submit a mock quote request in under 60 seconds. Note anything that slows you down.</div>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 8</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 10</span></div>
 </div>
 
 <div class="page">
@@ -264,7 +270,7 @@
     <div class="card"><strong>Test on a real connection</strong>Desktop Wi-Fi hides problems a customer's cellular connection won't.</div>
     <div class="card"><strong>Static, simple hosting</strong>A hand-built, static site has fewer moving parts to slow down or go wrong than a heavy content-management system.</div>
   </div>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 9</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 11</span></div>
 </div>
 
 <div class="page">
@@ -278,7 +284,7 @@
     <li>Remove anything that isn't helping someone decide to contact you.</li>
     <li>Put a trust signal (reviews, licence, years in business) near the CTA, not buried at the bottom.</li>
   </div>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 10</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 12</span></div>
 </div>
 
 <div class="page">
@@ -291,7 +297,7 @@
     <div class="card"><strong>Match the CTA to the urgency</strong>"Call now for emergency service" reads differently than "Book your free estimate."</div>
     <div class="card"><strong>Keep the form short</strong>Name, phone, what you need, city. Ask for more only after the first contact.</div>
   </div>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 11</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 13</span></div>
 </div>
 
 <div class="page">
@@ -304,7 +310,7 @@
     <div class="card"><strong>Show real reviews, linked to their source</strong>A screenshot without a link invites doubt.</div>
     <div class="card"><strong>Put a real person on the About page</strong>A name and a face, not a stock photo of someone else's team.</div>
   </div>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 12</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 14</span></div>
 </div>
 
 <div class="page">
@@ -317,7 +323,7 @@
     <div class="card"><strong>Show the finished work clearly</strong>Wide enough to see the whole job, close enough to see the quality.</div>
     <div class="card"><strong>Update it regularly</strong>A gallery that stops three years ago reads as a business that's slowed down.</div>
   </div>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 13</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 15</span></div>
 </div>
 
 <div class="page">
@@ -328,7 +334,7 @@
     <div class="card"><strong>Use real jobs once you have them</strong>Matching angle and lighting between the before and after shot makes the comparison credible.</div>
     <div class="card"><strong>Label concept examples honestly</strong>If you're using an illustrative example before you have your own real photos, say so plainly &mdash; a believable-looking fake is worse than an honest "example only."</div>
   </div>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 14</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 16</span></div>
 </div>
 
 <div class="page">
@@ -341,7 +347,7 @@
     <div class="card"><strong>Website relevance</strong>Whether your site clearly names your services and service area.</div>
   </div>
   <p>Local SEO is the ongoing work of strengthening all three &mdash; it isn't a one-time setup you finish and forget. Results vary by location, device and the exact words someone searches; nobody can honestly guarantee a specific ranking.</p>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 15</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 17</span></div>
 </div>
 
 <div class="page">
@@ -354,7 +360,7 @@
     <div class="card"><strong>Upload photos regularly</strong>Recent project photos, not a one-time batch from years ago.</div>
     <div class="card"><strong>Keep hours and information current</strong>Wrong hours cost you a visit the moment someone shows up closed.</div>
   </div>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 16</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 18</span></div>
 </div>
 
 <div class="page">
@@ -366,7 +372,7 @@
     <div class="card"><strong>Respond to every review</strong>Good and bad. A thoughtful response to a bad review often reassures more than a pile of five-star ones.</div>
     <div class="card"><strong>Never buy or incentivize reviews</strong>It breaks every platform's rules and risks your profile being suspended entirely.</div>
   </div>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 17</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 19</span></div>
 </div>
 
 <div class="page">
@@ -374,7 +380,7 @@
   <h2>17. Directory submissions</h2>
   <p>Beyond Google, homeowners and Google's own ranking systems both check other directories &mdash; general ones like Bing Places, Apple Business Connect, Yelp and Yellow Pages, and trade-specific ones like HomeStars. Being listed, accurately, across the relevant ones is part of looking established.</p>
   <p>Consistency matters more than sheer volume &mdash; ten accurate listings beat thirty with mismatched phone numbers.</p>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 18</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 20</span></div>
 </div>
 
 <div class="page">
@@ -382,7 +388,7 @@
   <h2>18. Citation consistency</h2>
   <p>A "citation" is any place online your business name, address and phone number appear. When they match exactly everywhere, it's one more signal to Google that your business is real and established at that location. When they don't &mdash; an old number here, a slightly different business name there &mdash; it quietly works against you.</p>
   <div class="callout">Pick one canonical format for your name, address and phone number, and fix every listing to match it exactly before adding new ones.</div>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 19</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 21</span></div>
 </div>
 
 <div class="page">
@@ -393,7 +399,7 @@
     <div class="card"><strong>One logo, used everywhere</strong>Website, truck, uniform and business card &mdash; the same mark, not a slightly different version on each.</div>
     <div class="card"><strong>A small, deliberate colour palette</strong>Two to four colours, used consistently, not whatever's closest in the moment.</div>
   </div>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 20</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 22</span></div>
 </div>
 
 <div class="page">
@@ -406,7 +412,7 @@
     <div class="card"><strong>Behind the build</strong>A short clip of the actual work in progress.</div>
     <div class="card"><strong>The offer</strong>A direct call to action, occasionally &mdash; not every post.</div>
   </div>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 21</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 23</span></div>
 </div>
 
 <div class="page">
@@ -414,7 +420,7 @@
   <h2>21. Content marketing</h2>
   <p>Writing honest answers to the questions your customers actually ask &mdash; "how much does a basement renovation cost," "how long does a roof replacement take" &mdash; earns search traffic and builds trust before the phone ever rings.</p>
   <p>One well-answered question, written in plain language, is worth more than a dozen generic "why choose us" pages.</p>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 22</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 24</span></div>
 </div>
 
 <div class="page">
@@ -425,7 +431,7 @@
     <div class="card"><strong>Track every call and form</strong>Back to its source &mdash; which page, which channel.</div>
     <div class="card"><strong>Review it monthly, not yearly</strong>Small, frequent checks catch a broken form fast; a yearly review doesn't.</div>
   </div>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 23</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 25</span></div>
 </div>
 
 <div class="page">
@@ -438,7 +444,7 @@
     <li>Citation consistency across the directories that matter for your trade.</li>
     <li>Only then: paid search or social advertising, pointed at a site that can actually convert the clicks.</li>
   </ol>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 24</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 26</span></div>
 </div>
 
 <div class="page">
@@ -446,7 +452,7 @@
   <h2>24. 30-day action plan</h2>
   <div class="week">
     <h4>Week 1 &mdash; Website basics</h4>
-    <p>Make the phone number tappable. Confirm the contact form works end to end. Check the mobile stress test from page 8. Compress your largest photos.</p>
+    <p>Make the phone number tappable. Confirm the contact form works end to end. Check the mobile stress test from page 10. Compress your largest photos.</p>
   </div>
   <div class="week">
     <h4>Week 2 &mdash; Google Business Profile and reviews</h4>
@@ -460,7 +466,7 @@
     <h4>Week 4 &mdash; Branding, content and tracking</h4>
     <p>Confirm your logo and colours match across site, truck and cards. Publish one honest answer to a real customer question. Set up call/form tracking so next month is measured, not guessed.</p>
   </div>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 25</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 27</span></div>
 </div>
 
 <div class="page">
@@ -482,7 +488,7 @@
     <li>At least one genuinely useful page answering a real customer question</li>
     <li>Calls and form submissions tracked to their source</li>
   </ul>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 26</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 28</span></div>
 </div>
 
 <div class="page">
@@ -493,7 +499,7 @@
   <h2 style="margin-top:28px">References</h2>
   <p style="font-size:10pt">53% of mobile visits are abandoned when a page takes longer than three seconds to load &mdash; Google / SOASTA research.<br>2.35% average website conversion rate, with top performers at 5% and above &mdash; WordStream benchmark data.</p>
   <p style="font-size:9.5pt;color:var(--ink-soft);margin-top:18px">&copy; WebConvertPro. This guide is general educational information, not a guarantee of search ranking, enquiry volume or revenue for any specific business.</p>
-  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 27</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 29</span></div>
 </div>
 
 </body>
