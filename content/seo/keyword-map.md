@@ -54,5 +54,22 @@ Ajax (published, `/web-design-ajax/`), Pickering, Whitby, Oshawa, Clarington, Sc
 
 URL format: `/web-design-<city>/`. The Ajax page was built from the homepage template (`src/index.njk`), by request, rather than the `/web-design/` service-page template — pick whichever base fits the next city when you build one.
 
-## Trade pages (later)
-"Website design for roofers", "for HVAC companies", "for landscapers", "for renovation contractors", "for painters", "for cleaning companies". Each gets its own page and demo site.
+## Trade pages (published 2026-11-29)
+Eight trade landing pages built from a shared layout (`src/_includes/layouts/trade-page.njk`) with
+genuinely distinct copy per trade (pain points, features, local SEO guidance, FAQs) — not a
+template with the trade name swapped. All primary keywords below are unverified (topical judgment
+only, no Semrush units available) — see `used-keywords.md` for the per-page detail.
+
+| Page | Primary keyword |
+|---|---|
+| `/roofing/` | website design for roofing companies |
+| `/hvac/` | website design for hvac companies |
+| `/plumbing/` | website design for plumbing companies |
+| `/renovations/` | website design for renovation companies |
+| `/landscaping/` | website design for landscaping companies |
+| `/electrical/` | website design for electrical contractors |
+| `/painting/` | website design for painting companies |
+| `/general-contractors/` | website design for general contractors |
+
+Not yet built: per-city variants of each trade (e.g. "roof repair Whitby") — queued, same as the
+local city pages above.

@@ -457,6 +457,8 @@ body.ba-lock { overflow: hidden; }
 
 .areas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
 .areas span { border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 500; background: #fff; }
+.areas a { text-decoration: none; color: inherit; }
+.areas a:hover span { border-color: var(--ink); background: var(--mist); }
 
 .prose { max-width: 44rem; }
 .prose h2 { font-size: 1.6rem; margin: 40px 0 12px; }

@@ -1,0 +1,48 @@
+---
+title: "Website Design for Landscaping Companies in the GTA | WebConvertPro"
+description: "Websites built for landscaping companies in the GTA: seasonal project galleries, maintenance plan signups, visual-first design. See your free preview before you pay."
+tradeSlug: landscaping
+tradeName: Landscaping
+tradeNameLower: landscaping
+h1: "Website Design for Landscaping Companies in the GTA"
+photo: "/assets/img/industries/landscaping.jpg"
+photoAlt: "Landscaper working in a garden"
+lede: "Landscaping is sold on photos, not paragraphs. A homeowner deciding between companies is scrolling through outdoor living projects picturing their own backyard — your site either shows that off or it doesn't."
+painHeading: "Landscaping has two very different kinds of customer"
+painPoints:
+  - h3: "Project work and recurring maintenance need different paths"
+    p: "A homeowner wanting a full backyard redesign and one wanting weekly lawn care are looking for completely different things — a site that treats them the same loses both."
+  - h3: "Demand is seasonal and front-loaded"
+    p: "Spring is when most project inquiries happen. A site that isn't ready to make a strong first impression before the season starts misses the busiest window of the year."
+  - h3: "It's a visual-first decision"
+    p: "Text-heavy descriptions of \"quality work\" mean nothing next to an actual photo of a finished patio or garden. Companies without a strong photo gallery struggle to stand out, regardless of how good the work actually is."
+demoImage: "/assets/img/portfolio/portfolio-evergreen-landscaping.jpg"
+demoImageAlt: "Concept website homepage for a fictional landscaping company"
+demoCaption: "Concept example for a fictional landscaping company — not a real client site."
+features:
+  - h3: "Seasonal project gallery"
+    p: "Outdoor living spaces, patios, gardens and hardscaping organized as a browsable gallery, built to be refreshed each season."
+  - h3: "Maintenance plan signup, separate from project inquiries"
+    p: "A clear path for recurring lawn care and maintenance, distinct from the one-time project quote request."
+  - h3: "Hardscape and outdoor living portfolio section"
+    p: "Patios, retaining walls, fire features and outdoor kitchens shown separately from planting and lawn work, since they're sold differently."
+  - h3: "Seasonal homepage messaging"
+    p: "Copy that shifts from \"book your spring cleanup\" to \"fall leaf cleanup now booking\" as the year moves, instead of staying static."
+  - h3: "Simple project quote form"
+    p: "A short form asking for project type and rough size, so inquiries arrive with enough context for a useful first call."
+seoIntro: "Landscaping searches split between project work and recurring maintenance — both deserve their own visibility."
+seoPoints:
+  - "Target both project and maintenance terms — \"landscaping company [city]\" and \"lawn care [city]\" are different searches"
+  - "Google Business Profile category set to \"Landscaper\", with design, maintenance and hardscaping listed as separate services"
+  - "Seasonal Google posts timed ahead of spring and fall rushes"
+  - "Photos of finished projects uploaded regularly — landscaping profiles benefit more from fresh photos than almost any other trade"
+brandingNote: "A consistent, natural colour palette and clean logo across your website, truck signage and proposal documents helps a landscaping company look like a design-minded business rather than a mow-and-go crew — a real differentiator in a crowded trade."
+faqs:
+  - q: "Can the site separate maintenance plans from one-time project work?"
+    a: "Yes — this is one of the standard features for a landscaping site, since the two are sold very differently."
+  - q: "Can we update the homepage seasonally without redesigning it?"
+    a: "Yes. We build in sections that are easy to swap seasonally — spring cleanups, summer maintenance, fall cleanup — without touching the rest of the site."
+  - q: "Do you organize our gallery by project type?"
+    a: "Yes. Outdoor living, hardscaping and planting projects as separate galleries is standard, so visitors find relevant work quickly."
+  - q: "How fast can a landscaping website go live?"
+    a: "Starter goes live the next business day after you approve your free preview. Growth and Growth Partner are custom builds over two to three weeks."

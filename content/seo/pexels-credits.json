@@ -418,5 +418,47 @@
     "photographerUrl": "https://www.pexels.com/@jalekho",
     "pexelsUrl": "https://www.pexels.com/photo/female-engineer-inspecting-construction-site-37779772/",
     "publicPath": "/assets/img/portfolio/social-content-concept.jpg"
+  },
+  "industries": {
+    "hvac": {
+      "alt": "HVAC technician servicing an air conditioning unit",
+      "query": "hvac technician air conditioner repair",
+      "photographer": "José Andrés  Pacheco Cortes",
+      "photographerUrl": "https://www.pexels.com/@jose-andres-pacheco-cortes-3641213",
+      "pexelsUrl": "https://www.pexels.com/photo/man-drilling-an-aircon-casing-5463581/",
+      "publicPath": "/assets/img/industries/hvac.jpg"
+    },
+    "electrical": {
+      "alt": "Electrician working on an electrical panel",
+      "query": "electrician working panel",
+      "photographer": "Fatih Yurtman",
+      "photographerUrl": "https://www.pexels.com/@fatihyurtman",
+      "pexelsUrl": "https://www.pexels.com/photo/electrician-by-fuse-box-17842832/",
+      "publicPath": "/assets/img/industries/electrical.jpg"
+    },
+    "painting": {
+      "alt": "Professional painter painting an interior wall",
+      "query": "painter painting interior wall",
+      "photographer": "Pavel Danilyuk",
+      "photographerUrl": "https://www.pexels.com/@pavel-danilyuk",
+      "pexelsUrl": "https://www.pexels.com/photo/woman-painting-a-wall-using-a-6764270/",
+      "publicPath": "/assets/img/industries/painting.jpg"
+    },
+    "general-contracting": {
+      "alt": "Home addition under construction with scaffolding at a residential house",
+      "query": "contractor renovating house exterior",
+      "photographer": "Brett Jordan",
+      "photographerUrl": "https://www.pexels.com/@brett-jordan",
+      "pexelsUrl": "https://www.pexels.com/photo/residential-home-construction-and-renovation-28885519/",
+      "publicPath": "/assets/img/industries/general-contracting.jpg"
+    },
+    "landscaping": {
+      "alt": "Landscaper working in a garden",
+      "query": "landscaper working garden outdoor",
+      "photographer": "Aleksander Dumała",
+      "photographerUrl": "https://www.pexels.com/@stitch",
+      "pexelsUrl": "https://www.pexels.com/photo/man-cutting-a-hedge-with-a-trimmer-in-the-garden-24595769/",
+      "publicPath": "/assets/img/industries/landscaping.jpg"
+    }
   }
 }

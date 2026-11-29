@@ -11,6 +11,7 @@ const pages = [
   "/blog/", "/blog/how-to-choose-a-web-designer/", "/privacy/", "/preview/", "/locations/",
   "/free-website-audit/", "/local-seo-audit/", "/directory-scan/", "/branding-preview/",
   "/resources/", "/tools/", "/tools/website-opportunity-calculator/", "/resources/contractor-growth-playbook/", "/resources/competitor-analysis/", "/digital-growth-assessment/",
+  "/roofing/", "/hvac/", "/plumbing/", "/renovations/", "/landscaping/", "/electrical/", "/painting/", "/general-contractors/",
 ];
 const widths = [375, 768, 1440];
 const shotWidths = [390, 1440];

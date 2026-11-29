@@ -377,3 +377,43 @@ Verified: smooth-scroll from every updated CTA lands on the heading without the 
 it; the relocated form submits through the exact same async success/error/retry system unchanged;
 mobile section order matches spec exactly (headline → description → CTAs → mockup → trust → new
 section); all 22 automated checks still pass.
+
+## 18. Eight industry landing pages (Phase 4, 2026-11-29)
+
+Built from one shared, data-driven layout (`src/_includes/layouts/trade-page.njk`, same collection
+pattern as blog posts — `src/trades/trades.json` sets the shared layout/permalink) so structure and
+JSON-LD stay consistent, while every page's actual copy (pain points, recommended features, local
+SEO guidance, branding note, FAQs) is genuinely distinct per trade, not a template with the name
+swapped: `/roofing/`, `/hvac/`, `/plumbing/`, `/renovations/`, `/landscaping/`, `/electrical/`,
+`/painting/`, `/general-contractors/`. Checked `used-keywords.md`/`keyword-map.md` first — these
+were already queued there as "Trade pages (later)", nothing duplicated. Primary keywords are
+unverified (topical judgment only, no Semrush units) and logged as such.
+
+Each page's "website design demonstration" uses a real existing portfolio concept image where one
+exists for that exact trade (roofing, renovations, landscaping), and the homepage's reusable live
+`.mock-new` HTML mockup, re-skinned with trade-specific copy, for the four that don't (HVAC,
+plumbing, electrical, painting, general contracting) — honest either way, nothing implies these are
+real client sites. Fetched 5 real lifestyle photos from Pexels for trades that had none
+(`scripts/fetch-trade-photos.mjs`, same pattern as the existing blog-photo pipeline) after the
+first general-contracting result turned out to be a large commercial high-rise site — wrong fit
+for a home-improvement positioned business — and was swapped for a residential home-addition photo
+instead.
+
+Wired internal linking both directions: the homepage's industry tiles (previously unlinked images)
+and the portfolio's four "Get a website like this" CTAs (previously generic `/contact/` links) now
+point at the matching trade page; each trade page cross-links to the other seven.
+
+Caught and fixed a real content bug before shipping: a blanket `| lower` Nunjucks filter on
+`tradeName` turned "HVAC" into "hvac" in several headings, reading as a typo. Replaced with an
+explicit `tradeNameLower` field per trade (kept as "HVAC" there, lowercased naturally elsewhere),
+and rewrote one heading ("What your hvac/roofing/etc. website could look like") to sidestep a
+related a/an grammar issue rather than add still another per-trade field.
+
+Test suite extended to 24 checks (2 new: all 8 pages load with unique titles and a working form;
+homepage/portfolio links resolve to the right trade pages). Two failures seen on one run turned out
+to be the same transient flakiness documented earlier in this file (font-load race in the visual
+audit; resource contention closing the portfolio modal) — both confirmed passing in isolation and
+on a clean re-run, not real regressions.
+
+Not yet done, flagged rather than silently skipped: per-city variants of each trade page (e.g.
+"roof repair Whitby") are queued in `keyword-map.md` but not built.

@@ -1,0 +1,10 @@
+[
+  { "slug": "general-contractors", "name": "General Contracting" },
+  { "slug": "roofing", "name": "Roofing" },
+  { "slug": "hvac", "name": "HVAC" },
+  { "slug": "plumbing", "name": "Plumbing" },
+  { "slug": "renovations", "name": "Renovations" },
+  { "slug": "landscaping", "name": "Landscaping" },
+  { "slug": "electrical", "name": "Electrical" },
+  { "slug": "painting", "name": "Painting" }
+]

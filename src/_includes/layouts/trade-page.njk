@@ -1,0 +1,150 @@
+---
+layout: layouts/base.njk
+nav: false
+---
+{%- set tradeSchema = {
+  "@context": "https://schema.org", "@type": "Service", "name": "Website design for " + tradeName,
+  "serviceType": "Website design", "description": description,
+  "url": site.url + page.url, "provider": { "@id": site.url + "/#business" },
+  "areaServed": [{"@type": "AdministrativeArea", "name": "Durham Region"}, {"@type": "AdministrativeArea", "name": "Toronto"}, {"@type": "AdministrativeArea", "name": "York Region"}, {"@type": "AdministrativeArea", "name": "Peel Region"}, {"@type": "AdministrativeArea", "name": "Halton Region"}],
+  "offers": { "@type": "Offer", "priceCurrency": "CAD", "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "CAD", "minPrice": 799 } }
+} -%}
+{%- set crumbSchema = {
+  "@context": "https://schema.org", "@type": "BreadcrumbList",
+  "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": site.url + "/"}, {"@type": "ListItem", "position": 2, "name": tradeName, "item": site.url + page.url}]
+} -%}
+<script type="application/ld+json">{{ tradeSchema | dump | safe }}</script>
+<script type="application/ld+json">{{ crumbSchema | dump | safe }}</script>
+{%- if faqs and faqs.length %}
+<script type="application/ld+json">{{ faqs | faqPageSchema | dump | safe }}</script>
+{%- endif %}
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / {{ tradeName }}</nav>
+    <h1>{{ h1 }}</h1>
+    <p class="lede">{{ lede }}</p>
+    <div class="btn-row"><a class="btn btn--primary" href="#plan" data-track-cta="trade_{{ tradeSlug }}_hero">Get my free preview</a><a class="btn btn--ghost" href="#trade-pricing">See pricing</a></div>
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="pain-h">
+  <div class="wrap split">
+    <div>
+      <img src="{{ photo }}" alt="{{ photoAlt }}" width="940" height="627" loading="lazy" decoding="async" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); width:100%; height:auto; display:block;">
+    </div>
+    <div>
+      <h2 id="pain-h">{{ painHeading }}</h2>
+      <div class="rows">
+        {%- for p in painPoints %}
+        <div class="row"><h3>{{ p.h3 }}</h3><p>{{ p.p }}</p></div>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="demo-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="demo-h">What your {{ tradeNameLower }} website could look like</h2>
+      <p class="lede">An example only, built for a fictional business so you can see the format. Yours is built around your real business.</p>
+    </div>
+    {%- if demoImage %}
+    <figure>
+      <img src="{{ demoImage }}" alt="{{ demoImageAlt }}" loading="lazy" style="width:100%; height:auto; border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); display:block;">
+      <figcaption class="portfolio-note" style="margin-top:14px">{{ demoCaption }}</figcaption>
+    </figure>
+    {%- else %}
+    <div class="preview-frame" style="aspect-ratio:16/10; max-width:760px; margin:0 auto;">
+      <div class="mock-new">
+        <div class="top"><span class="brand">{{ mockBrand }}</span><span class="call">Call (905) 555-0100</span></div>
+        <div class="hero-m">
+          <div>
+            <p class="h">{{ mockHeadline }}</p>
+            <p class="s">{{ mockSub }}</p>
+            <span class="cta">{{ mockCta or "Get my free quote" }}</span>
+          </div>
+          <div class="photo"><img src="{{ photo }}" alt="" loading="lazy"></div>
+        </div>
+        <div class="chips">{%- for c in mockChips %}<span>{{ c }}</span>{% endfor %}</div>
+      </div>
+    </div>
+    <p class="portfolio-note" style="text-align:center;margin-top:14px">Concept example — not a real client site.</p>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="features-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="features-h">Website features built for {{ tradeNameLower }}</h2></div>
+    <div class="rows">
+      {%- for f in features %}
+      <div class="row"><h3>{{ f.h3 }}</h3><p>{{ f.p }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="seo-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="seo-h">Local SEO for {{ tradeNameLower }}</h2>
+      <p class="lede">{{ seoIntro }}</p>
+    </div>
+    <div>
+      <ul class="plain-list">
+        {%- for s in seoPoints %}
+        <li>{{ s }}</li>
+        {%- endfor %}
+      </ul>
+      <a class="more" href="/google-business-profile/">How Google Business Profile support works</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="branding-h">
+  <div class="wrap" style="text-align:center">
+    <div class="section-head" style="margin-left:auto;margin-right:auto">
+      <h2 id="branding-h">Branding considerations for {{ tradeNameLower }}</h2>
+      <p class="lede" style="margin:0 auto">{{ brandingNote }}</p>
+    </div>
+    <div class="btn-row" style="justify-content:center"><a class="btn btn--ghost" href="/branding/" data-track-cta="trade_{{ tradeSlug }}_branding">Explore branding</a></div>
+  </div>
+</section>
+
+<section class="section" id="trade-pricing" aria-labelledby="pricing-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="pricing-h">Clear pricing, quoted up front</h2>
+      <p class="lede">Starting prices in Canadian dollars — your final price depends on your website's pages, integrations and service area.</p>
+    </div>
+    {% include "partials/pricing-plans.njk" %}
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="faq-h">{{ tradeName }} website questions</h2></div>
+    <div class="faq">
+      {%- for f in faqs %}
+      <details><summary>{{ f.q }}</summary><div><p>{{ f.a }}</p></div></details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="also-h">
+  <div class="wrap" style="text-align:center">
+    <div class="section-head" style="margin-left:auto;margin-right:auto">
+      <h2 id="also-h">Also serving other home services trades</h2>
+    </div>
+    <div class="areas">
+      {%- for t in trades %}
+      {%- if t.slug != tradeSlug %}<a href="/{{ t.slug }}/" style="color:inherit;text-decoration:none"><span>{{ t.name }}</span></a>{% endif %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{% set formHeading = formHeading or ("Get your free " + tradeName + " website preview") %}{% set formSub = formSub or ("Send us your business name and the city you serve. We'll build a working draft of your new homepage, free, within one business day.") %}{% set formSource = tradeSlug %}{% set formDefault = "starter" %}{% set formBullets = formBullets or ["Ready within one business day", "Built for your trade and your city, not a stock demo", "No payment details needed to see it"] %}{% include "partials/lead-form.njk" %}

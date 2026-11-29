@@ -108,6 +108,54 @@ Every primary keyword that already has a page. The `/blog` and `/service` skills
 - **Secondaries:** brand identity design, business branding services, construction company logo design
 - **Source:** verified via Semrush `phrase_these` (database `ca`): volume 260/mo, difficulty 20. The originally-proposed primary "small business branding services GTA" was checked too and returned zero tracked volume — not used. "logo design durham region", "logo design ajax" and "contractor branding services" also returned zero volume and were dropped from the secondary cluster.
 
+### website design for roofing companies
+- **Page:** `/roofing/`
+- **Type:** Trade landing page
+- **Secondaries:** roofer website design, roof repair [city] (per-city, not yet built as separate pages)
+- **Source:** not verified via Semrush (no API units available) — picked on topical judgment per `keyword-map.md`'s "Trade pages (later)" queue. Real person-search plausibility: high (matches "roofer website" search pattern seen across the web-design niche).
+
+### website design for hvac companies
+- **Page:** `/hvac/`
+- **Type:** Trade landing page
+- **Secondaries:** hvac contractor website, furnace repair [city] (not yet built)
+- **Source:** unverified, topical judgment — see note on `/roofing/` above.
+
+### website design for plumbing companies
+- **Page:** `/plumbing/`
+- **Type:** Trade landing page
+- **Secondaries:** plumber website design, emergency plumber [city] (not yet built)
+- **Source:** unverified, topical judgment.
+
+### website design for renovation companies
+- **Page:** `/renovations/`
+- **Type:** Trade landing page
+- **Secondaries:** renovation contractor website, kitchen renovation [city] (not yet built)
+- **Source:** unverified, topical judgment.
+
+### website design for landscaping companies
+- **Page:** `/landscaping/`
+- **Type:** Trade landing page
+- **Secondaries:** landscaper website design, lawn care [city] (not yet built)
+- **Source:** unverified, topical judgment.
+
+### website design for electrical contractors
+- **Page:** `/electrical/`
+- **Type:** Trade landing page
+- **Secondaries:** electrician website design, panel upgrade [city] (not yet built)
+- **Source:** unverified, topical judgment.
+
+### website design for painting companies
+- **Page:** `/painting/`
+- **Type:** Trade landing page
+- **Secondaries:** house painter website, exterior painting [city] (not yet built)
+- **Source:** unverified, topical judgment.
+
+### website design for general contractors
+- **Page:** `/general-contractors/`
+- **Type:** Trade landing page
+- **Secondaries:** general contractor website design, home addition [city] (not yet built)
+- **Source:** unverified, topical judgment.
+
 ---
 
 ## How to add an entry

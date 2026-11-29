@@ -1,0 +1,48 @@
+---
+title: "Website Design for Renovation Companies in the GTA | WebConvertPro"
+description: "Websites built for renovation companies in the GTA: project galleries, before-and-after comparisons, clear quote requests. See your free preview before you pay."
+tradeSlug: renovations
+tradeName: Renovations
+tradeNameLower: renovation
+h1: "Website Design for Renovation Companies in the GTA"
+photo: "/assets/img/industries/renovations.jpg"
+photoAlt: "Contractors renovating a building"
+lede: "A kitchen or basement renovation is one of the biggest purchases a homeowner makes in their house — they're not calling the first result, they're scrolling through photos of finished work trying to picture their own space."
+painHeading: "Renovation decisions are slow, visual, and budget-sensitive"
+painPoints:
+  - h3: "Homeowners want to see finished work before anything else"
+    p: "A renovation company's site lives or dies on its project photos. Generic stock imagery or a thin gallery makes even excellent work look unremarkable."
+  - h3: "It's a big-ticket decision made over weeks, not minutes"
+    p: "Unlike an emergency repair, renovation shoppers compare multiple companies over days or weeks. A site needs to hold their attention and give them a reason to come back, not just capture one visit."
+  - h3: "Budget uncertainty is the biggest objection"
+    p: "Without some sense of what projects typically cost, homeowners hesitate to even request a quote, worried it'll be wildly out of range."
+demoImage: "/assets/img/portfolio/portfolio-oakline-renovations.jpg"
+demoImageAlt: "Concept website shown on laptop and phone for a fictional renovation company"
+demoCaption: "Concept example for a fictional renovation company — not a real client site. Drag to compare on the homepage's before-and-after demo."
+features:
+  - h3: "Project gallery organized by room type"
+    p: "Kitchens, bathrooms, basements and additions as separate, browsable galleries, not one long mixed photo dump."
+  - h3: "Interactive before-and-after comparisons"
+    p: "A drag-to-compare slider for transformation projects — the single most effective visual a renovation site can show."
+  - h3: "Clear quote request form"
+    p: "A short form asking for project type and rough scope, so you get useful information before the first call instead of starting from zero."
+  - h3: "Cost transparency section"
+    p: "General guidance on what different project types typically involve, enough to set expectations without pretending to quote sight unseen."
+  - h3: "Process and timeline explanation"
+    p: "A simple walkthrough of what happens from first call to finished project, which reduces the \"what am I getting into\" hesitation."
+seoIntro: "Renovation searches are specific to project type and location. Treat them as separate pages, not one general page."
+seoPoints:
+  - "Target project-specific terms by city — \"kitchen renovation [city]\" and \"basement renovation [city]\" separately"
+  - "Google Business Profile category set to \"Home improvement\" or more specific where available, with services listed individually"
+  - "Photos of completed projects uploaded regularly to your Google Business Profile"
+  - "Consistent listings across Google, Bing and home-improvement directories"
+brandingNote: "Photography quality matters more for renovation companies than almost any other trade — a consistent, well-lit style across your gallery, website and social content does more for credibility here than logo design alone."
+faqs:
+  - q: "Can the site show a before-and-after slider like the one on your homepage?"
+    a: "Yes — that's one of the standard features for a renovation website, built with your own project photos."
+  - q: "Do you organize our gallery by project type?"
+    a: "Yes. Kitchens, bathrooms, basements and additions as separate galleries is standard, so visitors find relevant work quickly."
+  - q: "Can the site give rough cost guidance without a formal quote?"
+    a: "Yes, if you want it — a general cost-expectations section is optional and written carefully to avoid over-promising."
+  - q: "How fast can a renovation company's website go live?"
+    a: "Starter goes live the next business day after you approve your free preview. Growth and Growth Partner, which fit most renovation companies' project galleries better, are custom builds over two to three weeks."

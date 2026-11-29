@@ -303,6 +303,32 @@ async function main() {
     await page.close();
   });
 
+  console.log("\nIndustry trade pages");
+  await record("all 8 trade pages load with unique titles and a working lead form", async () => {
+    const slugs = ["roofing", "hvac", "plumbing", "renovations", "landscaping", "electrical", "painting", "general-contractors"];
+    const page = await browser.newPage();
+    const titles = new Set();
+    for (const slug of slugs) {
+      const res = await page.goto(BASE + "/" + slug + "/", { waitUntil: "networkidle" });
+      assert(res && res.status() === 200, `${slug} did not return 200`);
+      const title = await page.title();
+      assert(!titles.has(title), `duplicate <title> across trade pages: "${title}"`);
+      titles.add(title);
+      assert((await page.locator('form[data-lead-form="' + slug + '"]').count()) === 1, `${slug} missing its lead form`);
+    }
+    await page.close();
+  });
+
+  await record("homepage industry tiles and portfolio CTAs link to the matching trade pages", async () => {
+    const page = await browser.newPage();
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    const tileHrefs = await page.locator(".industry-tile").evaluateAll((els) => els.map((e) => e.getAttribute("href")));
+    assert(tileHrefs.includes("/roofing/") && tileHrefs.includes("/plumbing/") && tileHrefs.includes("/renovations/"), `industry tiles missing expected links: ${tileHrefs}`);
+    const portfolioHrefs = await page.locator(".work-card .more").evaluateAll((els) => els.map((e) => e.getAttribute("href")));
+    assert(portfolioHrefs.every((h) => !h.includes("/contact/")), `a portfolio CTA still points at /contact/ instead of a trade page: ${portfolioHrefs}`);
+    await page.close();
+  });
+
   console.log("\nVSL landing page (/preview/)");
   await record("VSL placeholder renders (no fabricated thumbnail) when no video is configured", async () => {
     const page = await browser.newPage();
