@@ -36,7 +36,7 @@ for (const path of pages) {
     if (overflowPx > 1) results.overflow.push(`${path} @ ${width}px: scrollWidth exceeds viewport by ${overflowPx}px`);
 
     const bigIcons = await page.evaluate(() => {
-      const skip = (el) => el.closest(".logo, .hero-visual, .frame, .preview-frame, .mock-new, .mock-old, .work-frame, .brand-hero-concept, .concept-head, img");
+      const skip = (el) => el.closest(".logo, .hero-visual, .frame, .preview-frame, .mock-new, .mock-old, .work-frame, .brand-hero-concept, .concept-head, img, .coverage-map");
       const found = [];
       document.querySelectorAll("svg").forEach((svg) => {
         if (skip(svg)) return;

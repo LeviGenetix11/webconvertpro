@@ -495,3 +495,47 @@ form submission check specifically.
 automatically, no nurture email has ever been sent, no lead has ever been auto-scored — all of that
 needs a real Formspree plan upgrade (free tier has no webhooks) and a Brevo signup first, neither
 of which this phase creates, per the standing instruction against paid accounts/credentials.
+
+## 22. Real appointment booking live; honest service-area map instead of a fabricated heatmap (2026-11-29)
+
+**Appointment booking connected.** `site.calendarUrl` was blank from Phase 1.5 onward — every
+"Book a free audit"/"Book a time" button sitewide (header, homepage, pricing plans, sticky mobile
+CTA, thank-you-page appointment block) was built to use it the moment it was set, with no further
+code change needed. Set to the real Google Calendar/Meet booking link. Updated the three docs that
+described it as unconfigured (`content/brand/offers-and-pricing.md`,
+`content/crm/placeholder-audit.md`, `content/seo/gbp-webconvertpro.md`) and replaced the old "absent
+when unconfigured" test with 2 new checks confirming the block renders with the correct href.
+
+**Google Maps ranking heatmap — still not built, by design.** Asked directly about this: a real
+rank-position heatmap (the Local Falcon/BrightLocal style — search ranking at a grid of points
+around a location) needs a paid geo-grid rank-tracking account that doesn't exist here, and nothing
+in this stack (including Semrush's Position Tracking toolkit, checked directly) produces that kind
+of grid data — only city-level keyword rank, which isn't the same thing. Faking a heatmap would
+violate the project's proof rule as directly as a fake testimonial would. Given the choice between
+getting a paid grid-rank account, trying Semrush's more limited real data, or building something
+honestly different, the call was: **build a real service-area map instead, with no ranking claim
+at all.**
+
+Added to `/locations/`: an interactive Leaflet.js map (CDN, no API key, no billing — OpenStreetMap
+tiles) with a real pin for every one of the 31 cities/districts the service-area page already lists,
+using genuine public town-centre coordinates. Ajax (home base) is marked distinctly in green;
+everywhere else in brand blue. Clicking a pin opens a popup linking to that city's region card
+further up the same page. The section's own copy states plainly that this shows coverage, not
+search ranking. Updated `/tools/` to stop describing the "heatmap" gap in isolation and point to
+this page instead.
+
+Caught two bugs in testing, both before they reached the regression suite permanently:
+- The dev server itself hung after several rapid back-to-back file edits mid-session (unrelated to
+  the map code — confirmed by the homepage also going unresponsive) — restarted cleanly, no data
+  lost, consistent with the known OneDrive dev-server fragility already documented in
+  `docs/dev-environment.md`.
+- `scripts/visual-audit.mjs`'s icon-size sweep flagged Leaflet's internal SVG marker-renderer layer
+  as an oversized icon (it legitimately spans the whole map pane) — added a scoped exclusion for
+  `.coverage-map`, the same pattern already used for logos/mockups/photo frames.
+
+Also caught a bug in my own new test: an over-broad regex (`/heatmap|ranking/i`) flagged the page's
+own pre-existing, legitimate copy ("...built to get you ranking in the map pack for your city") as
+if it were a fabricated claim. Narrowed the check to the map section specifically and to the word
+"heatmap" alone — the actual thing that would misrepresent this as ranking data.
+
+Test suite now 29 checks, all passing.

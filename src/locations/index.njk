@@ -98,6 +98,24 @@ nav: "/locations/"
   </div>
 </section>
 
+<section class="section" aria-labelledby="coverage-map-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="coverage-map-h">Our coverage area</h2>
+      <p class="lede">Every town and district listed above, on a map. Click a pin to jump to its region.</p>
+    </div>
+    <div class="coverage-map-wrap">
+      <div id="coverage-map" class="coverage-map" role="img" aria-label="Map of WebConvertPro's service area across Durham, Toronto, York, Peel and Halton Region, centred on our home base in Ajax, Ontario"></div>
+      <noscript><p class="coverage-map-note">Map requires JavaScript. See the full list of cities we serve above.</p></noscript>
+    </div>
+    <div class="coverage-map-legend">
+      <span><i class="dot dot--home"></i> Home base (Ajax)</span>
+      <span><i class="dot dot--area"></i> Service area</span>
+    </div>
+    <p class="coverage-map-note">This shows where we work, not search ranking positions — map tiles © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors.</p>
+  </div>
+</section>
+
 <section class="section section--mist" aria-labelledby="why-local-h">
   <div class="wrap split">
     <div>
@@ -114,3 +132,68 @@ nav: "/locations/"
 </section>
 
 {% set formHeading = "Tell us your city and what you do" %}{% set formSub = "Send us your business name, trade and main city. We build a working first draft of your new homepage within one business day, written for your actual service area, free to see before you pay." %}{% set formSource = "locations" %}{% set formDefault = "not-sure" %}{% set formBullets = ["Written for your city, not a generic template", "Your draft is ready within one business day", "No payment details needed to see it", "One business per trade per city, so your competitor can't get the same site"] %}{% include "partials/lead-form.njk" %}
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+  if (typeof L === "undefined") return;
+  var mapEl = document.getElementById("coverage-map");
+  if (!mapEl) return;
+
+  // Real public coordinates (approximate town/district centres). Not ranking data of any kind.
+  var CITIES = [
+    { name: "Ajax (home base)", region: "#durham-region", lat: 43.8509, lng: -79.0204, home: true },
+    { name: "Pickering", region: "#durham-region", lat: 43.8384, lng: -79.0868 },
+    { name: "Whitby", region: "#durham-region", lat: 43.8975, lng: -78.9429 },
+    { name: "Oshawa", region: "#durham-region", lat: 43.8971, lng: -78.8658 },
+    { name: "Clarington", region: "#durham-region", lat: 43.9119, lng: -78.6909 },
+    { name: "Uxbridge", region: "#durham-region", lat: 44.1066, lng: -79.1204 },
+    { name: "Scugog", region: "#durham-region", lat: 44.1004, lng: -78.9458 },
+    { name: "Brock", region: "#durham-region", lat: 44.4190, lng: -79.1424 },
+    { name: "Downtown Toronto", region: "#toronto", lat: 43.6532, lng: -79.3832 },
+    { name: "Midtown Toronto", region: "#toronto", lat: 43.7050, lng: -79.3985 },
+    { name: "Scarborough", region: "#toronto", lat: 43.7731, lng: -79.2578 },
+    { name: "North York", region: "#toronto", lat: 43.7615, lng: -79.4111 },
+    { name: "Etobicoke", region: "#toronto", lat: 43.6205, lng: -79.5132 },
+    { name: "East York", region: "#toronto", lat: 43.6911, lng: -79.3264 },
+    { name: "York", region: "#toronto", lat: 43.6890, lng: -79.5107 },
+    { name: "Markham", region: "#york-region", lat: 43.8561, lng: -79.3370 },
+    { name: "Richmond Hill", region: "#york-region", lat: 43.8828, lng: -79.4403 },
+    { name: "Vaughan", region: "#york-region", lat: 43.8361, lng: -79.4985 },
+    { name: "Newmarket", region: "#york-region", lat: 44.0592, lng: -79.4613 },
+    { name: "Aurora", region: "#york-region", lat: 44.0065, lng: -79.4504 },
+    { name: "King City", region: "#york-region", lat: 43.9311, lng: -79.5276 },
+    { name: "Whitchurch-Stouffville", region: "#york-region", lat: 43.9709, lng: -79.2542 },
+    { name: "East Gwillimbury", region: "#york-region", lat: 44.0937, lng: -79.4423 },
+    { name: "Georgina", region: "#york-region", lat: 44.2242, lng: -79.4698 },
+    { name: "Mississauga", region: "#peel-region", lat: 43.5890, lng: -79.6441 },
+    { name: "Brampton", region: "#peel-region", lat: 43.7315, lng: -79.7624 },
+    { name: "Caledon", region: "#peel-region", lat: 43.8619, lng: -79.8724 },
+    { name: "Oakville", region: "#halton-region", lat: 43.4675, lng: -79.6877 },
+    { name: "Burlington", region: "#halton-region", lat: 43.3255, lng: -79.7990 },
+    { name: "Milton", region: "#halton-region", lat: 43.5183, lng: -79.8774 },
+    { name: "Halton Hills", region: "#halton-region", lat: 43.6461, lng: -79.9170 }
+  ];
+
+  var map = L.map("coverage-map", { scrollWheelZoom: false }).setView([43.85, -79.45], 9);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom: 18
+  }).addTo(map);
+
+  CITIES.forEach(function (city) {
+    var marker = L.circleMarker([city.lat, city.lng], {
+      radius: city.home ? 9 : 6,
+      color: city.home ? "#4C9230" : "#11529E",
+      fillColor: city.home ? "#65B83F" : "#1769D2",
+      fillOpacity: 0.9,
+      weight: 2
+    }).addTo(map);
+    marker.bindPopup('<strong>' + city.name + '</strong><br><a href="' + city.region + '">See this region</a>');
+    marker.on("click", function () {
+      if (typeof window.wcpTrack === "function") window.wcpTrack("cta_click", { cta_id: "coverage_map_pin", city: city.name });
+    });
+  });
+})();
+</script>

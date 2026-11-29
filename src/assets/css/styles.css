@@ -784,3 +784,15 @@ body.ba-lock { overflow: hidden; }
 .concept-body p:not(.concept-industry) { color: var(--ink-soft); font-size: .92rem; margin: 0 0 14px; }
 @media (max-width: 960px) { .concept-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .concept-grid { grid-template-columns: 1fr; } }
+
+.coverage-map-wrap { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-2); box-shadow: var(--shadow-sm); }
+.coverage-map { height: 440px; border-radius: var(--radius-sm); overflow: hidden; background: var(--mist); }
+.coverage-map-legend { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); padding: 0 4px; font-size: .88rem; color: var(--ink-soft); }
+.coverage-map-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.coverage-map-legend .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.coverage-map-legend .dot--home { background: var(--green); }
+.coverage-map-legend .dot--area { background: var(--cobalt); }
+.coverage-map .leaflet-popup-content-wrapper { border-radius: var(--radius-sm); }
+.coverage-map .leaflet-popup-content { font-family: var(--body); font-size: .92rem; }
+.coverage-map .leaflet-popup-content a { color: var(--cobalt); font-weight: 600; }
+.coverage-map-note { font-size: .82rem; color: var(--ink-soft); margin: var(--space-2) 4px 0; }

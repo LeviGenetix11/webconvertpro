@@ -256,13 +256,18 @@ All 5 are real, already-priced packages from the live site — no gap-filling ne
 
 ```yaml
 booking:
-  enabled: false
-  platform: ""
-  booking_url: ""
+  enabled: true
+  platform: "google_calendar"
+  booking_url: "https://calendar.app.google/qYg6icqLKNFo5WUJ9"
   fallback_cta: "Get my free preview"   # matches the site's actual CTA wording, not the spec's generic "Call now"
 ```
 
-**Note:** the site runs on a lead form (`/contact/`), not a booking calendar, so there's nothing to connect here. `src/_data/site.json` has an unused `calendarUrl` field for a future Google Calendar booking flow — if that gets filled in later, this section should point there instead.
+**Note (updated 2026-11-29):** `src/_data/site.json`'s `calendarUrl` is now set to the Google
+Calendar/Meet booking link above, and every "Book a free audit"/"Book a time" button site-wide
+already points there automatically (see `content/crm/lead-pipeline.md` stage 8). The `booking_url`
+above is the same link, for adding this as a GBP booking button directly on the Google Business
+Profile listing itself — a separate surface from the site, set manually in the GBP dashboard, not
+something this codebase can configure.
 
 ---
 

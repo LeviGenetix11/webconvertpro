@@ -329,6 +329,24 @@ async function main() {
     await page.close();
   });
 
+  console.log("\nService area coverage map");
+  await record("locations page renders a real pin for every listed city, no fabricated ranking claim", async () => {
+    const page = await browser.newPage();
+    await page.goto(BASE + "/locations/", { waitUntil: "load" });
+    await page.waitForSelector(".leaflet-container", { timeout: 15000 });
+    await page.waitForTimeout(1200);
+    const markerCount = await page.locator(".leaflet-interactive").count();
+    assert(markerCount === 31, `expected 31 city markers, got ${markerCount}`);
+    const mapSectionText = await page.locator("section:has(#coverage-map-h)").textContent();
+    assert(!/heatmap/i.test(mapSectionText), "coverage map copy must not claim to be a ranking heatmap, which doesn't exist");
+    const first = page.locator(".leaflet-interactive").first();
+    await first.click({ force: true });
+    await page.waitForTimeout(300);
+    const popup = await page.locator(".leaflet-popup-content").textContent();
+    assert(popup.includes("Ajax"), `expected the home-base marker's popup to mention Ajax, got "${popup}"`);
+    await page.close();
+  });
+
   console.log("\nNew lead generation tools");
   await record("missed call calculator math is correct", async () => {
     const page = await browser.newPage();
@@ -394,15 +412,26 @@ async function main() {
     await page.close();
   });
 
-  console.log("\nMissing-configuration fallbacks");
-  await record("appointment-booking block is absent when calendarUrl is unconfigured", async () => {
+  console.log("\nAppointment booking (calendarUrl configured)");
+  await record("appointment-booking block renders and links to the configured calendar on thank-you pages", async () => {
     const page = await browser.newPage();
     await page.goto(BASE + "/free-website-audit/thanks/", { waitUntil: "networkidle" });
-    const count = await page.locator("#book-h").count();
-    assert(count === 0, "appointment-booking block rendered despite no calendarUrl being configured");
+    const block = page.locator("#book-h");
+    assert((await block.count()) === 1, "appointment-booking block did not render despite calendarUrl being configured");
+    const href = await page.locator("#book-h").locator("xpath=following::a[1]").getAttribute("href");
+    assert(href === "https://calendar.app.google/qYg6icqLKNFo5WUJ9", `expected the configured calendar link, got ${href}`);
     await page.close();
   });
 
+  await record("header and sticky-cta booking buttons link to the configured calendar", async () => {
+    const page = await browser.newPage();
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    const headerHref = await page.locator(".site-header a", { hasText: "Book a free audit" }).first().getAttribute("href");
+    assert(headerHref === "https://calendar.app.google/qYg6icqLKNFo5WUJ9", `header booking CTA did not link to the configured calendar, got ${headerHref}`);
+    await page.close();
+  });
+
+  console.log("\nMissing-configuration fallbacks");
   await record("no Google Ads conversion event fires when Ads IDs are unconfigured", async () => {
     const page = await browser.newPage();
     await withEventCapture(page);
