@@ -417,3 +417,27 @@ on a clean re-run, not real regressions.
 
 Not yet done, flagged rather than silently skipped: per-city variants of each trade page (e.g.
 "roof repair Whitby") are queued in `keyword-map.md` but not built.
+
+## 19. Lead-magnet ecosystem reorganization (Phase 5, 2026-11-29)
+
+Reorganized `/resources/` from one flat 13-card grid into: a featured section (Free Website
+Preview, Free Website Audit, Local Visibility Report, Competitor Analysis — the four the brief
+asked to prioritize, including Free Website Preview which wasn't on this page at all before), then
+the same 13 resources grouped under the six customer-goal categories asked for (Improve my
+website, Increase my local visibility, Improve my branding, Understand my competitors, Identify
+revenue opportunities, Learn digital marketing), with jump links at the top. Every existing URL
+and form is untouched — this only reorganizes how they're presented, not their functionality.
+
+Audited the three prioritized "report" pages (free website audit, local visibility report,
+competitor analysis — `/preview/` already had its own equivalent via Phase 2's before/after demo
+and 3-step process) against the requested checklist and found the same two genuine gaps on all
+three: no sample of what the actual deliverable looks like, and no explicit "what happens after
+you submit" timeline. Fixed both: each page now has an illustrative sample (a findings-summary
+card for the two audits, a real side-by-side comparison table for competitor analysis — the format
+the brief specifically asked for there), clearly labeled as an illustrative example with a
+fictional business, plus a 3-step delivery-process section stating the one-business-day turnaround
+already promised elsewhere on the site. CRM lead-source attribution (`source`/`offer` hidden
+fields) and consent-based follow-up (the opt-in checkbox) were already in place on every form from
+Phase 1.5 — nothing new needed there.
+
+Test suite: 24/24 passing, no changes needed to the suite itself this phase.
