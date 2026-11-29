@@ -471,3 +471,27 @@ under "Identify revenue opportunities", review toolkit under "Increase my local 
 calendar under "Learn digital marketing"). Test suite extended to 27 checks (3 new: calculator math
 correctness, QR image generation, and the trade-substitution bug specifically — so it can't silently
 regress). All passing.
+
+## 21. Customer acquisition automation architecture (Phase 7, 2026-11-29)
+
+New document: `content/crm/phase7-pipeline-automation.md`, building on the three Phase 1.5
+CRM documents (`lead-data-schema.md`, `crm-evaluation.md`, `lead-pipeline.md`) rather than
+replacing them. It audits every one of the 12 live lead-capture forms against the standardized
+schema, designs the Brevo nurture-sequence trigger/wait/action logic so it's ready to paste in the
+moment that account exists, specifies an interim manual-tracking spreadsheet (exact column headers,
+so it imports cleanly into a real CRM later with no remapping), states the CASL unsubscribe
+requirement plainly, and gives a GA4 funnel-exploration recipe using events that already fire today.
+
+Caught and fixed a real bug during the audit: the `/preview/` form's hidden field was
+`name="service" value="free-preview"`, not `source`/`offer` like every other form. That collided
+with the *other*, legitimate meaning of `service` on the bottom package-selector form (Starter /
+Growth / Growth Partner) — same field name, two different meanings depending which form sent it,
+which would have broken any CRM field-mapping built against `lead-data-schema.md`. Fixed to
+`name="source" value="preview"`. Verified nothing else depends on the old field (tracking keys off
+`data-lead-form`, unchanged) and re-ran the full suite — still 27/27, including the `/preview/`
+form submission check specifically.
+
+**Still genuinely blocked, stated plainly rather than faked:** no CRM tag has ever been applied
+automatically, no nurture email has ever been sent, no lead has ever been auto-scored — all of that
+needs a real Formspree plan upgrade (free tier has no webhooks) and a Brevo signup first, neither
+of which this phase creates, per the standing instruction against paid accounts/credentials.
