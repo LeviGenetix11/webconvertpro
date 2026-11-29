@@ -12,29 +12,57 @@ transparentHeader: true
 
 <section class="hero">
   <div class="wrap">
-    <div>
+    <div class="hero-text">
       <span class="eyebrow" style="color:var(--green)">Your digital growth partner</span>
       <h1>Get Found.<br>Get Chosen.<br><em>Get More Enquiries.</em></h1>
       <p class="lede">Professional websites, local SEO and branding built for ambitious small businesses across the GTA.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="#free-preview" data-track-cta="hero_free_preview">Get My Free Website Preview</a>
+        <a class="btn btn--ghost" href="#portfolio" data-track-cta="hero_explore_work">Explore Our Work</a>
+      </div>
+    </div>
+    <figure class="hero-visual">
+      <img src="/assets/img/portfolio/hero-device-mockup.jpg" width="1200" height="600" alt="Website for a renovation company, shown on laptop and phone" loading="eager" decoding="async">
+    </figure>
+    <div class="hero-trust-wrap">
       <ul class="hero-trust">
         <li>See your new homepage before you pay — no obligation</li>
         <li>Starter goes live the next business day after you approve it</li>
         <li>One business per trade per city, so your competitor can't get the same site</li>
       </ul>
-      <div class="btn-row"><a class="btn btn--ghost" href="#portfolio" data-track-cta="hero_explore_work">Explore Our Work</a></div>
     </div>
-    <div class="hero-form-wrap">
-      <h2>Get your free website preview</h2>
-      <p>Tell us about your business. We'll build a working draft of your new homepage, free, within one business day.</p>
+  </div>
+</section>
+
+<section class="section section--mist" id="free-preview" aria-labelledby="free-preview-h">
+  <div class="wrap preview-grid">
+    <div>
+      <span class="eyebrow">See it before you buy it</span>
+      <h2 id="free-preview-h">Your New Website Starts Here.</h2>
+      <p class="lede">See what a professional website could look like for your business before making a commitment. Request your free personalized homepage preview today.</p>
+      <ul class="preview-points">
+        <li>Personalized homepage design</li>
+        <li>Mobile-responsive layout</li>
+        <li>Designed around your business and industry</li>
+        <li>No credit card required</li>
+        <li>No obligation to purchase</li>
+      </ul>
+      <ol class="steps steps--compact">
+        <li><span class="when">Step 1</span><h3>Tell us about your business</h3><p>Your business name, trade and the city you serve.</p></li>
+        <li><span class="when">Step 2</span><h3>Review your personalized preview</h3><p>A working draft, free, ready within one business day.</p></li>
+        <li><span class="when">Step 3</span><h3>Decide whether to move forward</h3><p>No pressure, no obligation — you only pay once you approve it.</p></li>
+      </ol>
+    </div>
+    <div>
       {%- if site.formspreeId %}
-      <form class="form" data-lead-form="hero" name="hero-preview" method="POST" action="https://formspree.io/f/{{ site.formspreeId }}">
+      <form class="form form--card" data-lead-form="hero" name="hero-preview" method="POST" action="https://formspree.io/f/{{ site.formspreeId }}">
         <input type="hidden" name="_next" value="{{ site.url }}/thank-you/">
         <input type="hidden" name="_subject" value="New lead: hero">
         <input type="hidden" name="source" value="hero">
         {%- include "partials/lead-attribution-fields.njk" %}
         <p class="hidden"><label>Leave this empty <input name="_gotcha"></label></p>
       {%- else %}
-      <form class="form" data-lead-form="hero" name="hero-preview" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
+      <form class="form form--card" data-lead-form="hero" name="hero-preview" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="hero-preview">
         <input type="hidden" name="source" value="hero">
         <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
@@ -60,14 +88,10 @@ transparentHeader: true
         <div><label for="h-phone">Phone <span>(optional)</span></label><input id="h-phone" type="tel" name="phone" autocomplete="tel"></div>
         <div class="full"><label for="h-site">Current website <span>(optional — leave blank if you don't have one)</span></label><input id="h-site" name="website" inputmode="url" placeholder="yourbusiness.ca"></div>
         <div class="full"><label class="consent-row"><input type="checkbox" name="marketing_consent" value="yes"> Also send me occasional practical tips for home improvement businesses. Unsubscribe any time.</label></div>
-        <div class="full"><button class="btn btn--primary" type="submit" data-track-cta="hero_submit">Build My Free Website Preview</button></div>
+        <div class="full"><button class="btn btn--primary" type="submit" data-track-cta="hero_submit">Get My Free Website Preview</button></div>
       </form>
       <p class="hero-trust-note">No credit card. No obligation — you only pay if you approve your preview.</p>
     </div>
-    <figure class="hero-visual-strip">
-      <img src="/assets/img/portfolio/hero-device-mockup.jpg" width="1200" height="600" alt="Website for a renovation company, shown on laptop and phone" loading="eager" decoding="async">
-      <figcaption>An example of what your free preview could look like</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -188,7 +212,7 @@ transparentHeader: true
       </div>
       <figcaption class="ba-caption">Drag the slider, or use arrow keys if you're on a keyboard. What changes: typography, mobile responsiveness, navigation, service information, visual consistency and contact accessibility.</figcaption>
     </figure>
-    <div class="btn-row" style="justify-content:center;margin-top:32px">{% if site.calendarUrl %}<a class="btn btn--primary" href="{{ site.calendarUrl }}" data-track-cta="transform_preview">Get My Free Preview</a>{% else %}<a class="btn btn--primary" href="#plan" data-track-cta="transform_preview">Get My Free Preview</a>{% endif %}</div>
+    <div class="btn-row" style="justify-content:center;margin-top:32px">{% if site.calendarUrl %}<a class="btn btn--primary" href="{{ site.calendarUrl }}" data-track-cta="transform_preview">Get My Free Preview</a>{% else %}<a class="btn btn--primary" href="#free-preview" data-track-cta="transform_preview">Get My Free Preview</a>{% endif %}</div>
   </div>
 </section>
 
@@ -246,53 +270,118 @@ transparentHeader: true
     <div class="section-head">
       <span class="eyebrow">Selected work</span>
       <h2 id="portfolio-h">See what your business could become</h2>
-      <p class="lede">Website concepts across different trades — yours is built around your real business, not swapped-in copy.</p>
+      <p class="lede">Website concepts across different trades — yours is built around your real business, not swapped-in copy. Click any card for a full-screen preview, including an interactive before-and-after where one exists.</p>
+    </div>
+    <div class="portfolio-filters" role="tablist" aria-label="Filter by industry">
+      <button type="button" class="is-active" data-portfolio-filter="all" role="tab" aria-selected="true">All</button>
+      <button type="button" data-portfolio-filter="roofing" role="tab" aria-selected="false">Roofing</button>
+      <button type="button" data-portfolio-filter="renovations" role="tab" aria-selected="false">Renovations</button>
+      <button type="button" data-portfolio-filter="landscaping" role="tab" aria-selected="false">Landscaping</button>
     </div>
     <div class="work-grid">
-      <article class="work-card reveal">
-        <div class="work-frame"><img src="/assets/img/portfolio/portfolio-summit-roofing.jpg" alt="Concept website homepage for a fictional roofing company" loading="lazy"></div>
+      <article class="work-card reveal" data-industry="roofing">
+        <button type="button" class="work-frame work-frame--btn" data-portfolio-trigger
+          data-title="Roofing website concept" data-industry-label="Roofing &middot; Website Development"
+          data-description="A bold, trust-building homepage built to turn roof-repair searches into booked estimates."
+          data-tags="Mobile quote requests,Trust badges,Service area pages"
+          data-cta-href="/contact/?service=starter&amp;trade=roofing" data-cta-track="portfolio_cta_roofing"
+          data-img1="/assets/img/portfolio/portfolio-summit-roofing.jpg" data-img1-alt="Concept website homepage for a fictional roofing company"
+          aria-label="View full preview of the roofing website concept">
+          <img src="/assets/img/portfolio/portfolio-summit-roofing.jpg" alt="Concept website homepage for a fictional roofing company" width="1100" height="825" loading="lazy">
+          <span class="work-frame__expand" aria-hidden="true">View full preview</span>
+        </button>
         <div class="work-meta">
           <h3>Roofing website concept</h3>
           <p class="work-industry">Roofing &middot; Website Development</p>
           <p>A bold, trust-building homepage built to turn roof-repair searches into booked estimates.</p>
-          <a class="more" href="/services/">How we build this</a>
+          <div class="work-tags"><span class="portfolio-tag">Mobile quote requests</span><span class="portfolio-tag">Trust badges</span><span class="portfolio-tag">Service area pages</span></div>
+          <a class="more" href="/contact/?service=starter&amp;trade=roofing" data-track-cta="portfolio_cta_roofing">Get a website like this</a>
         </div>
       </article>
-      <article class="work-card reveal">
-        <div class="work-frame"><img src="/assets/img/portfolio/portfolio-oakline-renovations.jpg" alt="Concept website shown on laptop and phone for a fictional renovation company" loading="lazy"></div>
+      <article class="work-card reveal" data-industry="renovations">
+        <button type="button" class="work-frame work-frame--btn" data-portfolio-trigger
+          data-title="Renovations website concept" data-industry-label="Home renovations &middot; Website Development"
+          data-description="A premium, photo-led site built to show off finished projects and make quoting easy. Drag to compare the before and after."
+          data-tags="Interactive before/after,Project galleries,Quote request form"
+          data-cta-href="/contact/?service=starter&amp;trade=renovations" data-cta-track="portfolio_cta_renovations"
+          data-ba="true" data-before="/assets/img/portfolio/oakline-before.jpg" data-after="/assets/img/portfolio/oakline-after.jpg"
+          aria-label="View interactive before-and-after preview of the renovations website concept">
+          <img src="/assets/img/portfolio/portfolio-oakline-renovations.jpg" alt="Concept website shown on laptop and phone for a fictional renovation company" width="1200" height="900" loading="lazy">
+          <span class="work-frame__expand" aria-hidden="true">View interactive before/after</span>
+        </button>
         <div class="work-meta">
           <h3>Renovations website concept</h3>
           <p class="work-industry">Home renovations &middot; Website Development</p>
           <p>A premium, photo-led site built to show off finished projects and make quoting easy.</p>
-          <a class="more" href="/services/">How we build this</a>
+          <div class="work-tags"><span class="portfolio-tag">Interactive before/after</span><span class="portfolio-tag">Project galleries</span><span class="portfolio-tag">Quote request form</span></div>
+          <a class="more" href="/contact/?service=starter&amp;trade=renovations" data-track-cta="portfolio_cta_renovations">Get a website like this</a>
         </div>
       </article>
-      <article class="work-card reveal">
-        <div class="work-frame"><img src="/assets/img/portfolio/portfolio-evergreen-landscaping.jpg" alt="Concept website homepage for a fictional landscaping company" loading="lazy"></div>
+      <article class="work-card reveal" data-industry="landscaping">
+        <button type="button" class="work-frame work-frame--btn" data-portfolio-trigger
+          data-title="Landscaping website concept" data-industry-label="Landscaping &middot; Website Development"
+          data-description="A seasonal, visual-first layout built to showcase outdoor living projects and drive enquiries."
+          data-tags="Seasonal content,Photo-led design,Local SEO ready"
+          data-cta-href="/contact/?service=starter&amp;trade=landscaping" data-cta-track="portfolio_cta_landscaping"
+          data-img1="/assets/img/portfolio/portfolio-evergreen-landscaping.jpg" data-img1-alt="Concept website homepage for a fictional landscaping company"
+          aria-label="View full preview of the landscaping website concept">
+          <img src="/assets/img/portfolio/portfolio-evergreen-landscaping.jpg" alt="Concept website homepage for a fictional landscaping company" width="1100" height="825" loading="lazy">
+          <span class="work-frame__expand" aria-hidden="true">View full preview</span>
+        </button>
         <div class="work-meta">
           <h3>Landscaping website concept</h3>
           <p class="work-industry">Landscaping &middot; Website Development</p>
           <p>A seasonal, visual-first layout built to showcase outdoor living projects and drive enquiries.</p>
-          <a class="more" href="/services/">How we build this</a>
+          <div class="work-tags"><span class="portfolio-tag">Seasonal content</span><span class="portfolio-tag">Photo-led design</span><span class="portfolio-tag">Local SEO ready</span></div>
+          <a class="more" href="/contact/?service=starter&amp;trade=landscaping" data-track-cta="portfolio_cta_landscaping">Get a website like this</a>
         </div>
       </article>
-      <article class="work-card reveal">
-        <div class="work-frame">
-          <img src="/assets/img/portfolio/portfolio-renorise-website.webp" alt="Concept website homepage for a fictional basement renovation company" loading="lazy">
-          <img class="work-accent" src="/assets/img/portfolio/portfolio-renorise-dashboard.webp" alt="Concept lead-tracking dashboard for the same fictional company" loading="lazy">
-        </div>
+      <article class="work-card reveal" data-industry="renovations">
+        <button type="button" class="work-frame work-frame--btn" data-portfolio-trigger
+          data-title="Renovation lead system concept" data-industry-label="Basement renovations &middot; Website &amp; CRM"
+          data-description="A website paired with a connected dashboard, built to capture renovation leads and track every follow-up in one place."
+          data-tags="Lead tracking dashboard,Automated follow-up,Basement renovation focus"
+          data-cta-href="/contact/?service=growth&amp;trade=renovations" data-cta-track="portfolio_cta_renorise"
+          data-img1="/assets/img/portfolio/portfolio-renorise-website.webp" data-img1-alt="Concept website homepage for a fictional basement renovation company"
+          data-img2="/assets/img/portfolio/portfolio-renorise-dashboard.webp" data-img2-alt="Concept lead-tracking dashboard for the same fictional company"
+          aria-label="View full preview of the renovation lead system concept">
+          <img src="/assets/img/portfolio/portfolio-renorise-website.webp" alt="Concept website homepage for a fictional basement renovation company" width="1400" height="702" loading="lazy">
+          <img class="work-accent" src="/assets/img/portfolio/portfolio-renorise-dashboard.webp" alt="Concept lead-tracking dashboard for the same fictional company" width="1400" height="690" loading="lazy">
+          <span class="work-frame__expand" aria-hidden="true">View full preview</span>
+        </button>
         <div class="work-meta">
           <h3>Renovation lead system concept</h3>
           <p class="work-industry">Basement renovations &middot; Website &amp; CRM</p>
           <p>A website paired with a connected dashboard, built to capture renovation leads and track every follow-up in one place.</p>
-          <a class="more" href="/services/">How we build this</a>
+          <div class="work-tags"><span class="portfolio-tag">Lead tracking dashboard</span><span class="portfolio-tag">Automated follow-up</span><span class="portfolio-tag">Basement renovation focus</span></div>
+          <a class="more" href="/contact/?service=growth&amp;trade=renovations" data-track-cta="portfolio_cta_renorise">Get a website like this</a>
         </div>
       </article>
     </div>
-    <p class="portfolio-note" style="color:#8591A8">We work exclusively with home services (home improvement) businesses — contractors, renovators, roofers, plumbers, electricians, HVAC, landscapers, painters and cleaners.</p>
-    <div class="btn-row" style="justify-content:center;margin-top:32px">{% if site.calendarUrl %}<a class="btn btn--primary" href="{{ site.calendarUrl }}" data-track-cta="portfolio_preview">Get My Free Preview</a>{% else %}<a class="btn btn--primary" href="#plan" data-track-cta="portfolio_preview">Get My Free Preview</a>{% endif %}</div>
+    <p class="portfolio-note" style="color:#8591A8">We work exclusively with home services (home improvement) businesses — contractors, renovators, roofers, plumbers, electricians, HVAC, landscapers, painters and cleaners. Want branding to match? <a href="/branding/#portfolio-concepts-h" style="color:#fff;text-decoration:underline">See branding concepts</a>.</p>
+    <div class="btn-row" style="justify-content:center;margin-top:32px">{% if site.calendarUrl %}<a class="btn btn--primary" href="{{ site.calendarUrl }}" data-track-cta="portfolio_preview">Get My Free Preview</a>{% else %}<a class="btn btn--primary" href="#free-preview" data-track-cta="portfolio_preview">Get My Free Preview</a>{% endif %}</div>
   </div>
 </section>
+
+<div class="portfolio-modal" id="portfolio-modal" hidden>
+  <div class="portfolio-modal__backdrop" data-portfolio-close></div>
+  <div class="portfolio-modal__panel" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <button type="button" class="portfolio-modal__close" data-portfolio-close aria-label="Close preview">&times;</button>
+    <div class="portfolio-modal__devicebar" role="tablist" aria-label="Preview device size">
+      <button type="button" class="is-active" data-pm-device="desktop" role="tab" aria-selected="true">Desktop</button>
+      <button type="button" data-pm-device="tablet" role="tab" aria-selected="false">Tablet</button>
+      <button type="button" data-pm-device="mobile" role="tab" aria-selected="false">Mobile</button>
+    </div>
+    <div class="portfolio-modal__frame" data-pm-frame></div>
+    <div class="portfolio-modal__meta">
+      <h3 id="pm-title" data-pm-title></h3>
+      <p class="work-industry" data-pm-industry></p>
+      <p data-pm-description></p>
+      <div class="work-tags" data-pm-tags></div>
+      <div class="btn-row"><a class="btn btn--primary" data-pm-cta>Get a website like this</a></div>
+    </div>
+  </div>
+</div>
 
 <section class="section" aria-labelledby="founder-teaser-h">
   <div class="wrap split">
@@ -332,7 +421,7 @@ transparentHeader: true
       </dl>
       <a class="btn btn--ghost" href="/contact/?service=not-sure">Ask about add-ons</a>
     </div>
-    <div class="btn-row" style="justify-content:center;margin-top:40px">{% if site.calendarUrl %}<a class="btn btn--primary" href="{{ site.calendarUrl }}" data-track-cta="pricing_preview">Get My Free Preview</a>{% else %}<a class="btn btn--primary" href="#plan" data-track-cta="pricing_preview">Get My Free Preview</a>{% endif %}</div>
+    <div class="btn-row" style="justify-content:center;margin-top:40px">{% if site.calendarUrl %}<a class="btn btn--primary" href="{{ site.calendarUrl }}" data-track-cta="pricing_preview">Get My Free Preview</a>{% else %}<a class="btn btn--primary" href="#free-preview" data-track-cta="pricing_preview">Get My Free Preview</a>{% endif %}</div>
   </div>
 </section>
 

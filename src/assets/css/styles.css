@@ -152,13 +152,30 @@ p { margin: 0 0 1em; }
 .hero-trust { list-style: none; padding: 0; margin: 28px 0 0; max-width: 34em; }
 .hero-trust li { padding: 11px 0 11px 30px; position: relative; font-size: .95rem; color: #C7D0E0; border-top: 1px solid rgba(255,255,255,.14); }
 .hero-trust li::before { content: ""; position: absolute; left: 2px; top: 19px; width: 12px; height: 7px; border-left: 2.5px solid var(--mint); border-bottom: 2.5px solid var(--mint); transform: rotate(-45deg); }
-.hero-form-wrap h2 { color: #fff; font-size: 1.4rem; margin-bottom: 8px; }
-.hero-form-wrap > p { color: #AEB9CC; margin-bottom: 20px; font-size: .95rem; }
-.hero-trust-note { margin-top: 14px; font-size: .82rem; color: #8B97AC; text-align: center; }
-.hero-visual-strip { grid-column: 1 / -1; margin: 56px auto 0; max-width: 640px; }
-.hero-visual-strip img { width: 100%; height: auto; display: block; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
-.hero-visual-strip figcaption { margin-top: 12px; text-align: center; font-size: .85rem; color: #8B97AC; }
-@media (max-width: 960px) { .hero-visual-strip { margin-top: 40px; } }
+.hero-trust-note { margin-top: 14px; font-size: .82rem; color: var(--ink-soft); text-align: center; }
+
+/* Hero — restored two-column layout: text (+ trust list below CTAs) left, big mockup right.
+   Named grid areas so trust indicators can sit after the mockup on mobile without needing a
+   separate DOM reorder — see the mobile media query below. */
+.hero .wrap { display: grid; grid-template-columns: 48% 1fr; grid-template-areas: "text visual" "trust visual"; gap: clamp(32px, 5vw, 72px) clamp(32px, 5vw, 72px); align-items: center; }
+.hero-text { grid-area: text; }
+.hero-visual { grid-area: visual; }
+.hero-trust-wrap { grid-area: trust; }
+@media (max-width: 960px) {
+  .hero .wrap { grid-template-columns: 1fr; grid-template-areas: "text" "visual" "trust"; }
+}
+/* The ghost button sits on the hero's dark background too, same as .section--ink/--deep. */
+.hero .btn--ghost { border-color: rgba(255,255,255,.4); color: #fff; }
+.hero .btn--ghost:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+
+/* Dedicated free-preview section — light background, directly under the dark hero */
+#free-preview { scroll-margin-top: 90px; }
+.preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 72px); align-items: start; }
+@media (max-width: 900px) { .preview-grid { grid-template-columns: 1fr; } }
+.preview-points { list-style: none; padding: 0; margin: 24px 0 32px; }
+.preview-points li { padding: 10px 0 10px 30px; position: relative; border-top: 1px solid var(--line); }
+.preview-points li::before { content: ""; position: absolute; left: 2px; top: 18px; width: 12px; height: 7px; border-left: 2.5px solid var(--green); border-bottom: 2.5px solid var(--green); transform: rotate(-45deg); }
+.form--card { box-shadow: var(--shadow-lg); }
 
 /* VSL page — video + short compact form, two columns */
 .vsl-section { background: var(--ink-deep); color: #fff; padding: clamp(40px, 6vw, 80px) 0; }
@@ -268,6 +285,12 @@ body.ba-lock { overflow: hidden; }
 .steps .when { font-size: .85rem; font-weight: 600; color: var(--cobalt); margin-bottom: 8px; display: block; }
 .steps p { color: var(--ink-soft); font-size: .98rem; }
 .steps--deep { grid-template-columns: repeat(3, 1fr); }
+/* Compact vertical variant for narrow columns (e.g. beside a form) — same numbered-circle
+   pattern as the horizontal default, just stacked instead of side-by-side. */
+.steps--compact { grid-template-columns: 1fr; gap: 24px; }
+.steps--compact li { padding: 0 0 0 64px; }
+.steps--compact li::before { position: absolute; left: 0; top: 0; margin: 0; }
+.steps--compact li::after { top: 44px; left: 21px; width: 2px; height: calc(100% - 16px); right: auto; }
 .steps--deep h3 { color: #fff; }
 .steps--deep p { color: #AEB9CC; }
 .steps--deep li::before { background: var(--green); color: var(--ink-deep); }
@@ -603,6 +626,38 @@ body.ba-lock { overflow: hidden; }
 /* Portfolio — concept examples only, labeled, home services niche */
 .portfolio-tag { flex-shrink: 0; font-size: .72rem; font-weight: 700; letter-spacing: .01em; background: var(--mint); color: var(--mint-ink); border-radius: 999px; padding: 5px 11px; white-space: nowrap; }
 .portfolio-note { color: var(--ink-soft); font-size: .92rem; margin-top: 18px; }
+
+/* Portfolio — industry filters */
+.portfolio-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+.portfolio-filters button { font: 600 .88rem var(--body); color: #AEB9CC; background: transparent; border: 1.5px solid rgba(255,255,255,.18); border-radius: 999px; padding: 9px 18px; cursor: pointer; transition: all .2s ease; }
+.portfolio-filters button:hover { border-color: rgba(255,255,255,.4); color: #fff; }
+.portfolio-filters button.is-active { background: var(--green); border-color: var(--green); color: var(--ink-deep); }
+.work-card[hidden] { display: none; }
+
+/* Portfolio — full-preview trigger overlay on each work-frame */
+.work-frame--btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; }
+.work-frame__expand { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(8,15,30,.55); color: #fff; font-weight: 700; font-size: .95rem; opacity: 0; transition: opacity .25s ease; }
+.work-frame--btn:hover .work-frame__expand, .work-frame--btn:focus-visible .work-frame__expand { opacity: 1; }
+.work-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+
+/* Portfolio — full-screen preview modal */
+.portfolio-modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.portfolio-modal[hidden] { display: none; }
+.portfolio-modal__backdrop { position: absolute; inset: 0; background: rgba(8,15,30,.78); backdrop-filter: blur(2px); }
+.portfolio-modal__panel { position: relative; z-index: 1; background: #fff; border-radius: var(--radius-xl); max-width: 920px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: var(--shadow-lg); }
+.portfolio-modal__close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--mist); color: var(--ink); font-size: 1.3rem; line-height: 1; cursor: pointer; z-index: 2; }
+.portfolio-modal__devicebar { display: flex; gap: 8px; margin-bottom: 18px; }
+.portfolio-modal__devicebar button { font: 600 .85rem var(--body); color: var(--ink-soft); background: var(--mist); border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.portfolio-modal__devicebar button.is-active { background: var(--cobalt); color: #fff; }
+.portfolio-modal__frame { margin: 0 auto 24px; max-width: 100%; transition: max-width .3s ease; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); }
+.portfolio-modal__frame.is-tablet { max-width: 700px; }
+.portfolio-modal__frame.is-mobile { max-width: 360px; }
+.portfolio-modal__frame img { width: 100%; height: auto; display: block; }
+.portfolio-modal__frame .ba { aspect-ratio: 4 / 3; }
+.portfolio-modal__meta h3 { margin-bottom: 4px; }
+.portfolio-modal__meta .work-industry { color: var(--mint-ink); background: var(--mint); display: inline-block; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+.portfolio-modal__meta > p:not(.work-industry) { color: var(--ink-soft); margin-bottom: 14px; }
+@media (max-width: 560px) { .portfolio-modal { padding: 12px; } .portfolio-modal__panel { padding: 18px; max-height: 94vh; } }
 @media (max-width: 960px) { .portfolio-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .portfolio-grid { grid-template-columns: 1fr; } }
 

@@ -299,6 +299,115 @@
   });
 })();
 
+// Interactive portfolio — industry filter + full-screen preview modal with device-size toggle
+// and, where a before/after pair exists, an interactive drag-to-compare slider.
+(function () {
+  var grid = document.querySelector(".work-grid");
+  var modal = document.getElementById("portfolio-modal");
+  if (!grid || !modal) return;
+
+  // Industry filter
+  document.querySelectorAll("[data-portfolio-filter]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("[data-portfolio-filter]").forEach(function (b) {
+        b.classList.remove("is-active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("is-active");
+      btn.setAttribute("aria-selected", "true");
+      var filter = btn.getAttribute("data-portfolio-filter");
+      grid.querySelectorAll(".work-card").forEach(function (card) {
+        card.hidden = filter !== "all" && card.getAttribute("data-industry") !== filter;
+      });
+      if (typeof window.wcpTrack === "function") window.wcpTrack("portfolio_interaction", { label: "filter_" + filter });
+    });
+  });
+
+  // Modal elements
+  var frame = modal.querySelector("[data-pm-frame]");
+  var titleEl = modal.querySelector("[data-pm-title]");
+  var industryEl = modal.querySelector("[data-pm-industry]");
+  var descEl = modal.querySelector("[data-pm-description]");
+  var tagsEl = modal.querySelector("[data-pm-tags]");
+  var ctaEl = modal.querySelector("[data-pm-cta]");
+  var lastFocused = null;
+
+  function initBaSlider(ba) {
+    var range = ba.querySelector(".ba-range");
+    if (!range) return;
+    range.addEventListener("input", function () { ba.style.setProperty("--pos", range.value + "%"); });
+  }
+
+  function openModal(trigger) {
+    lastFocused = document.activeElement;
+    titleEl.textContent = trigger.getAttribute("data-title") || "";
+    industryEl.textContent = (trigger.getAttribute("data-industry-label") || "").replace(/&middot;/g, "·").replace(/&amp;/g, "&");
+    descEl.textContent = trigger.getAttribute("data-description") || "";
+    var tags = (trigger.getAttribute("data-tags") || "").split(",").filter(Boolean);
+    tagsEl.innerHTML = tags.map(function (t) { return '<span class="portfolio-tag">' + t + "</span>"; }).join("");
+    ctaEl.href = trigger.getAttribute("data-cta-href") || "/contact/";
+    ctaEl.setAttribute("data-track-cta", trigger.getAttribute("data-cta-track") || "portfolio_modal_cta");
+
+    if (trigger.getAttribute("data-ba") === "true") {
+      var before = trigger.getAttribute("data-before"), after = trigger.getAttribute("data-after");
+      frame.innerHTML = '<div class="ba" style="--pos:50%"><div class="ba-chrome"><i></i><i></i><i></i><span>Drag to compare</span></div>' +
+        '<div class="ba-pane ba-before" aria-hidden="true"><span class="ba-tag">Before</span><img src="' + before + '" alt=""></div>' +
+        '<div class="ba-pane ba-after" aria-hidden="true"><span class="ba-tag">After</span><img src="' + after + '" alt=""></div>' +
+        '<input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the before and after website">' +
+        '<div class="ba-handle"></div></div>';
+      initBaSlider(frame.firstElementChild);
+    } else {
+      var img1 = trigger.getAttribute("data-img1");
+      var img1Alt = trigger.getAttribute("data-img1-alt") || "";
+      var img2 = trigger.getAttribute("data-img2");
+      var html = '<img src="' + img1 + '" alt="' + img1Alt + '">';
+      if (img2) html += '<img src="' + img2 + '" alt="' + (trigger.getAttribute("data-img2-alt") || "") + '" style="margin-top:12px">';
+      frame.innerHTML = html;
+    }
+
+    modal.querySelectorAll("[data-pm-device]").forEach(function (b) {
+      b.classList.toggle("is-active", b.getAttribute("data-pm-device") === "desktop");
+      b.setAttribute("aria-selected", b.getAttribute("data-pm-device") === "desktop" ? "true" : "false");
+    });
+    frame.classList.remove("is-tablet", "is-mobile");
+
+    modal.hidden = false;
+    document.body.classList.add("ba-lock");
+    if (typeof window.wcpTrack === "function") window.wcpTrack("portfolio_interaction", { label: trigger.getAttribute("data-title") || "" });
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove("ba-lock");
+    frame.innerHTML = "";
+    if (lastFocused) lastFocused.focus();
+  }
+
+  document.querySelectorAll("[data-portfolio-trigger]").forEach(function (trigger) {
+    trigger.addEventListener("click", function () { openModal(trigger); });
+  });
+  modal.querySelectorAll("[data-portfolio-close]").forEach(function (el) {
+    el.addEventListener("click", closeModal);
+  });
+  modal.querySelectorAll("[data-pm-device]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      modal.querySelectorAll("[data-pm-device]").forEach(function (b) {
+        b.classList.remove("is-active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("is-active");
+      btn.setAttribute("aria-selected", "true");
+      var device = btn.getAttribute("data-pm-device");
+      frame.classList.remove("is-tablet", "is-mobile");
+      if (device === "tablet") frame.classList.add("is-tablet");
+      if (device === "mobile") frame.classList.add("is-mobile");
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !modal.hidden) closeModal();
+  });
+})();
+
 // Footer year
 (function () { var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear(); })();
 

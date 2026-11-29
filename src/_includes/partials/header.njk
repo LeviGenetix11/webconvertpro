@@ -29,7 +29,7 @@
       <a href="{{ item.href }}"{% if nav == item.href %} aria-current="page"{% endif %}>{{ item.label }}</a>
       {%- endif %}
       {%- endfor %}
-      {% if site.calendarUrl %}<a class="btn btn--primary" href="{{ site.calendarUrl }}">Book a free audit</a>{% else %}<a class="btn btn--primary" href="/contact/">Get my free preview</a>{% endif %}
+      {% if site.calendarUrl %}<a class="btn btn--primary" href="{{ site.calendarUrl }}">Book a free audit</a>{% else %}<a class="btn btn--primary" href="/#free-preview">Get my free preview</a>{% endif %}
     </nav>
     {%- endif %}
   </div>

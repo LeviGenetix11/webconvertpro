@@ -336,3 +336,44 @@ not fixed, since wrapping Eleventy's own `--serve` watch process would be a larg
 
 Automated test suite extended to 18 checks (added VSL-placeholder and `/preview/` short-form
 coverage). All passing.
+
+## 16. Interactive portfolio (2026-11-29)
+
+Transformed the homepage portfolio from static screenshot cards into an interactive demonstration:
+industry filter tabs (All/Roofing/Renovations/Landscaping), a full-screen preview modal per card
+with a Desktop/Tablet/Mobile frame-size toggle, and — for the one card where real paired assets
+already exist (the Oakline renovation concept) — a genuine interactive before/after drag slider
+inside the modal, reusing the same asset pair as the homepage's dedicated before/after section
+rather than fabricating new ones. Added feature-highlight tags and a standardized "Get a website
+like this" CTA per card, and a link to the branding page's existing concept gallery rather than
+duplicating it. CTAs currently point to `/contact/?service=...&trade=...` since the industry
+landing pages (Phase 4) don't exist yet — update these once they do. Test suite extended to 22
+checks (added 4 portfolio-specific tests). All passing.
+
+## 17. Homepage hero redesign — reverted to pre-session layout + new dedicated preview section (2026-11-29)
+
+Per explicit user feedback that the embedded hero form and relocated mockup image were not
+working visually: restored the original two-column hero (headline/CTAs left, large device mockup
+right, using CSS grid named areas so trust indicators correctly reorder to after the mockup on
+mobile rather than before it) and removed the lead-capture form from the hero entirely. Found and
+fixed a real contrast bug while restoring this: the "Explore Our Work" ghost button had no
+dark-background override for the `.hero` class specifically (only `.section--ink`/`.section--deep`
+had one), rendering dark-on-dark and effectively invisible — this existed before this session's
+hero-form experiment and was only now caught against the restored layout.
+
+Built a new dedicated `#free-preview` section directly below the hero (light background for
+contrast against the dark hero): the relocated form, now in its own premium white card
+(`.form--card` modifier, box-shadow only — reuses the same `.form` styling/behavior/tracking
+everywhere else, nothing about its submission logic changed), beside copy explaining the offer and
+a compact 3-step process (`.steps--compact`, a new stacked variant of the existing numbered-steps
+component for use in a half-width column). `scroll-margin-top` on the section ensures the sticky
+header never covers the heading when a CTA scrolls to it. Updated every "free preview" CTA that
+previously pointed elsewhere (the three mid-page homepage CTAs that fell back to the bottom `#plan`
+form, the sitewide nav button, and the sitewide sticky-bar fallback) to point to `/#free-preview`
+instead — the bottom `#plan` full-form section itself was left untouched, a deliberate second,
+fuller capture point for visitors who read the whole page rather than a duplicate to remove.
+
+Verified: smooth-scroll from every updated CTA lands on the heading without the header obstructing
+it; the relocated form submits through the exact same async success/error/retry system unchanged;
+mobile section order matches spec exactly (headline → description → CTAs → mockup → trust → new
+section); all 22 automated checks still pass.

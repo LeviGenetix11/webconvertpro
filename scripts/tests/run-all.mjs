@@ -259,6 +259,50 @@ async function main() {
     await page.close();
   });
 
+  console.log("\nInteractive portfolio");
+  await record("industry filter shows only matching cards", async () => {
+    const page = await browser.newPage();
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.click('[data-portfolio-filter="roofing"]');
+    assert((await page.locator(".work-card:visible").count()) === 1, "roofing filter should show exactly 1 card");
+    await page.click('[data-portfolio-filter="all"]');
+    assert((await page.locator(".work-card:visible").count()) === 4, "all filter should show all 4 cards");
+    await page.close();
+  });
+
+  await record("portfolio modal: before/after slider renders for the renovations card", async () => {
+    const page = await browser.newPage();
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.locator('[data-title="Renovations website concept"]').click();
+    await page.waitForSelector("[data-pm-frame] .ba-range", { timeout: 3000 });
+    assert((await page.locator("[data-pm-frame] .ba").count()) === 1, "before/after slider missing from modal");
+    await page.close();
+  });
+
+  await record("portfolio modal: device-size toggle applies the right frame class", async () => {
+    const page = await browser.newPage();
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.locator('[data-title="Roofing website concept"]').click();
+    await page.waitForSelector("#portfolio-modal:not([hidden])");
+    await page.click('[data-pm-device="mobile"]');
+    assert(await page.locator("[data-pm-frame]").evaluate((el) => el.classList.contains("is-mobile")), "mobile device toggle did not apply is-mobile class");
+    await page.close();
+  });
+
+  await record("portfolio modal closes on Escape and on a genuine backdrop click", async () => {
+    const page = await browser.newPage();
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.locator('[data-title="Roofing website concept"]').click();
+    await page.waitForSelector("#portfolio-modal:not([hidden])");
+    await page.keyboard.press("Escape");
+    assert(await page.locator("#portfolio-modal").isHidden(), "modal did not close on Escape");
+    await page.locator('[data-title="Roofing website concept"]').click();
+    await page.waitForSelector("#portfolio-modal:not([hidden])");
+    await page.mouse.click(10, 10);
+    assert(await page.locator("#portfolio-modal").isHidden(), "modal did not close on backdrop click");
+    await page.close();
+  });
+
   console.log("\nVSL landing page (/preview/)");
   await record("VSL placeholder renders (no fabricated thumbnail) when no video is configured", async () => {
     const page = await browser.newPage();
