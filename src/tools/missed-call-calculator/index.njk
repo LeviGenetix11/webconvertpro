@@ -1,0 +1,177 @@
+---
+layout: layouts/base.njk
+title: "Missed Call Revenue Calculator | WebConvertPro"
+description: "See what missed phone calls could be costing your home improvement business in lost revenue. A free, interactive calculator — no email required to see your results."
+permalink: "/tools/missed-call-calculator/"
+nav: "/tools/"
+---
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/"}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "{{ site.url }}/tools/"}, {"@type": "ListItem", "position": 3, "name": "Missed call revenue calculator", "item": "{{ site.url }}/tools/missed-call-calculator/"}]}</script>
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free tools</a> / Missed call revenue calculator</nav>
+    <h1>What are missed calls actually costing you?</h1>
+    <p class="lede">Adjust the numbers below to estimate the revenue behind the calls your business doesn't answer. No email required to see your results.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="calc-h">
+  <div class="wrap">
+    <h2 id="calc-h" class="sr-only">Calculator</h2>
+    <div class="calc">
+      <div class="calc-inputs">
+        <div class="calc-field">
+          <label for="m-calls">Average monthly incoming calls</label>
+          <input id="m-calls" type="number" min="0" step="5" value="120">
+        </div>
+        <div class="calc-field">
+          <label for="m-missed-rate">Estimated calls missed <output id="m-missed-rate-out">20%</output></label>
+          <input id="m-missed-rate" type="range" min="0" max="100" step="1" value="20">
+        </div>
+        <div class="calc-field">
+          <label for="m-genuine-rate">Of those, estimated genuine opportunities <output id="m-genuine-rate-out">60%</output></label>
+          <input id="m-genuine-rate" type="range" min="0" max="100" step="1" value="60">
+        </div>
+        <div class="calc-field">
+          <label for="m-close-rate">Your sales closing rate <output id="m-close-rate-out">30%</output></label>
+          <input id="m-close-rate" type="range" min="0" max="100" step="1" value="30">
+        </div>
+        <div class="calc-field">
+          <label for="m-job-value">Average job value ($)</label>
+          <input id="m-job-value" type="number" min="0" step="50" value="2500">
+        </div>
+      </div>
+
+      <div class="calc-results">
+        <div class="calc-grid">
+          <div><span>Missed calls per month</span><strong id="m-missed-calls">0</strong></div>
+          <div><span>Genuine missed opportunities</span><strong id="m-opportunities">0</strong></div>
+          <div><span>Missed customers per month</span><strong id="m-missed-customers">0</strong></div>
+          <div><span>Monthly incoming calls</span><strong id="m-calls-out">0</strong></div>
+        </div>
+        <div class="calc-highlight">
+          <div><span>Hypothetical missed revenue, per month</span><strong id="m-rev-monthly">$0</strong></div>
+          <div><span>Hypothetical missed revenue, per year</span><strong id="m-rev-annual">$0</strong></div>
+        </div>
+        <p class="fine">These are hypothetical scenarios based on the numbers you entered, not a forecast, an audit of your actual call volume, or a guarantee of recovered revenue. "Genuine opportunities" and closing rate are estimates only you can reasonably judge — we have no way to measure your actual missed calls.</p>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:28px"><a class="btn btn--primary" href="/preview/" data-track-cta="missed_call_calculator">Get my free website preview</a></div>
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="explain-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="explain-h">How this is calculated, and what it assumes</h2>
+    </div>
+    <div class="rows">
+      <div class="row"><h3>Missed calls</h3><p>Monthly incoming calls × the percentage you estimate go unanswered.</p></div>
+      <div class="row"><h3>Genuine opportunities</h3><p>Missed calls × the percentage you estimate were real potential customers, not wrong numbers, spam or solicitors.</p></div>
+      <div class="row"><h3>Missed customers</h3><p>Genuine opportunities × your sales closing rate — the same rate you'd apply to any answered call.</p></div>
+      <div class="row"><h3>Missed revenue</h3><p>Missed customers × your average job value, shown monthly and annualized.</p></div>
+      <div class="row"><h3>Why every input here is an estimate</h3><p>We don't have access to your phone system's call logs. Every number in this calculator is one you enter and judge yourself — the output is only as reliable as your own estimates.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="fix-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="fix-h">What actually reduces missed calls</h2>
+      <p class="lede">Nothing fabricated here either — these are the practical, common fixes, not a guaranteed-results pitch.</p>
+    </div>
+    <div class="rows">
+      <div class="row"><h3>Click-to-call on every page</h3><p>A visible, tappable phone number on every page of your website, not buried on a contact page.</p></div>
+      <div class="row"><h3>A short contact form as a backup</h3><p>Some callers who get no answer will try a form instead, if one is easy to find and quick to fill out.</p></div>
+      <div class="row"><h3>Call tracking</h3><p>Knowing which pages and campaigns actually generate calls — part of Growth Partner's call tracking line — tells you where missed calls are actually coming from.</p></div>
+      <div class="row"><h3>A clear after-hours message</h3><p>Even a simple voicemail greeting stating when you'll call back keeps a genuine opportunity from calling the next name on their list.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="email-h">
+  <div class="wrap lead">
+    <div class="lead-copy">
+      <h2 id="email-h">Want these numbers emailed to you?</h2>
+      <p class="lede">Optional — you've already seen your full results above.</p>
+    </div>
+    {%- if site.formspreeId %}
+    <form class="form" data-lead-form="missed_call_calculator" name="missed-call-calculator-summary" method="POST" action="https://formspree.io/f/{{ site.formspreeId }}">
+      <input type="hidden" name="_next" value="{{ site.url }}/thank-you/resources/">
+      <input type="hidden" name="_subject" value="New lead: missed call calculator summary request">
+      <input type="hidden" name="offer" value="missed-call-calculator">
+      <input type="hidden" name="scenario" id="m-scenario-field">
+      {%- include "partials/lead-attribution-fields.njk" %}
+      <p class="hidden"><label>Leave this empty <input name="_gotcha"></label></p>
+    {%- else %}
+    <form class="form" data-lead-form="missed_call_calculator" name="missed-call-calculator-summary" method="POST" action="/thank-you/resources/" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="missed-call-calculator-summary">
+      <input type="hidden" name="offer" value="missed-call-calculator">
+      <input type="hidden" name="scenario" id="m-scenario-field-2">
+      {%- include "partials/lead-attribution-fields.njk" %}
+      <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
+    {%- endif %}
+      <div class="full"><label for="m-email">Email</label><input id="m-email" type="email" name="email" autocomplete="email" required aria-required="true"></div>
+      <div class="full"><label class="consent-row"><input type="checkbox" name="marketing_consent" value="yes"> Also send me occasional practical tips for home improvement businesses. Unsubscribe any time.</label></div>
+      <div class="full"><button class="btn btn--primary" type="submit">Email me my results</button></div>
+    </form>
+  </div>
+</section>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var fmtMoney = function (n) { return "$" + Math.round(n).toLocaleString("en-CA"); };
+  var fmtNum = function (n) { return Math.round(n).toLocaleString("en-CA"); };
+
+  var calls = $("m-calls"), missedRate = $("m-missed-rate"), genuineRate = $("m-genuine-rate"),
+      closeRate = $("m-close-rate"), jobValue = $("m-job-value");
+
+  function calc() {
+    var c = Math.max(0, Number(calls.value) || 0);
+    var mr = Math.max(0, Number(missedRate.value) || 0) / 100;
+    var gr = Math.max(0, Number(genuineRate.value) || 0) / 100;
+    var cr = Math.max(0, Number(closeRate.value) || 0) / 100;
+    var job = Math.max(0, Number(jobValue.value) || 0);
+
+    $("m-missed-rate-out").textContent = Math.round(mr * 100) + "%";
+    $("m-genuine-rate-out").textContent = Math.round(gr * 100) + "%";
+    $("m-close-rate-out").textContent = Math.round(cr * 100) + "%";
+
+    var missedCalls = c * mr;
+    var opportunities = missedCalls * gr;
+    var missedCustomers = opportunities * cr;
+    var revMonthly = missedCustomers * job;
+    var revAnnual = revMonthly * 12;
+
+    $("m-calls-out").textContent = fmtNum(c);
+    $("m-missed-calls").textContent = fmtNum(missedCalls);
+    $("m-opportunities").textContent = fmtNum(opportunities);
+    $("m-missed-customers").textContent = fmtNum(missedCustomers);
+    $("m-rev-monthly").textContent = fmtMoney(revMonthly);
+    $("m-rev-annual").textContent = fmtMoney(revAnnual);
+
+    var scenario = "Monthly calls: " + c + ", missed: " + Math.round(mr * 100) + "%, genuine: " + Math.round(gr * 100) +
+      "%, close rate: " + Math.round(cr * 100) + "%, job value: $" + job + ", monthly missed revenue: " + fmtMoney(revMonthly) + ", annual: " + fmtMoney(revAnnual);
+    var f1 = $("m-scenario-field"); if (f1) f1.value = scenario;
+    var f2 = $("m-scenario-field-2"); if (f2) f2.value = scenario;
+  }
+
+  [calls, missedRate, genuineRate, closeRate, jobValue].forEach(function (el) {
+    el.addEventListener("input", calc);
+  });
+  calc();
+
+  var completeTimer = null;
+  document.querySelectorAll(".calc input").forEach(function (el) {
+    el.addEventListener("input", function () {
+      clearTimeout(completeTimer);
+      completeTimer = setTimeout(function () {
+        if (typeof window.wcpTrackCalculatorCompleted === "function") window.wcpTrackCalculatorCompleted();
+      }, 1200);
+    });
+  });
+})();
+</script>

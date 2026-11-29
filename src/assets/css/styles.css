@@ -645,6 +645,41 @@ body.ba-lock { overflow: hidden; }
 .goal-jump a:hover { border-color: var(--cobalt); color: var(--cobalt); }
 #goal-website, #goal-local, #goal-branding, #goal-competitors, #goal-revenue, #goal-learn { scroll-margin-top: 90px; }
 
+/* Review generation toolkit */
+.template-text { background: var(--mist); border-radius: var(--radius-sm); padding: 14px 16px; white-space: pre-wrap; font-size: .92rem; color: var(--ink); margin-bottom: 12px; }
+.copy-btn { font-size: .85rem; padding: 10px 16px; }
+.qr-tool { max-width: 480px; margin: 0 auto; text-align: center; }
+.qr-tool .calc-field { margin-bottom: 16px; text-align: left; }
+.qr-result { margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.qr-result img { border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); }
+.print-card { max-width: 360px; margin: 0 auto; border: 2px dashed var(--line); border-radius: var(--radius-lg); padding: 32px; text-align: center; background: #fff; }
+.print-card__eyebrow { color: var(--cobalt); font-weight: 700; text-transform: uppercase; font-size: .78rem; letter-spacing: .06em; margin-bottom: 8px; }
+.print-card__title { margin-bottom: 20px; }
+.print-card__qr img { border-radius: var(--radius-sm); }
+.print-card__note { color: var(--ink-soft); font-size: .88rem; }
+
+@media print {
+  .site-header, .sticky-cta, .site-footer, .page-hero, .no-print { display: none !important; }
+  body.has-sticky-cta { padding-bottom: 0; }
+  section:not(.printable) { display: none !important; }
+  .printable { padding: 0; }
+  .print-card { border: 1px solid #000; box-shadow: none; }
+  .print-calendar-head { display: block !important; }
+  .smc-grid { grid-template-columns: 1fr 1fr !important; }
+  .smc-card { break-inside: avoid; }
+}
+
+/* Social media calendar generator */
+.smc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.smc-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px; }
+.smc-day { display: block; font-weight: 800; font-family: var(--display); margin-bottom: 8px; }
+.smc-idea { font-weight: 600; margin-bottom: 8px; }
+.smc-caption { color: var(--ink-soft); font-style: italic; font-size: .92rem; margin-bottom: 8px; }
+.smc-cta { color: var(--cobalt); font-weight: 600; font-size: .9rem; margin: 0; }
+.print-calendar-head { display: none; margin-bottom: 20px; }
+@media (max-width: 960px) { .smc-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .smc-grid { grid-template-columns: 1fr; } }
+
 /* Portfolio — industry filters */
 .portfolio-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
 .portfolio-filters button { font: 600 .88rem var(--body); color: #AEB9CC; background: transparent; border: 1.5px solid rgba(255,255,255,.18); border-radius: 999px; padding: 9px 18px; cursor: pointer; transition: all .2s ease; }

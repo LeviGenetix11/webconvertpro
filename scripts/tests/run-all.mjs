@@ -329,6 +329,46 @@ async function main() {
     await page.close();
   });
 
+  console.log("\nNew lead generation tools");
+  await record("missed call calculator math is correct", async () => {
+    const page = await browser.newPage();
+    await page.goto(BASE + "/tools/missed-call-calculator/", { waitUntil: "networkidle" });
+    await page.fill("#m-calls", "200");
+    await page.locator("#m-missed-rate").fill("25");
+    await page.locator("#m-genuine-rate").fill("50");
+    await page.locator("#m-close-rate").fill("40");
+    await page.fill("#m-job-value", "1000");
+    await page.dispatchEvent("#m-job-value", "input");
+    await page.waitForTimeout(150);
+    assert((await page.locator("#m-missed-customers").textContent()) === "10", "expected 10 missed customers");
+    assert((await page.locator("#m-rev-monthly").textContent()) === "$10,000", "expected $10,000 monthly");
+    await page.close();
+  });
+
+  await record("review toolkit QR generator produces a QR image from a valid URL", async () => {
+    const page = await browser.newPage();
+    await page.goto(BASE + "/tools/review-generation-toolkit/", { waitUntil: "networkidle" });
+    await page.fill("#qr-url", "https://g.page/r/test-business/review");
+    await page.click("#qr-generate");
+    await page.waitForTimeout(150);
+    const src = await page.locator("#qr-image").getAttribute("src");
+    assert(src && src.includes("qrserver.com") && src.includes(encodeURIComponent("https://g.page/r/test-business/review")), "QR image src not built correctly");
+    await page.close();
+  });
+
+  await record("social media calendar substitutes the selected trade into post ideas (not the literal placeholder)", async () => {
+    const page = await browser.newPage();
+    await page.goto(BASE + "/tools/social-media-calendar/", { waitUntil: "networkidle" });
+    assert((await page.locator(".smc-card").count()) === 30, "expected 30 days generated");
+    await page.selectOption("#smc-trade", "roofing");
+    await page.click("#smc-generate");
+    await page.waitForTimeout(150);
+    const ideas = await page.locator(".smc-idea").allTextContents();
+    assert(!ideas.some((t) => t.includes("__TRADE__") || t.includes("{{trade}}")), "an unreplaced trade placeholder leaked into the rendered calendar");
+    assert(ideas.some((t) => t.toLowerCase().includes("roofing")), "selected trade never appears in any generated post idea");
+    await page.close();
+  });
+
   console.log("\nVSL landing page (/preview/)");
   await record("VSL placeholder renders (no fabricated thumbnail) when no video is configured", async () => {
     const page = await browser.newPage();

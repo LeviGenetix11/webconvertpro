@@ -1,0 +1,131 @@
+---
+layout: layouts/base.njk
+title: "Contractor Social Media Calendar Generator | WebConvertPro"
+description: "Pick your trade and get a free 30-day social media content calendar: post ideas, captions and calls to action. For GTA home improvement businesses."
+permalink: "/tools/social-media-calendar/"
+nav: "/tools/"
+---
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/"}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "{{ site.url }}/tools/"}, {"@type": "ListItem", "position": 3, "name": "Social media calendar generator", "item": "{{ site.url }}/tools/social-media-calendar/"}]}</script>
+
+<section class="page-hero no-print">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free tools</a> / Social media calendar generator</nav>
+    <h1>30 days of social media, planned in 10 seconds</h1>
+    <p class="lede">Pick your trade and get a free 30-day content calendar — post ideas, captions and calls to action. No email required to see it.</p>
+  </div>
+</section>
+
+<section class="section no-print" aria-labelledby="picker-h">
+  <div class="wrap">
+    <h2 id="picker-h" class="sr-only">Choose your trade</h2>
+    <div class="calc" style="grid-template-columns:1fr">
+      <div class="calc-inputs" style="grid-template-columns:2fr auto">
+        <div class="calc-field">
+          <label for="smc-trade">Your trade</label>
+          <select id="smc-trade">
+            <option value="general contracting">General contracting</option>
+            <option value="roofing">Roofing</option>
+            <option value="HVAC">HVAC</option>
+            <option value="plumbing">Plumbing</option>
+            <option value="renovation">Renovations</option>
+            <option value="landscaping">Landscaping</option>
+            <option value="electrical">Electrical</option>
+            <option value="painting">Painting</option>
+            <option value="cleaning">Cleaning</option>
+          </select>
+        </div>
+        <div class="calc-field" style="display:flex;align-items:flex-end">
+          <button type="button" class="btn btn--primary" id="smc-generate" style="width:100%">Generate my 30-day calendar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--mist printable" id="smc-calendar-section" aria-labelledby="calendar-h">
+  <div class="wrap">
+    <div class="section-head no-print">
+      <h2 id="calendar-h">Your 30-day calendar</h2>
+      <p class="lede">Educational, promotional, short-form video and seasonal ideas, mixed through the month. Swap in your own photos and specifics.</p>
+      <div class="btn-row"><button type="button" class="btn btn--ghost" id="smc-print">Print or save as PDF</button></div>
+    </div>
+    <div class="print-calendar-head" id="smc-print-head" hidden>
+      <h2>30-Day Social Media Calendar</h2>
+      <p id="smc-print-trade"></p>
+    </div>
+    <div class="smc-grid" id="smc-grid"></div>
+  </div>
+</section>
+
+<section class="section no-print" aria-labelledby="tips-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="tips-h">How to actually use this</h2></div>
+    <div class="rows">
+      <div class="row"><h3>Batch your photos</h3><p>Take photos on every job site, even ones you don't think you'll use — you'll need more content than you expect.</p></div>
+      <div class="row"><h3>Swap in your real details</h3><p>Replace the bracketed placeholders with your actual offers, cities and services before posting.</p></div>
+      <div class="row"><h3>Don't post everything on every platform</h3><p>Pick the 2-3 platforms your customers actually use, and post consistently there instead of spreading thin everywhere.</p></div>
+      <div class="row"><h3>Track what actually gets calls</h3><p>Notice which post types lead to real enquiries, and do more of those — not just what gets likes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--deep no-print" aria-labelledby="cta-h">
+  <div class="ambient-glow"></div>
+  <div class="wrap" style="position:relative;z-index:1;text-align:center">
+    <h2 id="cta-h">Rather not plan and post this yourself?</h2>
+    <p class="lede" style="margin:0 auto 28px">Our organic content service plans, designs and schedules posts like these for you every month.</p>
+    <div class="btn-row" style="justify-content:center"><a class="btn btn--primary" href="/social-media/" data-track-cta="social_calendar_service_cta">Explore organic content creation</a></div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var TEMPLATES = [
+    { type: "Educational", idea: "Share 3 warning signs a homeowner should watch for before calling a __TRADE__ pro.", caption: "Here's what to look for before it becomes a bigger (and pricier) problem.", cta: "Save this post for later." },
+    { type: "Promotional", idea: "Promote a current seasonal offer or discount you're running.", caption: "[Insert your current offer here] — message us to book.", cta: "Call now to book your spot." },
+    { type: "Video", idea: "30-second video: a quick walkthrough of a recently completed __TRADE__ job.", caption: "From start to finish.", cta: "DM us for a free quote." },
+    { type: "Seasonal", idea: "Post a reminder tied to the current season relevant to __TRADE__ work.", caption: "This time of year is the best time to think about [relevant task].", cta: "Book your appointment before the rush." },
+    { type: "Educational", idea: "Myth vs. fact: debunk a common misconception homeowners have about __TRADE__ work.", caption: "Myth: [common myth]. Fact: [the truth].", cta: "Questions? Send us a message." },
+    { type: "Promotional", idea: "Highlight a specific service you offer that customers often don't know about.", caption: "Did you know we also do [lesser-known service]?", cta: "Ask us for details." },
+    { type: "Video", idea: "Behind-the-scenes: show your crew setting up or loading the truck in the morning.", caption: "A typical morning for the crew.", cta: "Follow along for more." },
+    { type: "Educational", idea: "Share a quick maintenance tip homeowners can do themselves between professional visits.", caption: "A simple tip to keep things running smoothly.", cta: "Save this for later." },
+    { type: "Seasonal", idea: "Post about a seasonal hazard or opportunity specific to __TRADE__ work.", caption: "This season can be tough on your home — here's why.", cta: "Book an inspection today." },
+    { type: "Video", idea: "Customer testimonial: a short video or photo with a quote from a happy customer (with permission).", caption: "Another happy customer in [city].", cta: "Read more reviews — link in bio." },
+    { type: "Promotional", idea: "Announce availability — booking slots filling up, or a slow-season offer.", caption: "We have a few openings left this month.", cta: "Message us to grab a spot." },
+    { type: "Educational", idea: "Explain how pricing or quotes work for __TRADE__ jobs, to reduce a common hesitation.", caption: "Wondering how we price a job? Here's a quick breakdown.", cta: "Ask for a free quote." },
+    { type: "Video", idea: "Quick before-and-after reveal video of a recent project.", caption: "Swipe or watch to see the transformation.", cta: "Want this for your home? Message us." },
+    { type: "Educational", idea: "Share what licensing, insurance or certifications mean for homeowners hiring a __TRADE__ pro.", caption: "Why it matters that we're licensed and insured.", cta: "Ask about our credentials." },
+    { type: "Community", idea: "Spotlight a local event, sponsorship or community involvement.", caption: "Proud to support our community this month.", cta: "Tag someone who'd love this." }
+  ];
+
+  var select = document.getElementById("smc-trade");
+  var grid = document.getElementById("smc-grid");
+  var printHead = document.getElementById("smc-print-head");
+  var printTrade = document.getElementById("smc-print-trade");
+
+  function render() {
+    var trade = select.value;
+    grid.innerHTML = "";
+    for (var day = 1; day <= 30; day++) {
+      var t = TEMPLATES[(day - 1) % TEMPLATES.length];
+      var idea = t.idea.replace(/__TRADE__/g, trade);
+      var card = document.createElement("div");
+      card.className = "smc-card";
+      card.innerHTML = "<span class=\"smc-day\">Day " + day + "</span><span class=\"portfolio-tag\">" + t.type + "</span>" +
+        "<p class=\"smc-idea\">" + idea + "</p>" +
+        "<p class=\"smc-caption\">“" + t.caption + "”</p>" +
+        "<p class=\"smc-cta\">" + t.cta + "</p>";
+      grid.appendChild(card);
+    }
+    printTrade.textContent = "Trade: " + trade.charAt(0).toUpperCase() + trade.slice(1);
+    printHead.hidden = false;
+    if (typeof window.wcpTrack === "function") window.wcpTrack("cta_click", { cta_id: "social_calendar_generated" });
+  }
+
+  document.getElementById("smc-generate").addEventListener("click", render);
+  render();
+
+  document.getElementById("smc-print").addEventListener("click", function () { window.print(); });
+})();
+</script>

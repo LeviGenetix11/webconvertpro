@@ -441,3 +441,33 @@ fields) and consent-based follow-up (the opt-in checkbox) were already in place 
 Phase 1.5 — nothing new needed there.
 
 Test suite: 24/24 passing, no changes needed to the suite itself this phase.
+
+## 20. Three new lead-generation tools (Phase 6, 2026-11-29)
+
+Built `/tools/missed-call-calculator/` (same real-time client-side pattern as the existing website
+opportunity calculator — monthly calls, estimated % missed, % of those that were genuine
+opportunities, closing rate, job value — with the same honest "hypothetical, not a forecast"
+disclaimer, since none of these inputs come from an actual phone system),
+`/tools/review-generation-toolkit/` (review request templates for text/email/in-person, a QR code
+generator for the business's own Google review link via the free api.qrserver.com service, a
+printable request card using a new `@media print` stylesheet, and response templates — opens with
+an explicit "never review-gate, never incentivize, never fake" section before any template, per
+the brief), and `/tools/social-media-calendar/` (pick a trade, get a generated 30-day calendar —
+15 post-type templates cycled across 30 days, substituted with the selected trade, also printable).
+
+Caught and fixed a real bug before it shipped broadly: the social calendar's post templates used
+`{{trade}}` as a placeholder for client-side JS string substitution, not realizing Nunjucks
+processes `{{ }}` anywhere in an `.njk` file, including inside inline `<script>` blocks — it was
+silently rendering `{{trade}}` to an empty string at *build* time, so every generated post read
+"...calling a  pro" with the trade missing. Fixed by switching the JS-side placeholder to
+`__TRADE__`, which Nunjucks has no reason to touch.
+
+Did not build a Google Maps visibility heatmap, per the brief's own instruction not to without a
+reliable data source — still true, still undocumented anywhere as newly available, so still
+deferred. Noted plainly on `/tools/` rather than left unmentioned.
+
+Wired into both `/tools/` and the relevant `/resources/` goal categories (missed-call calculator
+under "Identify revenue opportunities", review toolkit under "Increase my local visibility", social
+calendar under "Learn digital marketing"). Test suite extended to 27 checks (3 new: calculator math
+correctness, QR image generation, and the trade-substitution bug specifically — so it can't silently
+regress). All passing.

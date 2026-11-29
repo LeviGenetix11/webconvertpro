@@ -12,6 +12,7 @@ const pages = [
   "/free-website-audit/", "/local-seo-audit/", "/directory-scan/", "/branding-preview/",
   "/resources/", "/tools/", "/tools/website-opportunity-calculator/", "/resources/contractor-growth-playbook/", "/resources/competitor-analysis/", "/digital-growth-assessment/",
   "/roofing/", "/hvac/", "/plumbing/", "/renovations/", "/landscaping/", "/electrical/", "/painting/", "/general-contractors/",
+  "/tools/missed-call-calculator/", "/tools/review-generation-toolkit/", "/tools/social-media-calendar/",
 ];
 const widths = [375, 768, 1440];
 const shotWidths = [390, 1440];
