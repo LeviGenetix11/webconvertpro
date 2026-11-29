@@ -6,8 +6,12 @@
   "description": "WebConvertPro marketing site: web design for GTA service businesses",
   "scripts": {
     "start": "eleventy --serve --quiet",
-    "build": "eleventy",
-    "clean": "rm -rf _site"
+    "build": "node scripts/verify-build.mjs",
+    "build:raw": "eleventy",
+    "build:clean": "rm -rf _site; node scripts/verify-build.mjs",
+    "verify": "node scripts/verify-build.mjs --verify-only",
+    "clean": "rm -rf _site",
+    "test": "node scripts/tests/run-all.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "3.1.7",
