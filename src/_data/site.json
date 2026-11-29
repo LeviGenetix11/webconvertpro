@@ -13,6 +13,8 @@
   "cities": ["Ajax", "Pickering", "Whitby", "Oshawa", "Scarborough", "Markham", "Richmond Hill", "Mississauga", "Brampton", "Oakville", "Vaughan", "Burlington"],
   "analyticsId": "",
   "metaPixelId": "",
+  "googleAdsId": "",
+  "googleAdsConversionLabel": "",
   "formspreeId": "maeokvjq",
   "nav": [
     { "href": "/services/", "label": "Services" },

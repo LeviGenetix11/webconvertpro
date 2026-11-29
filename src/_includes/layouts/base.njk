@@ -26,9 +26,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/styles.css?v={{ buildTime }}">
-{%- if site.analyticsId %}
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analyticsId }}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ site.analyticsId }}');</script>
+{%- if site.analyticsId or site.googleAdsId %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analyticsId or site.googleAdsId }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());{% if site.analyticsId %}gtag('config','{{ site.analyticsId }}');{% endif %}{% if site.googleAdsId %}gtag('config','{{ site.googleAdsId }}');{% endif %}</script>
 {%- endif %}
 {%- if site.metaPixelId %}
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','{{ site.metaPixelId }}');fbq('track','PageView');</script>
@@ -42,6 +42,7 @@
 </main>
 {% include "partials/footer.njk" %}
 {% if not hideStickyCta %}{% include "partials/sticky-cta.njk" %}{% endif %}
+<script>window.WCP_CALENDAR_URL = {{ site.calendarUrl | dump | safe }}; window.WCP_PHONE_DISPLAY = {{ site.phoneDisplay | dump | safe }}; window.WCP_GOOGLE_ADS_ID = {{ site.googleAdsId | dump | safe }}; window.WCP_GOOGLE_ADS_CONVERSION_LABEL = {{ site.googleAdsConversionLabel | dump | safe }};</script>
 <script src="/assets/js/main.js?v={{ buildTime }}" defer></script>
 </body>
 </html>

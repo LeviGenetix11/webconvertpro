@@ -388,6 +388,12 @@ body.ba-lock { overflow: hidden; }
 .form input:focus, .form select:focus, .form textarea:focus { outline: none; border-color: var(--cobalt); box-shadow: 0 0 0 3px rgba(39,71,245,.18); }
 .form .btn { width: 100%; padding: 18px; font-size: 1.05rem; }
 .form .fine { font-size: .82rem; color: var(--ink-soft); margin: 0; }
+.form-status { grid-column: 1 / -1; border-radius: var(--radius-sm); padding: 14px 16px; font-size: .92rem; outline: none; }
+.form-status[hidden] { display: none; }
+.form-status p { margin: 0; }
+.form-status--success { background: var(--mint); color: var(--mint-ink); }
+.form-status--error { background: #FDEBEA; color: #8A2B23; }
+.form-status__retry { margin-top: 10px; width: auto; padding: 10px 18px; font-size: .9rem; }
 .hidden { position: absolute; left: -9999px; }
 @media (max-width: 900px) { .lead { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .form { grid-template-columns: 1fr; } }

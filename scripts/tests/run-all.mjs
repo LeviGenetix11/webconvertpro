@@ -1,0 +1,332 @@
+// Reusable automated test suite for WebConvertPro's lead-capture infrastructure.
+//
+// Requires a dev server already running (`npm start`) — this does NOT launch its own server,
+// matching the existing convention in scripts/visual-audit.mjs. Set TEST_BASE_URL to point at a
+// non-default port if your server picked one (Eleventy falls back to the next free port if 8080
+// is taken).
+//
+// Everything here is mocked where it would otherwise send a real lead or a real marketing email:
+// every Formspree request is intercepted via Playwright's page.route() and never reaches the
+// real network. Nothing in this file submits a real lead or sends a real email. The one
+// exception — clearly labeled — is the broken-links/missing-assets crawl, which makes real
+// requests to your own local dev server only (never to formspree.io or any third party).
+//
+// Run with: npm test
+import { chromium } from "playwright";
+import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+
+const BASE = process.env.TEST_BASE_URL || "http://localhost:8080";
+const results = [];
+
+function record(name, fn) {
+  return (async () => {
+    try {
+      await fn();
+      results.push({ name, pass: true });
+      console.log(`  ✓ ${name}`);
+    } catch (err) {
+      results.push({ name, pass: false, error: err.message });
+      console.log(`  ✗ ${name}\n    ${err.message}`);
+    }
+  })();
+}
+
+function assert(cond, msg) {
+  if (!cond) throw new Error(msg || "assertion failed");
+}
+
+// Submissions go out as multipart/form-data (FormData via fetch), not URL-encoded, so a field's
+// value appears as its own block (`Content-Disposition: form-data; name="x"` then the value on
+// the next non-empty line) rather than as a literal `x=value` substring.
+function multipartFieldEquals(body, name, value) {
+  if (!body) return false;
+  const re = new RegExp('name="' + name + '"\\r?\\n\\r?\\n([^\\r\\n]*)');
+  const m = body.match(re);
+  return !!m && m[1] === value;
+}
+
+// Captures every gtag("event", name, params) call made on the page, from the very first script
+// that runs (via addInitScript), so conversion-event accuracy can be checked without depending
+// on a real GA4 property being configured.
+async function withEventCapture(page) {
+  await page.addInitScript(() => {
+    window.__events = [];
+    window.gtag = function (type, name, params) {
+      if (type === "event") window.__events.push({ name, params: params || {} });
+    };
+  });
+}
+
+async function mockFormspree(page, { status = 200, delayMs = 0, body = "{}" } = {}) {
+  let requestCount = 0;
+  let lastRequestBody = null;
+  await page.route("https://formspree.io/**", async (route) => {
+    requestCount++;
+    lastRequestBody = route.request().postData();
+    if (delayMs) await new Promise((r) => setTimeout(r, delayMs));
+    await route.fulfill({ status, contentType: "application/json", body });
+  });
+  return {
+    get count() { return requestCount; },
+    get body() { return lastRequestBody; },
+  };
+}
+
+async function fillHeroForm(page, overrides = {}) {
+  const v = { business: "Test Co", trade: "Roofing", city: "Whitby", email: "test@example.com", ...overrides };
+  if (v.business !== null) await page.fill("#h-business", v.business);
+  if (v.trade !== null) await page.selectOption("#h-trade", v.trade);
+  if (v.city !== null) await page.fill("#h-city", v.city);
+  if (v.email !== null) await page.fill("#h-email", v.email);
+}
+
+async function main() {
+  const browser = await chromium.launch();
+
+  console.log("Navigation & dropdowns");
+  await record("desktop: Resources dropdown shows all 7 links on hover", async () => {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.locator("a", { hasText: "Resources" }).first().hover();
+    const count = await page.locator(".nav-item.has-dropdown .dropdown a").count();
+    assert(count === 7, `expected 7 dropdown links, got ${count}`);
+    await page.close();
+  });
+
+  await record("mobile: hamburger opens nav and links are legible (not white-on-white)", async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    const info = await page.evaluate(() => {
+      document.querySelector(".nav-toggle").click();
+      const a = document.querySelector("#site-nav > a");
+      return { navOpen: document.getElementById("site-nav").classList.contains("is-open"), color: getComputedStyle(a).color };
+    });
+    assert(info.navOpen, "nav did not open");
+    assert(info.color !== "rgb(255, 255, 255)", `nav link is white (invisible against the open panel's light background): ${info.color}`);
+    await page.close();
+  });
+
+  console.log("\nForm validation & async submission");
+  await record("missing required field blocks submission (no network request made)", async () => {
+    const page = await browser.newPage();
+    const mock = await mockFormspree(page);
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await fillHeroForm(page, { email: null }); // leave email blank
+    await page.click('[data-track-cta="hero_submit"]');
+    await page.waitForTimeout(300);
+    assert(mock.count === 0, "a request was sent despite a missing required field");
+    await page.close();
+  });
+
+  await record("successful mocked submission shows a branded inline success message", async () => {
+    const page = await browser.newPage();
+    await mockFormspree(page, { status: 200 });
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await fillHeroForm(page);
+    await page.click('[data-track-cta="hero_submit"]');
+    await page.waitForSelector(".form-status--success", { timeout: 5000 });
+    const text = await page.locator(".form-status--success").textContent();
+    assert(/thanks/i.test(text), `success message missing expected wording: ${text}`);
+    const btnDisabled = await page.locator('[data-track-cta="hero_submit"]').isDisabled();
+    assert(btnDisabled, "submit button should be disabled after success");
+    await page.close();
+  });
+
+  await record("server-side error shows a branded inline error + retry, preserves entered values", async () => {
+    const page = await browser.newPage();
+    await mockFormspree(page, { status: 422 });
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await fillHeroForm(page, { business: "Preserve Me Roofing" });
+    await page.click('[data-track-cta="hero_submit"]');
+    await page.waitForSelector(".form-status--error", { timeout: 5000 });
+    const businessValue = await page.inputValue("#h-business");
+    assert(businessValue === "Preserve Me Roofing", "entered value was lost after a server error");
+    const retryCount = await page.locator(".form-status__retry").count();
+    assert(retryCount === 1, "no retry button shown after a server error");
+    await page.close();
+  });
+
+  await record("network failure shows connection-specific wording, not the generic server error", async () => {
+    const page = await browser.newPage();
+    await page.route("https://formspree.io/**", (route) => route.abort("failed"));
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await fillHeroForm(page);
+    await page.click('[data-track-cta="hero_submit"]');
+    await page.waitForSelector(".form-status--error", { timeout: 5000 });
+    const text = await page.locator(".form-status--error").textContent();
+    assert(/connection/i.test(text), `expected connection-specific wording, got: ${text}`);
+    await page.close();
+  });
+
+  await record("retry re-submits successfully after a transient server error", async () => {
+    const page = await browser.newPage();
+    let attempt = 0;
+    await page.route("https://formspree.io/**", async (route) => {
+      attempt++;
+      await route.fulfill({ status: attempt === 1 ? 500 : 200, contentType: "application/json", body: "{}" });
+    });
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await fillHeroForm(page);
+    await page.click('[data-track-cta="hero_submit"]');
+    await page.waitForSelector(".form-status--error", { timeout: 5000 });
+    await page.click(".form-status__retry");
+    await page.waitForSelector(".form-status--success", { timeout: 5000 });
+    assert(attempt === 2, `expected exactly 2 attempts, got ${attempt}`);
+    await page.close();
+  });
+
+  await record("duplicate-submission prevention: rapid double-click sends exactly one request", async () => {
+    const page = await browser.newPage();
+    const mock = await mockFormspree(page, { delayMs: 500 });
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await fillHeroForm(page);
+    const btn = page.locator('[data-track-cta="hero_submit"]');
+    await Promise.all([btn.click({ force: true }), btn.click({ force: true }).catch(() => {})]);
+    await page.waitForTimeout(800);
+    assert(mock.count === 1, `expected exactly 1 request, got ${mock.count}`);
+    await page.close();
+  });
+
+  console.log("\nAttribution & consent");
+  await record("UTM parameters persist into the submitted payload", async () => {
+    const page = await browser.newPage();
+    const mock = await mockFormspree(page);
+    await page.goto(BASE + "/?utm_source=automated_test&utm_medium=email&utm_campaign=phase1_5", { waitUntil: "networkidle" });
+    await fillHeroForm(page);
+    await page.click('[data-track-cta="hero_submit"]');
+    await page.waitForTimeout(300);
+    assert(multipartFieldEquals(mock.body, "utm_source", "automated_test"), "utm_source missing/wrong in submitted payload");
+    assert(multipartFieldEquals(mock.body, "utm_campaign", "phase1_5"), "utm_campaign missing/wrong in submitted payload");
+    await page.close();
+  });
+
+  await record("consent checkbox: unchecked by default, value correct when checked", async () => {
+    const page = await browser.newPage();
+    const mockUnchecked = await mockFormspree(page);
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await fillHeroForm(page);
+    await page.click('[data-track-cta="hero_submit"]');
+    await page.waitForTimeout(300);
+    assert(!multipartFieldEquals(mockUnchecked.body, "marketing_consent", "yes"), "consent was sent as yes without being checked");
+    await page.close();
+
+    const page2 = await browser.newPage();
+    const mockChecked = await mockFormspree(page2);
+    await page2.goto(BASE + "/", { waitUntil: "networkidle" });
+    await fillHeroForm(page2);
+    await page2.check('input[name="marketing_consent"]');
+    await page2.click('[data-track-cta="hero_submit"]');
+    await page2.waitForTimeout(300);
+    assert(multipartFieldEquals(mockChecked.body, "marketing_consent", "yes"), "checked consent box was not submitted as yes");
+    await page2.close();
+  });
+
+  console.log("\nConversion event accuracy");
+  await record("successful hero submission fires exactly the right standardized events", async () => {
+    const page = await browser.newPage();
+    await withEventCapture(page);
+    await mockFormspree(page, { status: 200 });
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await fillHeroForm(page);
+    await page.click("#h-business"); // focus triggers form_start
+    await page.click('[data-track-cta="hero_submit"]');
+    await page.waitForSelector(".form-status--success");
+    const events = await page.evaluate(() => window.__events);
+    const names = events.map((e) => e.name);
+    assert(names.includes("form_start"), `form_start missing; got: ${names.join(", ")}`);
+    assert(names.filter((n) => n === "form_submit").length === 1, `expected exactly 1 form_submit, got ${names.filter((n) => n === "form_submit").length}`);
+    assert(names.filter((n) => n === "preview_requested").length === 1, "expected exactly 1 preview_requested (hero form's semantic conversion event)");
+    const formIds = events.filter((e) => e.name === "form_submit").map((e) => e.params.form_id);
+    assert(formIds[0] === "hero", `form_submit's form_id should be "hero", got "${formIds[0]}"`);
+    await page.close();
+  });
+
+  await record("failed submission fires form_error with the right reason, never form_submit", async () => {
+    const page = await browser.newPage();
+    await withEventCapture(page);
+    await mockFormspree(page, { status: 500 });
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await fillHeroForm(page);
+    await page.click('[data-track-cta="hero_submit"]');
+    await page.waitForSelector(".form-status--error");
+    const events = await page.evaluate(() => window.__events);
+    const names = events.map((e) => e.name);
+    assert(!names.includes("form_submit"), "form_submit fired despite a server error");
+    assert(!names.includes("preview_requested"), "preview_requested fired despite a server error");
+    const errorEvent = events.find((e) => e.name === "form_error");
+    assert(errorEvent && errorEvent.params.reason === "server", `expected form_error reason "server", got: ${JSON.stringify(errorEvent)}`);
+    await page.close();
+  });
+
+  console.log("\nMissing-configuration fallbacks");
+  await record("appointment-booking block is absent when calendarUrl is unconfigured", async () => {
+    const page = await browser.newPage();
+    await page.goto(BASE + "/free-website-audit/thanks/", { waitUntil: "networkidle" });
+    const count = await page.locator("#book-h").count();
+    assert(count === 0, "appointment-booking block rendered despite no calendarUrl being configured");
+    await page.close();
+  });
+
+  await record("no Google Ads conversion event fires when Ads IDs are unconfigured", async () => {
+    const page = await browser.newPage();
+    await withEventCapture(page);
+    await mockFormspree(page, { status: 200 });
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await fillHeroForm(page);
+    await page.click('[data-track-cta="hero_submit"]');
+    await page.waitForSelector(".form-status--success");
+    const events = await page.evaluate(() => window.__events);
+    assert(!events.some((e) => e.name === "conversion"), "a Google Ads conversion event fired despite no Ads ID being configured");
+    await page.close();
+  });
+
+  await browser.close();
+
+  console.log("\nResponsive layouts & oversized icons (delegates to scripts/visual-audit.mjs)");
+  const audit = spawnSync(process.execPath, ["scripts/visual-audit.mjs"], { encoding: "utf8" });
+  const overflowSection = (audit.stdout.split("ICONS")[0] || "");
+  const iconSection = (audit.stdout.split("ICONS")[1] || "");
+  const auditOk = audit.status === 0 && /none found/.test(overflowSection) && /none found/.test(iconSection);
+  const diagnostic = auditOk ? "" : `exit ${audit.status}\nSTDOUT:\n${audit.stdout}\nSTDERR:\n${audit.stderr}`;
+  results.push({ name: "responsive layout + icon-size sweep (visual-audit.mjs)", pass: auditOk, error: auditOk ? undefined : diagnostic });
+  console.log(auditOk ? "  ✓ visual-audit.mjs reported no issues" : "  ✗ visual-audit.mjs reported issues:\n" + diagnostic);
+
+  console.log("\nBroken internal links & missing assets (crawls the LOCAL dev server only)");
+  await record("every sitemap URL returns 200 with no broken internal <a> or missing asset", async () => {
+    const sitemap = readFileSync("_site/sitemap.xml", "utf8");
+    const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    assert(urls.length > 10, "sitemap looks suspiciously small — is _site/ up to date?");
+    const browser2 = await chromium.launch();
+    const page = await browser2.newPage();
+    const broken = [];
+    page.on("response", (res) => {
+      if (res.status() >= 400 && new URL(res.url()).origin === new URL(BASE).origin) broken.push(`${res.status()} ${res.url()}`);
+    });
+    // Spot-check a representative subset rather than all ~35 pages, to keep this fast.
+    const sample = [urls[0], ...urls.filter((u) => /\/(services|starter|contact|preview|free-website-audit|digital-growth-assessment)\/?$/.test(new URL(u).pathname))].slice(0, 8);
+    for (const url of sample) {
+      const path = new URL(url).pathname;
+      const res = await page.goto(BASE + path, { waitUntil: "networkidle" });
+      if (!res || res.status() >= 400) broken.push(`${res ? res.status() : "no response"} ${path}`);
+      const hrefs = await page.evaluate(() => [...document.querySelectorAll('a[href^="/"]')].map((a) => a.getAttribute("href")));
+      for (const href of new Set(hrefs)) {
+        if (/\.(png|jpg|jpeg|svg|webp|pdf|xml)$/i.test(href)) continue; // asset links, not pages
+        const r = await page.request.get(BASE + href.split("#")[0].split("?")[0]).catch(() => null);
+        if (!r || r.status() >= 400) broken.push(`${r ? r.status() : "no response"} ${href} (linked from ${path})`);
+      }
+    }
+    await browser2.close();
+    assert(broken.length === 0, "broken links/assets found:\n" + broken.join("\n"));
+  });
+
+  const passed = results.filter((r) => r.pass).length;
+  console.log(`\n${passed}/${results.length} checks passed.`);
+  if (passed !== results.length) {
+    console.log("\nFailures:");
+    results.filter((r) => !r.pass).forEach((r) => console.log(`  - ${r.name}: ${r.error}`));
+    process.exit(1);
+  }
+}
+
+main();

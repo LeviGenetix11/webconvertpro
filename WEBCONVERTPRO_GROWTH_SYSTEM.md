@@ -251,3 +251,47 @@ Requested as a follow-up: audit the actual rendered PDFs, not just the source HT
 **Not started, and clearly marked as such everywhere it would otherwise be promised:** four of five quiz-style interactive tools (printable PDF versions exist instead where applicable), any CRM/ESP/paid-API integration, and separate square/OG image crops of the cover thumbnails.
 
 **Explicitly not used, because they aren't available:** Gamma and Grok Imagine. No integration for either exists in this environment, so nothing here claims a Gamma document link or Grok-generated image — every PDF was built with the same honest HTML → Playwright pipeline as the rest of this project.
+
+## 14. Homepage restructure, lead-capture infrastructure and reliability (2026-11-28/29)
+
+Two linked phases, both validated with screenshots and an automated test suite before either was
+committed:
+
+**Homepage restructure:** two-column hero with an embedded compact lead-capture form; removed
+three genuinely redundant sections (a Starter/Growth comparison that duplicated the pricing
+section, a "ways to find you" block that duplicated the services bento cards, a duplicate
+process-steps CTA band); merged the Starter add-ons pricing table into the main pricing section;
+added tracked CTA buttons after before/after, portfolio and pricing; added a sticky mobile CTA bar
+site-wide; fixed a pre-existing bug where mobile nav links were invisible on transparent-header
+pages. Also replaced the founder intro video with the real commercial cut and rebuilt its poster
+frame to remove a baked-in watermark.
+
+**Lead-capture infrastructure (Phase 1.5):** every lead form on the site (11 of them) now submits
+asynchronously via `fetch()` with a branded inline success/error message, a retry button,
+duplicate-submission prevention, and preserved field values on error — see
+`src/assets/js/main.js`. Standardized a fixed conversion-event taxonomy (`form_submit`,
+`preview_requested`, `audit_requested`, `resource_download`, `appointment_booked`, etc. — full list
+in `docs/analytics-setup.md`) in place of the old one-off-named events, added Google Ads
+conversion-tracking wiring, first-touch attribution, and an opt-in marketing-consent checkbox on
+every form. Added `content/crm/` (lead data schema, a researched HubSpot/Zoho/Brevo evaluation and
+recommendation, the 12-stage lead pipeline architecture, and a full placeholder audit) and
+`docs/analytics-setup.md` / `docs/dev-environment.md`. Built a reusable automated test suite
+(`npm test`, 16 checks) covering navigation, form validation, mocked success/error/network
+failures, retries, duplicate prevention, UTM/consent persistence, conversion-event accuracy,
+missing-configuration fallbacks, and a broken-link/missing-asset crawl.
+
+**A real environment bug found and fixed:** `npm run build` previously could silently "succeed"
+with a truncated/missing `main.js` when OneDrive's background sync locked a file mid-copy — the
+build now retries automatically and fails loudly via `scripts/verify-build.mjs` if a key asset is
+missing or zero-byte. See `docs/dev-environment.md` for the fuller (and still not entirely
+resolved) story, including a separate, more serious finding that `rm -rf _site` can collaterally
+delete an uncommitted file elsewhere in the repo — mitigated by committing new scripts immediately,
+not by anything this project can fix from inside itself.
+
+**Not done, flagged as decision points, not silently worked around:** no CRM exists yet (research
+only, in `content/crm/crm-evaluation.md`); GA4/Meta Pixel/Google Ads IDs are all unconfigured, so
+every tracking event is currently a no-op; Formspree's free tier caps at 50 submissions/month with
+webhooks gated behind a paid tier — a real constraint on any future CRM integration; the founder
+photo placeholder was investigated but not replaced (the only candidate real asset has a visible
+watermark-removal imperfection and a baked-in video caption when cropped to a portrait headshot
+frame).

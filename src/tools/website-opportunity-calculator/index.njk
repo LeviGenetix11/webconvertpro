@@ -115,6 +115,7 @@ nav: "/tools/"
       <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
     {%- endif %}
       <div class="full"><label for="c-email">Email</label><input id="c-email" type="email" name="email" autocomplete="email" required aria-required="true"></div>
+      <div class="full"><label class="consent-row"><input type="checkbox" name="marketing_consent" value="yes"> Also send me occasional practical tips for home improvement businesses. Unsubscribe any time.</label></div>
       <div class="full"><button class="btn btn--primary" type="submit">Email me my results</button></div>
     </form>
   </div>
@@ -183,14 +184,14 @@ nav: "/tools/"
   });
   calc();
 
-  var started = false;
+  var completeTimer = null;
   document.querySelectorAll(".calc input").forEach(function (el) {
     el.addEventListener("input", function () {
-      if (!started && typeof gtag === "function") { started = true; gtag("event", "calculator_start"); }
+      clearTimeout(completeTimer);
+      completeTimer = setTimeout(function () {
+        if (typeof window.wcpTrackCalculatorCompleted === "function") window.wcpTrackCalculatorCompleted();
+      }, 1200);
     });
-  });
-  window.addEventListener("load", function () {
-    if (typeof gtag === "function") gtag("event", "calculator_view");
   });
 })();
 </script>

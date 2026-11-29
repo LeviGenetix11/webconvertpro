@@ -66,10 +66,26 @@
   if (q) city.value = q;
 })();
 
-// Reusable lead-form attribution + conversion tracking.
-// Any <form data-lead-form="some_name"> with hidden utm_source/utm_medium/utm_campaign/utm_content/utm_term/referrer/landing_page
-// fields gets them auto-filled from the URL (persisted in sessionStorage across the visit), plus start/submit events.
-// Any element with data-track-cta="some_name" fires a <name>_cta_click event on click.
+// Reusable lead-form attribution, async submission and standardized conversion tracking.
+//
+// Event taxonomy (fixed names — segment by the params, don't invent new event names):
+//   cta_click            { cta_id }
+//   form_start            { form_id }            — first focus in a lead form
+//   form_submit           { form_id }            — CONFIRMED success only (Formspree returned ok)
+//   form_error            { form_id, reason }    — reason: "validation" | "server" | "network"
+//   preview_requested      { form_id }            — any "free preview" form succeeded
+//   audit_requested        { form_id }            — the free website audit form succeeded
+//   resource_download       { form_id }            — a lead-magnet/report/tool request succeeded
+//   marketing_consent_given { form_id }           — the optional newsletter checkbox was ticked
+//   appointment_booked      { cta_id }            — a link to the configured calendar URL was clicked
+//   vsl_start / vsl_progress { label, percent }   — wired by window.wcpTrackVSL(videoEl, label)
+//   portfolio_interaction   { label }
+//   calculator_completed    {}                    — wired by window.wcpTrackCalculatorCompleted()
+//
+// Any <form data-lead-form="some_id"> gets UTM/referrer/landing-page auto-fill, start/submit/error
+// tracking, async (fetch-based) submission with duplicate-submission prevention, an inline branded
+// success/error message, and a retry button on failure — entered values are never cleared on error.
+// A success message is only ever shown after the receiving service (Formspree) confirms success.
 // No personally identifiable information (name, email, phone) is ever sent to gtag/fbq here.
 (function () {
   var keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
@@ -85,15 +101,36 @@
     if (!sessionStorage.getItem("landing_page")) sessionStorage.setItem("landing_page", window.location.pathname);
     stored.referrer = sessionStorage.getItem("referrer") || "";
     stored.landing_page = sessionStorage.getItem("landing_page") || "";
+    // First-touch attribution: captured once per browser, never overwritten. Last-touch is just `stored` above.
+    if (!localStorage.getItem("wcp_first_touch_source")) {
+      localStorage.setItem("wcp_first_touch_source", stored.utm_source || (stored.referrer ? "referral" : "direct"));
+      localStorage.setItem("wcp_first_touch_campaign", stored.utm_campaign || "");
+      localStorage.setItem("wcp_first_touch_landing_page", stored.landing_page || "");
+    }
   } catch (e) {
     stored = { utm_source: "", utm_medium: "", utm_campaign: "", utm_content: "", utm_term: "", referrer: "", landing_page: "" };
   }
 
+  // These are the events that represent a real business conversion (not just UI interaction) —
+  // the only ones that also fire a Google Ads conversion, when an Ads ID/label is configured.
+  var ADS_CONVERSION_EVENTS = { preview_requested: 1, audit_requested: 1, resource_download: 1, appointment_booked: 1 };
+  var firedOnce = {};
   function track(name, extra) {
-    if (typeof gtag !== "function") return;
-    var payload = { utm_source: stored.utm_source || "" };
+    var payload = {};
     for (var k in extra) payload[k] = extra[k];
+    if (typeof gtag !== "function") return;
     gtag("event", name, payload);
+    if (ADS_CONVERSION_EVENTS[name] && window.WCP_GOOGLE_ADS_ID && window.WCP_GOOGLE_ADS_CONVERSION_LABEL) {
+      gtag("event", "conversion", { send_to: window.WCP_GOOGLE_ADS_ID + "/" + window.WCP_GOOGLE_ADS_CONVERSION_LABEL });
+    }
+  }
+  // Fires an event at most once per page load for a given name+form_id pair — guards against
+  // double-firing from a stray duplicate listener or a user re-triggering the same browser event.
+  function trackOnce(name, extra) {
+    var key = name + ":" + (extra && extra.form_id || "");
+    if (firedOnce[key]) return;
+    firedOnce[key] = true;
+    track(name, extra);
   }
   function trackMeta(name, data) {
     if (typeof fbq === "function") fbq("track", name, data || {});
@@ -101,31 +138,158 @@
   window.wcpTrack = track;
   window.wcpTrackMeta = trackMeta;
 
+  // Every lead form on the site is fundamentally a "free preview" request unless it's one of
+  // these named resource magnets — see docs/analytics-setup.md for the full taxonomy writeup.
+  var RESOURCE_FORMS = { growth_playbook: 1, directory_scan: 1, local_seo_audit: 1, competitor_analysis: 1, growth_assessment: 1, branding_preview: 1, calculator: 1 };
+  function conversionEventFor(formId) {
+    if (formId === "website_audit") return "audit_requested";
+    if (RESOURCE_FORMS[formId]) return "resource_download";
+    return "preview_requested";
+  }
+  var SUCCESS_NOTE = {
+    hero: "We'll have your homepage preview ready within one business day.",
+    preview: "We'll have your homepage preview ready within one business day.",
+    website_audit: "Your audit will be in your inbox shortly.",
+    local_seo_audit: "Your local visibility report will be in your inbox shortly.",
+    directory_scan: "Your directory scan results will be in your inbox shortly.",
+    branding_preview: "Your brand preview will be in your inbox shortly.",
+    growth_playbook: "Check your inbox — your download link is on its way.",
+    growth_assessment: "Your digital growth assessment will be in your inbox shortly.",
+    competitor_analysis: "Your competitor comparison will be in your inbox shortly.",
+    calculator: "Your results summary will be in your inbox shortly.",
+  };
+  function successNoteFor(formId) { return SUCCESS_NOTE[formId] || "We'll have your free preview ready within one business day."; }
+
+  function buildStatusEl(form) {
+    var el = form.querySelector(".form-status");
+    if (el) return el;
+    el = document.createElement("div");
+    el.className = "form-status";
+    el.setAttribute("role", "status");
+    var anchorRow = form.querySelector('button[type="submit"]');
+    var anchor = anchorRow ? anchorRow.closest("div") : null;
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(el, anchor);
+    else form.appendChild(el);
+    return el;
+  }
+
   document.querySelectorAll("form[data-lead-form]").forEach(function (form) {
     Object.keys(stored).forEach(function (k) {
       var field = form.querySelector('[name="' + k + '"]');
       if (field) field.value = stored[k];
     });
-    var eventBase = form.getAttribute("data-lead-form");
-    var started = false;
+    var formId = form.getAttribute("data-lead-form");
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var statusEl = buildStatusEl(form);
+    var started = false, submitting = false;
+
     form.addEventListener("focusin", function () {
-      if (!started) { started = true; track(eventBase + "_form_start"); }
+      if (!started) { started = true; track("form_start", { form_id: formId }); }
     });
-    form.addEventListener("submit", function () {
-      track(eventBase + "_form_submit");
-      trackMeta("Lead");
-      var btn = form.querySelector('button[type="submit"]');
-      if (btn && form.checkValidity()) {
-        btn.disabled = true;
-        btn.dataset.label = btn.dataset.label || btn.textContent;
-        btn.textContent = "Sending…";
+
+    function setStatus(kind, html) {
+      statusEl.hidden = false;
+      statusEl.className = "form-status form-status--" + kind;
+      statusEl.setAttribute("aria-live", kind === "error" ? "assertive" : "polite");
+      statusEl.innerHTML = html;
+      statusEl.setAttribute("tabindex", "-1");
+      try { statusEl.focus(); } catch (e) {}
+    }
+
+    function restoreButton() {
+      submitting = false;
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitBtn.dataset.label || submitBtn.textContent; }
+    }
+
+    function showError(reason) {
+      restoreButton();
+      var msg = reason === "network"
+        ? "We couldn't reach the server — check your connection and try again. Nothing was lost; your details are still filled in below."
+        : "Something went wrong sending that. Nothing was lost — your details are still filled in below. Please try again" + (window.WCP_PHONE_DISPLAY ? ", or call us at " + window.WCP_PHONE_DISPLAY + "." : ".");
+      setStatus("error", "<p>" + msg + "</p>");
+      var retryBtn = document.createElement("button");
+      retryBtn.type = "button";
+      retryBtn.className = "btn btn--ghost form-status__retry";
+      retryBtn.textContent = "Try again";
+      retryBtn.addEventListener("click", attemptSubmit);
+      statusEl.appendChild(retryBtn);
+      track("form_error", { form_id: formId, reason: reason });
+    }
+
+    function attemptSubmit() {
+      if (submitting) return;
+      if (!form.checkValidity()) { form.reportValidity(); track("form_error", { form_id: formId, reason: "validation" }); return; }
+      submitting = true;
+      statusEl.hidden = true;
+      statusEl.innerHTML = "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.dataset.label = submitBtn.dataset.label || submitBtn.textContent;
+        submitBtn.textContent = "Sending…";
       }
+      var formData = new FormData(form);
+      formData.set("submitted_at", new Date().toISOString());
+      formData.set("first_touch_source", (function () { try { return localStorage.getItem("wcp_first_touch_source") || ""; } catch (e) { return ""; } })());
+      fetch(form.action, { method: "POST", body: formData, headers: { Accept: "application/json" } })
+        .then(function (res) {
+          if (!res.ok) { showError("server"); return; }
+          submitting = false;
+          setStatus("success", "<p><strong>Got it — thanks.</strong> " + successNoteFor(formId) + "</p>");
+          if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Sent ✓"; }
+          form.querySelectorAll("input, select, textarea, button").forEach(function (f) { if (f !== submitBtn) f.disabled = true; });
+          trackOnce("form_submit", { form_id: formId });
+          trackOnce(conversionEventFor(formId), { form_id: formId });
+          trackMeta("Lead");
+          if (formData.get("marketing_consent") === "yes") trackOnce("marketing_consent_given", { form_id: formId });
+        })
+        .catch(function () { showError("network"); });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      attemptSubmit();
     });
   });
 
   document.querySelectorAll("[data-track-cta]").forEach(function (el) {
-    el.addEventListener("click", function () { track(el.getAttribute("data-track-cta") + "_cta_click"); });
+    el.addEventListener("click", function () { track("cta_click", { cta_id: el.getAttribute("data-track-cta") }); });
   });
+
+  // Appointment-scheduling links: any link pointing at the configured calendar URL fires a
+  // dedicated event, gracefully doing nothing when no calendar URL is configured.
+  if (window.WCP_CALENDAR_URL) {
+    document.querySelectorAll('a[href="' + window.WCP_CALENDAR_URL + '"]').forEach(function (el) {
+      el.addEventListener("click", function () { track("appointment_booked", { cta_id: el.getAttribute("data-track-cta") || "calendar_link" }); });
+    });
+  }
+
+  // Portfolio interaction — Phase 3 extends this with filters, modes and full-screen previews.
+  var portfolio = document.getElementById("portfolio");
+  if (portfolio) {
+    portfolio.addEventListener("click", function (e) {
+      var card = e.target.closest(".work-card");
+      if (!card) return;
+      var h = card.querySelector("h3");
+      track("portfolio_interaction", { label: h ? h.textContent : "" });
+    });
+  }
+
+  // VSL progress helper — Phase 2 attaches this to the video sales letter player.
+  window.wcpTrackVSL = function (video, label) {
+    if (!video) return;
+    var fired = {}, started = false;
+    video.addEventListener("play", function () { if (!started) { started = true; track("vsl_start", { label: label || "" }); } });
+    video.addEventListener("timeupdate", function () {
+      if (!video.duration) return;
+      var pct = (video.currentTime / video.duration) * 100;
+      [25, 50, 75, 100].forEach(function (mark) {
+        if (pct >= mark && !fired[mark]) { fired[mark] = true; track("vsl_progress", { label: label || "", percent: mark }); }
+      });
+    });
+  };
+
+  // Calculator-completion helper — called by the website opportunity calculator's own script.
+  window.wcpTrackCalculatorCompleted = function () { trackOnce("calculator_completed", {}); };
 })();
 
 // Footer year
