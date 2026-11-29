@@ -1,0 +1,6 @@
+{
+  "layout": "layouts/video-audit.njk",
+  "permalink": "/private/video-audit/{{ page.fileSlug }}/",
+  "noindex": true,
+  "minimalHeader": true
+}

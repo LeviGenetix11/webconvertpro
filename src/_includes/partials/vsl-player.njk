@@ -1,0 +1,18 @@
+{#- Reusable video-sales-letter player. Set before including:
+    vslVideoUrl, vslThumbnail (optional), vslCaptionsUrl (optional), vslTitle, vslTrackLabel.
+    If vslVideoUrl is empty, renders an honest "coming soon" placeholder instead of a broken
+    player or a borrowed stock thumbnail that would imply a video exists when it doesn't. -#}
+{%- if vslVideoUrl %}
+<div class="vsl-player">
+  <video controls preload="metadata" data-vsl-label="{{ vslTrackLabel }}" {% if vslThumbnail %}poster="{{ vslThumbnail }}"{% endif %} aria-label="{{ vslTitle }}">
+    <source src="{{ vslVideoUrl }}" type="video/mp4">
+    {%- if vslCaptionsUrl %}<track kind="captions" srclang="en" label="English" src="{{ vslCaptionsUrl }}" default>{% endif %}
+    Your browser can't play this video directly. <a href="{{ vslVideoUrl }}">Download it</a> instead.
+  </video>
+</div>
+{%- else %}
+<div class="vsl-player vsl-player--placeholder" role="img" aria-label="Video coming soon">
+  <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>
+  <p>Our video walkthrough is being finished right now — check back soon. In the meantime, request your free preview below and we'll follow up directly.</p>
+</div>
+{%- endif %}

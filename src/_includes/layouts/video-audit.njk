@@ -1,0 +1,49 @@
+---
+layout: layouts/base.njk
+---
+<section class="page-hero" style="text-align:center">
+  <div class="wrap">
+    <h1>{{ title }}</h1>
+    {%- if lede %}<p class="lede" style="margin:0 auto">{{ lede }}</p>{% endif %}
+  </div>
+</section>
+
+<section class="vsl-section" aria-labelledby="watch-h">
+  <div class="wrap" style="grid-template-columns:1fr;max-width:860px">
+    <h2 id="watch-h" class="sr-only">Your video walkthrough</h2>
+    {%- set vslVideoUrl = videoUrl %}{% set vslThumbnail = thumbnail %}{% set vslCaptionsUrl = captionsUrl %}{% set vslTitle = title %}{% set vslTrackLabel = "video_audit_" + page.fileSlug %}
+    {%- include "partials/vsl-player.njk" %}
+  </div>
+</section>
+
+{%- if content %}
+<section class="section">
+  <div class="wrap" style="max-width:760px">
+    <div class="prose">{{ content | safe }}</div>
+  </div>
+</section>
+{%- endif %}
+
+{%- if findings and findings.length %}
+<section class="section section--mist" aria-labelledby="findings-h">
+  <div class="wrap" style="max-width:760px">
+    <div class="section-head"><h2 id="findings-h">What I noticed</h2></div>
+    <ul class="plain-list">
+      {%- for f in findings %}
+      <li>{{ f }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section section--deep" aria-labelledby="cta-h">
+  <div class="ambient-glow"></div>
+  <div class="wrap" style="position:relative;z-index:1;text-align:center">
+    <h2 id="cta-h">Want to see this done for real, on your own homepage?</h2>
+    <p class="lede" style="margin:0 auto 28px">Same idea as what you just watched — a free, working homepage preview for {{ businessName }}, built within one business day. No obligation, no payment details needed.</p>
+    <div class="btn-row" style="justify-content:center">
+      <a class="btn btn--primary" href="/preview/?utm_source=video_audit&amp;utm_medium=personal_outreach&amp;utm_campaign={{ page.fileSlug }}" data-track-cta="video_audit_cta">Build My Free Website Preview</a>
+    </div>
+  </div>
+</section>

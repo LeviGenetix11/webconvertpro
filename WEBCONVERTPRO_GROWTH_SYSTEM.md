@@ -295,3 +295,44 @@ webhooks gated behind a paid tier — a real constraint on any future CRM integr
 photo placeholder was investigated but not replaced (the only candidate real asset has a visible
 watermark-removal imperfection and a baked-in video caption when cropped to a portrait headshot
 frame).
+
+## 15. VSL customer acquisition funnel (2026-11-29)
+
+**Optimized `/preview/` into the VSL landing page**, rather than building a competing duplicate —
+it was already the dedicated free-preview page. Added a prominent, responsive video player
+(`partials/vsl-player.njk`, reusable, configurable via front-matter `vsl.videoUrl`/`thumbnail`/
+`captionsUrl`) directly beside a short compact lead-capture form (same minimal field set as the
+homepage hero: business, industry, service area, email required); since the real VSL script and
+video are still being produced, the player shows an honest "video coming soon" placeholder rather
+than a broken embed or a borrowed stock thumbnail implying a video exists. Added pricing guidance
+(reused `pricing-plans.njk`), a dedicated risk-reversal section, a final CTA band, and moved the
+founder credibility section earlier in the page flow. Confirmed working end-to-end by temporarily
+pointing `vsl.videoUrl` at an existing video file, verifying `vsl_start`/`vsl_progress` events fire
+correctly, then reverting to the empty/placeholder state before committing.
+
+**Built the reusable personalized-video-audit template** requested for private outreach:
+`src/video-audits/` (an Eleventy collection, same pattern as blog posts — directory data file sets
+the layout, permalink, and `noindex: true` automatically), `layouts/video-audit.njk`, and
+`content/templates/personalized-video-audit-template.md` — the copy-and-fill-in starting point,
+with inline instructions and an explicit reminder never to fabricate findings about a business.
+Verified with a throwaway test entry (built correctly at its private URL, confirmed `noindex` and
+sitemap-exclusion both work, screenshotted, then deleted — never a real/fake prospect page in the
+repo).
+
+**Found and fixed a real regression from Phase 1.5's own sticky mobile CTA bar:** a different,
+earlier mobile-CTA mechanism already existed (`footer.njk`'s `.mobile-cta`, configurable per-page
+via `mobileCtaHref`/`mobileCtaLabel`, used by 9 existing pages) that the new `sticky-cta.njk`
+partial didn't know about — both were fixed-position at the bottom of the screen, competing for
+the same space. Consolidated: the new two-button bar (call + preview, matching the original "Mobile
+sticky CTA bar" requirement more completely than the old single-button version did) now respects
+the existing `mobileCtaHref`/`mobileCtaLabel` override, and the old single-button mechanism was
+removed.
+
+**Also found:** the live dev server's own background rebuild-on-file-change (`npm start`) isn't
+protected by the `verify-build.mjs` retry/verify wrapper the way `npm run build` is — it can hit
+the same OneDrive lock and silently leave `main.js` missing until the dev server is restarted or a
+protected `npm run build` is run. Documented as a known gap rather than silently worked around;
+not fixed, since wrapping Eleventy's own `--serve` watch process would be a larger change.
+
+Automated test suite extended to 18 checks (added VSL-placeholder and `/preview/` short-form
+coverage). All passing.

@@ -290,6 +290,13 @@
 
   // Calculator-completion helper — called by the website opportunity calculator's own script.
   window.wcpTrackCalculatorCompleted = function () { trackOnce("calculator_completed", {}); };
+
+  // Auto-wire any VSL player on the page (partials/vsl-player.njk sets data-vsl-label). Done here,
+  // rather than in an inline <script> next to the player, because an inline script runs as soon
+  // as the parser reaches it — before this deferred script has defined wcpTrackVSL above.
+  document.querySelectorAll("video[data-vsl-label]").forEach(function (video) {
+    window.wcpTrackVSL(video, video.getAttribute("data-vsl-label"));
+  });
 })();
 
 // Footer year

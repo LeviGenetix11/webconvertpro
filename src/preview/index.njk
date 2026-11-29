@@ -6,20 +6,75 @@ permalink: "/preview/"
 minimalHeader: true
 mobileCtaHref: "#preview-form"
 mobileCtaLabel: "Get my free preview"
+vsl:
+  videoUrl: ""
+  thumbnail: ""
+  captionsUrl: ""
 ---
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Free homepage preview", "serviceType": "Website design preview", "description": "Get a free working homepage preview within one business day. See it before you pay. No obligation.", "url": "{{ site.url }}/preview/", "provider": {"@id": "{{ site.url }}/#business"}, "areaServed": [{"@type": "AdministrativeArea", "name": "Durham Region"}, {"@type": "AdministrativeArea", "name": "Toronto"}, {"@type": "AdministrativeArea", "name": "York Region"}, {"@type": "AdministrativeArea", "name": "Peel Region"}, {"@type": "AdministrativeArea", "name": "Halton Region"}], "offers": {"@type": "Offer", "priceCurrency": "CAD", "price": "0"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/"}, {"@type": "ListItem", "position": 2, "name": "Free preview", "item": "{{ site.url }}/preview/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I pay for the preview?", "acceptedAnswer": {"@type": "Answer", "text": "No. The preview is always free — you only pay if you decide to move forward, and not before you've seen it."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "One business day. Send us your business name, trade and city, and we'll have a working homepage preview ready to show you."}}, {"@type": "Question", "name": "What happens after the preview?", "acceptedAnswer": {"@type": "Answer", "text": "We walk you through it on a short call. If you like it, Starter is paid after you approve it, one-time. Growth and Growth Partner require 50% to start the build. If you don't, you owe nothing."}}, {"@type": "Question", "name": "What areas do you serve?", "acceptedAnswer": {"@type": "Answer", "text": "Ajax, Pickering, Whitby, Oshawa and the rest of Durham Region, plus the GTA."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I pay for the preview?", "acceptedAnswer": {"@type": "Answer", "text": "No. The preview is always free — you only pay if you decide to move forward, and not before you've seen it."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "One business day. Send us your business name, trade and city, and we'll have a working homepage preview ready to show you."}}, {"@type": "Question", "name": "What happens after the preview?", "acceptedAnswer": {"@type": "Answer", "text": "We walk you through it on a short call. If you like it, Starter is paid after you approve it, one-time. Growth and Growth Partner require 50% to start the build. If you don't, you owe nothing."}}, {"@type": "Question", "name": "What areas do you serve?", "acceptedAnswer": {"@type": "Answer", "text": "Ajax, Pickering, Whitby, Oshawa and the rest of Durham Region, plus the GTA."}}, {"@type": "Question", "name": "Is there any risk in trying this?", "acceptedAnswer": {"@type": "Answer", "text": "No. There's no payment information required to request a preview, no obligation to proceed, and only one business per trade per city gets built, so a competitor can't request the same site."}}]}</script>
+{%- if vsl.videoUrl %}
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "How your free website preview works", "description": "A short walkthrough of how WebConvertPro builds your free homepage preview.", "thumbnailUrl": "{{ site.url }}{{ vsl.thumbnail }}", "uploadDate": "2026-11-29", "contentUrl": "{{ site.url }}{{ vsl.videoUrl }}"}</script>
+{%- endif %}
 
-<section class="page-hero">
+<section class="page-hero" style="text-align:center">
   <div class="wrap">
     <h1>See your new website before you pay.</h1>
-    <p class="lede">Free working homepage preview for GTA home improvement businesses, built around your business and ready within one business day. No obligation.</p>
-    <div class="btn-row"><a class="btn btn--primary" id="preview-cta" href="#preview-form">Get my free preview</a></div>
-    {%- if site.previewLimitNote %}
-    <p class="hero-note">{{ site.previewLimitNote }}</p>
-    {%- endif %}
+    <p class="lede" style="margin:0 auto">Watch how it works, then request your free working homepage preview — built for your business, ready within one business day, no obligation.</p>
+  </div>
+</section>
+
+<section class="vsl-section" aria-labelledby="watch-h">
+  <div class="wrap">
+    <div>
+      <h2 id="watch-h" class="sr-only">Watch how it works</h2>
+      {%- set vslVideoUrl = vsl.videoUrl %}{% set vslThumbnail = vsl.thumbnail %}{% set vslCaptionsUrl = vsl.captionsUrl %}{% set vslTitle = "How your free website preview works" %}{% set vslTrackLabel = "preview_page" %}
+      {%- include "partials/vsl-player.njk" %}
+    </div>
+    <div class="vsl-form-wrap">
+      <h2>Build my free preview</h2>
+      <p>Tell us about your business. We'll build a working draft of your new homepage, free, within one business day.</p>
+      {%- if site.formspreeId %}
+      <form class="form" id="preview-form" data-lead-form="preview" name="preview-request" method="POST" action="https://formspree.io/f/{{ site.formspreeId }}">
+        <input type="hidden" name="_next" value="{{ site.url }}/preview/thanks/">
+        <input type="hidden" name="_subject" value="New free-preview request">
+        <input type="hidden" name="service" value="free-preview">
+        {%- include "partials/lead-attribution-fields.njk" %}
+        <p class="hidden"><label>Leave this empty <input name="_gotcha"></label></p>
+      {%- else %}
+      <form class="form" id="preview-form" data-lead-form="preview" name="preview-request" method="POST" action="/preview/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="preview-request">
+        <input type="hidden" name="service" value="free-preview">
+        {%- include "partials/lead-attribution-fields.njk" %}
+        <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
+      {%- endif %}
+        <div class="full"><label for="v-business">Business name <span class="req" aria-hidden="true">*</span></label><input id="v-business" name="business" autocomplete="organization" required aria-required="true"></div>
+        <div><label for="v-trade">Industry <span class="req" aria-hidden="true">*</span></label>
+          <select id="v-trade" name="trade" required aria-required="true">
+            <option value="" disabled selected>Select one</option>
+            <option>General contracting</option>
+            <option>Renovations</option>
+            <option>Roofing</option>
+            <option>Plumbing</option>
+            <option>Electrical</option>
+            <option>HVAC</option>
+            <option>Landscaping</option>
+            <option>Painting</option>
+            <option>Cleaning</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div><label for="v-city">Service area <span class="req" aria-hidden="true">*</span></label><input id="v-city" name="city" placeholder="e.g. Whitby" required aria-required="true"></div>
+        <div><label for="v-email">Email <span class="req" aria-hidden="true">*</span></label><input id="v-email" type="email" name="email" autocomplete="email" required aria-required="true"></div>
+        <div><label for="v-phone">Phone <span>(optional)</span></label><input id="v-phone" type="tel" name="phone" autocomplete="tel"></div>
+        <div class="full"><label for="v-site">Current website <span>(optional — leave blank if you don't have one)</span></label><input id="v-site" name="website" inputmode="url" placeholder="yourbusiness.ca"></div>
+        <div class="full"><label class="consent-row"><input type="checkbox" name="marketing_consent" value="yes"> Also send me occasional practical tips for home improvement businesses. Unsubscribe any time.</label></div>
+        <div class="full"><button class="btn btn--primary" type="submit" data-track-cta="preview_page_submit">Build My Free Website Preview</button></div>
+      </form>
+      <p class="hero-trust-note">No credit card. No obligation — you only pay if you approve your preview.</p>
+    </div>
   </div>
 </section>
 
@@ -34,25 +89,20 @@ mobileCtaLabel: "Get my free preview"
   </div>
 </section>
 
-<section class="section" aria-labelledby="who-h">
-  <div class="wrap">
-    <div class="section-head"><h2 id="who-h">Who it's for</h2></div>
-    <p class="lede">Roofing, renovations, plumbing, HVAC, electrical, landscaping, painting and flooring, and other home improvement businesses.</p>
+<section class="section" aria-labelledby="founder-teaser-h">
+  <div class="wrap split">
+    <div>
+      <img class="founder-photo" src="/assets/img/about/founder-placeholder.svg" alt="Levi Lindsay, founder of Web Convert Pro" width="480" height="600" loading="lazy" decoding="async">
+    </div>
+    <div>
+      <h2 id="founder-teaser-h">Who you're working with</h2>
+      <p class="lede">Web Convert Pro is built and run by Levi Lindsay. His philosophy: listen first, understand your vision, and build something practical — not generic packages or unnecessary services.</p>
+      <div class="btn-row"><a class="btn btn--ghost" href="/about/">Meet the founder</a></div>
+    </div>
   </div>
 </section>
 
-<section class="section section--mist" aria-labelledby="whats-in-h">
-  <div class="wrap">
-    <div class="section-head"><h2 id="whats-in-h">What's in the preview</h2></div>
-    <ul class="plain-list">
-      <li>Your business name, services, service area, and branding</li>
-      <li>Mobile-friendly layout</li>
-      <li>Click-to-call and quote request</li>
-    </ul>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="concept-h">
+<section class="section section--mist" aria-labelledby="concept-h">
   <div class="wrap">
     <div class="section-head"><h2 id="concept-h">What a preview looks like</h2><p class="lede">An example only, built for a fictional business so you can see the format. Yours uses your real business.</p></div>
     <figure>
@@ -104,6 +154,40 @@ mobileCtaLabel: "Get my free preview"
   <div class="ba-backdrop" id="ba-backdrop" hidden></div>
 </section>
 
+<section class="section" aria-labelledby="whats-in-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="whats-in-h">What's in the preview</h2></div>
+    <ul class="plain-list">
+      <li>Your business name, services, service area, and branding</li>
+      <li>Mobile-friendly layout, built the same way every launched site is: no themes, no page builders</li>
+      <li>Click-to-call and quote request, ready to go live</li>
+      <li>Basic on-page SEO already in place for your trade and city</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--mist" id="pricing" aria-labelledby="pricing-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="pricing-h">What it costs, once you say yes</h2>
+      <p class="lede">The preview itself is always free. These are the starting prices for what comes after, so there are no surprises on the call.</p>
+    </div>
+    {% include "partials/pricing-plans.njk" %}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="risk-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="risk-h">Zero risk to you</h2></div>
+    <div class="rows">
+      <div class="row"><h3>No payment details, ever, to see it</h3><p>Requesting a preview never asks for a credit card. You only pay once you've seen your homepage and decide to move forward.</p></div>
+      <div class="row"><h3>Only one business per trade per city</h3><p>Once your preview is built, we won't build the same concept for your direct competitor in the same area.</p></div>
+      <div class="row"><h3>No pressure on the call</h3><p>The 15-minute walkthrough is exactly that — a walkthrough. If it's not for you, you owe nothing and we part on good terms.</p></div>
+      <div class="row"><h3>Everything in writing</h3><p>If you do move forward, final scope and price are confirmed in writing before you pay anything.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="section section--mist" aria-labelledby="faq-h">
   <div class="wrap">
     <div class="section-head"><h2 id="faq-h">Questions before you request yours</h2></div>
@@ -112,115 +196,22 @@ mobileCtaLabel: "Get my free preview"
       <details><summary>How long does it take?</summary><div><p>One business day. Send us your business name, trade and city, and we'll have a working homepage preview ready to show you.</p></div></details>
       <details><summary>What happens after the preview?</summary><div><p>We walk you through it on a short call. If you like it, Starter is paid after you approve it, one-time. Growth and Growth Partner require 50% to start the build. If you don't, you owe nothing.</p></div></details>
       <details><summary>What areas do you serve?</summary><div><p>Ajax, Pickering, Whitby, Oshawa and the rest of Durham Region, plus the GTA.</p></div></details>
+      <details><summary>Is there any risk in trying this?</summary><div><p>No. There's no payment information required to request a preview, no obligation to proceed, and only one business per trade per city gets built, so a competitor can't request the same site.</p></div></details>
     </div>
   </div>
 </section>
 
-<section class="section section--ink" id="preview-form-section">
-  <div class="wrap lead">
-    <div class="lead-copy">
-      <h2>Build my free preview</h2>
-      <p class="lede">Get a free working homepage preview within one business day. See it before you pay. No obligation.</p>
-      <ul>
-        <li>Ready within one business day</li>
-        <li>Built around your business, not a stock demo</li>
-        <li>No payment details needed to see it</li>
-      </ul>
-    </div>
-    {%- if site.formspreeId %}
-    <form class="form" id="preview-form" data-lead-form="preview" name="preview-request" method="POST" action="https://formspree.io/f/{{ site.formspreeId }}">
-      <input type="hidden" name="_next" value="{{ site.url }}/preview/thanks/">
-      <input type="hidden" name="_subject" value="New free-preview request">
-      <input type="hidden" name="service" value="free-preview">
-      {%- include "partials/lead-attribution-fields.njk" %}
-      <p class="fine full">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
-      <p class="hidden"><label>Leave this empty <input name="_gotcha"></label></p>
-    {%- else %}
-    <form class="form" id="preview-form" data-lead-form="preview" name="preview-request" method="POST" action="/preview/thanks/" data-netlify="true" netlify-honeypot="bot-field">
-      <input type="hidden" name="form-name" value="preview-request">
-      <input type="hidden" name="service" value="free-preview">
-      {%- include "partials/lead-attribution-fields.njk" %}
-      <p class="fine full">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
-      <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
-    {%- endif %}
-      <div><label for="p-name">Your name <span class="req" aria-hidden="true">*</span></label><input id="p-name" name="name" autocomplete="name" required aria-required="true"></div>
-      <div><label for="p-business">Business name <span class="req" aria-hidden="true">*</span></label><input id="p-business" name="business" autocomplete="organization" required aria-required="true"></div>
-      <div><label for="p-trade">What you do <span class="req" aria-hidden="true">*</span></label><input id="p-trade" name="trade" placeholder="e.g. roofing, HVAC, renovations" required aria-required="true"></div>
-      <div><label for="p-city">Main city you serve <span class="req" aria-hidden="true">*</span></label><input id="p-city" name="city" placeholder="e.g. Whitby" required aria-required="true"></div>
-      <div><label for="p-email">Email <span class="req" aria-hidden="true">*</span></label><input id="p-email" type="email" name="email" autocomplete="email" required aria-required="true"></div>
-      <div><label for="p-phone">Phone <span class="req" aria-hidden="true">*</span></label><input id="p-phone" type="tel" name="phone" autocomplete="tel" required aria-required="true"></div>
-      <div class="full"><label for="p-site">Current website <span>(optional — leave blank if you don't have one)</span></label><input id="p-site" name="website" inputmode="url" placeholder="yourbusiness.ca"></div>
-      <div class="full"><label class="consent-row"><input type="checkbox" name="marketing_consent" value="yes"> Also send me occasional practical tips for home improvement businesses. Unsubscribe any time.</label></div>
-      <div class="full"><button class="btn btn--primary" type="submit">Build my free preview</button></div>
-      <p class="fine full">We use your details only to build your preview and contact you about it. See our <a href="/privacy/">privacy policy</a>.</p>
-    </form>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="founder-teaser-h">
-  <div class="wrap split">
-    <div>
-      <img class="founder-photo" src="/assets/img/about/founder-placeholder.svg" alt="Levi Lindsay, founder of Web Convert Pro" width="480" height="600" loading="lazy" decoding="async">
-    </div>
-    <div>
-      <h2 id="founder-teaser-h">Meet the founder</h2>
-      <p class="lede">Web Convert Pro is built and run by Levi Lindsay. His philosophy: listen first, understand your vision, and build something practical — not generic packages or unnecessary services.</p>
-      <div class="btn-row"><a class="btn btn--ghost" href="/about/">Meet the founder</a></div>
-    </div>
+<section class="section section--deep" aria-labelledby="final-cta-h">
+  <div class="ambient-glow"></div>
+  <div class="wrap" style="position:relative;z-index:1;text-align:center">
+    <h2 id="final-cta-h">See it before you pay — it only takes 2 minutes to ask</h2>
+    <p class="lede" style="margin:0 auto 28px">Your free homepage preview is ready within one business day, built around your real business.</p>
+    <div class="btn-row" style="justify-content:center"><a class="btn btn--primary" href="#preview-form" data-track-cta="preview_page_final_cta">Build My Free Website Preview</a></div>
   </div>
 </section>
 
 <script>
 (function () {
-  var params = new URLSearchParams(window.location.search);
-  var keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
-  var stored = {};
-  try {
-    keys.forEach(function (k) {
-      var v = params.get(k);
-      if (v) sessionStorage.setItem(k, v);
-      stored[k] = sessionStorage.getItem(k) || "";
-    });
-    if (!sessionStorage.getItem("referrer") && document.referrer) sessionStorage.setItem("referrer", document.referrer);
-    if (!sessionStorage.getItem("landing_page")) sessionStorage.setItem("landing_page", window.location.pathname);
-    stored.referrer = sessionStorage.getItem("referrer") || "";
-    stored.landing_page = sessionStorage.getItem("landing_page") || "";
-  } catch (e) {
-    stored = { utm_source: "", utm_medium: "", utm_campaign: "", utm_content: "", referrer: "", landing_page: "" };
-  }
-
-  Object.keys(stored).forEach(function (k) {
-    var field = document.querySelector('#preview-form [name="' + k + '"]');
-    if (field) field.value = stored[k];
-  });
-
-  function track(name) {
-    if (typeof gtag !== "function") return;
-    gtag("event", name, { utm_source: stored.utm_source || "" });
-  }
-
-  function trackMeta(name, params) {
-    if (typeof fbq !== "function") return;
-    fbq("track", name, params || {});
-  }
-
-  var cta = document.getElementById("preview-cta");
-  if (cta) cta.addEventListener("click", function () { track("preview_cta_click"); });
-
-  var form = document.getElementById("preview-form");
-  if (form) {
-    var started = false;
-    form.addEventListener("focusin", function () {
-      if (!started) { started = true; track("preview_form_start"); }
-    });
-    form.addEventListener("submit", function () { track("preview_form_submit"); });
-  }
-
-  trackMeta("ViewContent", { content_name: "Free homepage preview" });
-
-  var headerCall = document.getElementById("header-call");
-  if (headerCall) headerCall.addEventListener("click", function () { trackMeta("Contact"); });
-
   var baWidget = document.getElementById("concept-ba");
   var baBtn = document.getElementById("ba-enlarge");
   var baClose = document.getElementById("ba-close");

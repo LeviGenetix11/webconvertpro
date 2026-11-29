@@ -259,6 +259,31 @@ async function main() {
     await page.close();
   });
 
+  console.log("\nVSL landing page (/preview/)");
+  await record("VSL placeholder renders (no fabricated thumbnail) when no video is configured", async () => {
+    const page = await browser.newPage();
+    await page.goto(BASE + "/preview/", { waitUntil: "networkidle" });
+    const placeholder = await page.locator(".vsl-player--placeholder").count();
+    const video = await page.locator(".vsl-player video").count();
+    assert(placeholder === 1, "placeholder not shown with no video configured");
+    assert(video === 0, "a <video> element rendered despite no video being configured");
+    await page.close();
+  });
+
+  await record("/preview/ short form submits through the same async system", async () => {
+    const page = await browser.newPage();
+    const mock = await mockFormspree(page, { status: 200 });
+    await page.goto(BASE + "/preview/", { waitUntil: "networkidle" });
+    await page.fill("#v-business", "Test Co");
+    await page.selectOption("#v-trade", "Roofing");
+    await page.fill("#v-city", "Whitby");
+    await page.fill("#v-email", "test@example.com");
+    await page.click('[data-track-cta="preview_page_submit"]');
+    await page.waitForSelector(".form-status--success", { timeout: 5000 });
+    assert(mock.count === 1, `expected exactly 1 request, got ${mock.count}`);
+    await page.close();
+  });
+
   console.log("\nMissing-configuration fallbacks");
   await record("appointment-booking block is absent when calendarUrl is unconfigured", async () => {
     const page = await browser.newPage();
