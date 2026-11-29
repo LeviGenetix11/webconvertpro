@@ -39,7 +39,7 @@ async function build() {
   process.exit(1);
 }
 
-function verify() {
+function verify(fatal) {
   let failed = false;
   for (const path of mustExist) {
     if (!existsSync(path)) {
@@ -52,18 +52,28 @@ function verify() {
       failed = true;
     }
   }
-  if (failed) {
+  if (failed && fatal) {
     console.error("\n[verify-build] Build output failed verification. Try: npm run build:clean");
     process.exit(1);
   }
-  console.log(`[verify-build] OK — ${mustExist.length} key assets present and non-empty.`);
+  if (!failed) console.log(`[verify-build] OK — ${mustExist.length} key assets present and non-empty.`);
+  return !failed;
 }
 
 // --verify-only skips the build and just checks whatever is currently in _site/ (used by
 // `npm run verify` to check output from a manual `npx eleventy` run).
 if (process.argv.includes("--verify-only")) {
-  verify();
+  verify(true);
 } else {
-  await build();
-  verify();
+  // Eleventy can swallow a OneDrive-lock copy error internally and still resolve write()
+  // successfully (seen in practice — no exception reaches the catch in build() above), so the
+  // retry has to wrap verify() too, not just the build call itself.
+  let ok = false;
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    await build();
+    ok = verify(false);
+    if (ok) break;
+    if (attempt < MAX_ATTEMPTS) console.warn(`[verify-build] Verification failed after attempt ${attempt}/${MAX_ATTEMPTS} — rebuilding...`);
+  }
+  if (!ok) verify(true); // print the final failure and exit(1)
 }
