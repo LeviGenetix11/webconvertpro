@@ -1,13 +1,16 @@
-# Loose reference/competitor-research media living at the repo root — not part of the website
+# Loose reference/competitor-research media living at the REPO ROOT ONLY — not part of the website
 # (nothing under src/ references these), and several are OneDrive "cloud-only" placeholders
 # (RecallOnDataAccess attribute) that fail to read during Vercel's upload step with a generic
 # "UNKNOWN: unknown error, read". Excluding them here fixed that deploy failure on 2026-12-01.
-*.png
-*.jpg
-*.jpeg
-*.mp4
-Actionaxis*
-lead\ magnets/
+# IMPORTANT: these are anchored with a leading slash on purpose — an earlier unanchored version of
+# this file (*.png with no slash) matched PNGs/JPGs/MP4s anywhere in the repo, including real site
+# assets under src/assets/img/, and silently 404'd them in production until caught on 2026-12-02.
+/*.png
+/*.jpg
+/*.jpeg
+/*.mp4
+/Actionaxis*
+/lead\ magnets/
 
 # Side projects that live in this folder but aren't this site (same exclusions as .gitignore).
 SEO_brief/
