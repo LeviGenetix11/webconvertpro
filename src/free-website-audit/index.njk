@@ -124,22 +124,12 @@ mobileCtaLabel: "Get my free audit"
         <li>No payment details, no obligation</li>
       </ul>
     </div>
-    {%- if site.formspreeId %}
-    <form class="form" data-lead-form="website_audit" name="website-audit" method="POST" action="https://formspree.io/f/{{ site.formspreeId }}">
-      <input type="hidden" name="_next" value="{{ site.url }}/free-website-audit/thanks/">
-      <input type="hidden" name="_subject" value="New lead: website audit">
+    <form class="form" data-lead-form="website_audit" name="website-audit" method="POST" action="/api/submit-lead">
       <input type="hidden" name="offer" value="website-audit">
+      <input type="hidden" name="_redirect" value="/free-website-audit/thanks/">
       {%- include "partials/lead-attribution-fields.njk" %}
       <p class="fine full">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
-      <p class="hidden"><label>Leave this empty <input name="_gotcha"></label></p>
-    {%- else %}
-    <form class="form" data-lead-form="website_audit" name="website-audit" method="POST" action="/free-website-audit/thanks/" data-netlify="true" netlify-honeypot="bot-field">
-      <input type="hidden" name="form-name" value="website-audit">
-      <input type="hidden" name="offer" value="website-audit">
-      {%- include "partials/lead-attribution-fields.njk" %}
-      <p class="fine full">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
-      <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
-    {%- endif %}
+      <p class="hidden"><label>Leave this empty <input name="_hp"></label></p>
       <div class="full"><label for="wa-url">Website URL <span class="req" aria-hidden="true">*</span></label><input id="wa-url" name="website" inputmode="url" placeholder="yourbusiness.ca" required aria-required="true"></div>
       <div><label for="wa-business">Business name <span class="req" aria-hidden="true">*</span></label><input id="wa-business" name="business" autocomplete="organization" required aria-required="true"></div>
       <div><label for="wa-name">Your name <span class="req" aria-hidden="true">*</span></label><input id="wa-name" name="name" autocomplete="name" required aria-required="true"></div>

@@ -135,8 +135,12 @@
   function trackMeta(name, data) {
     if (typeof fbq === "function") fbq("track", name, data || {});
   }
+  function trackTikTok(name, data) {
+    if (window.ttq && typeof window.ttq.track === "function") window.ttq.track(name, data || {});
+  }
   window.wcpTrack = track;
   window.wcpTrackMeta = trackMeta;
+  window.wcpTrackTikTok = trackTikTok;
 
   // Every lead form on the site is fundamentally a "free preview" request unless it's one of
   // these named resource magnets — see docs/analytics-setup.md for the full taxonomy writeup.
@@ -216,6 +220,10 @@
       track("form_error", { form_id: formId, reason: reason });
     }
 
+    function randomId() {
+      try { return crypto.randomUUID(); } catch (e) { return Date.now().toString(36) + Math.random().toString(36).slice(2); }
+    }
+
     function attemptSubmit() {
       if (submitting) return;
       if (!form.checkValidity()) { form.reportValidity(); track("form_error", { form_id: formId, reason: "validation" }); return; }
@@ -230,7 +238,16 @@
       var formData = new FormData(form);
       formData.set("submitted_at", new Date().toISOString());
       formData.set("first_touch_source", (function () { try { return localStorage.getItem("wcp_first_touch_source") || ""; } catch (e) { return ""; } })());
-      fetch(form.action, { method: "POST", body: formData, headers: { Accept: "application/json" } })
+      formData.set("submission_id", randomId());
+      var consentGiven = formData.get("marketing_consent") === "yes";
+      if (consentGiven) formData.set("consent_timestamp", new Date().toISOString());
+      var payload = {};
+      formData.forEach(function (v, k) { payload[k] = v; });
+      fetch(form.action, {
+        method: "POST",
+        body: JSON.stringify(payload),
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+      })
         .then(function (res) {
           if (!res.ok) { showError("server"); return; }
           submitting = false;
@@ -240,7 +257,8 @@
           trackOnce("form_submit", { form_id: formId });
           trackOnce(conversionEventFor(formId), { form_id: formId });
           trackMeta("Lead");
-          if (formData.get("marketing_consent") === "yes") trackOnce("marketing_consent_given", { form_id: formId });
+          trackTikTok("SubmitForm");
+          if (consentGiven) trackOnce("marketing_consent_given", { form_id: formId });
         })
         .catch(function () { showError("network"); });
     }

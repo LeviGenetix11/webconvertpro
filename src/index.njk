@@ -54,19 +54,11 @@ transparentHeader: true
       </ol>
     </div>
     <div>
-      {%- if site.formspreeId %}
-      <form class="form form--card" data-lead-form="hero" name="hero-preview" method="POST" action="https://formspree.io/f/{{ site.formspreeId }}">
-        <input type="hidden" name="_next" value="{{ site.url }}/thank-you/">
-        <input type="hidden" name="_subject" value="New lead: hero">
+      <form class="form form--card" data-lead-form="hero" name="hero-preview" method="POST" action="/api/submit-lead">
         <input type="hidden" name="source" value="hero">
+        <input type="hidden" name="_redirect" value="/thank-you/">
         {%- include "partials/lead-attribution-fields.njk" %}
-        <p class="hidden"><label>Leave this empty <input name="_gotcha"></label></p>
-      {%- else %}
-      <form class="form form--card" data-lead-form="hero" name="hero-preview" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="hero-preview">
-        <input type="hidden" name="source" value="hero">
-        <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
-      {%- endif %}
+        <p class="hidden"><label>Leave this empty <input name="_hp"></label></p>
         <div class="full"><label for="h-business">Business name <span class="req" aria-hidden="true">*</span></label><input id="h-business" name="business" autocomplete="organization" required aria-required="true"></div>
         <div><label for="h-trade">Industry <span class="req" aria-hidden="true">*</span></label>
           <select id="h-trade" name="trade" required aria-required="true">

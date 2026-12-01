@@ -97,22 +97,12 @@ nav: "/tools/"
       <h2 id="email-h">Want these numbers emailed to you?</h2>
       <p class="lede">Optional — you've already seen your full results above.</p>
     </div>
-    {%- if site.formspreeId %}
-    <form class="form" data-lead-form="missed_call_calculator" name="missed-call-calculator-summary" method="POST" action="https://formspree.io/f/{{ site.formspreeId }}">
-      <input type="hidden" name="_next" value="{{ site.url }}/thank-you/resources/">
-      <input type="hidden" name="_subject" value="New lead: missed call calculator summary request">
+    <form class="form" data-lead-form="missed_call_calculator" name="missed-call-calculator-summary" method="POST" action="/api/submit-lead">
       <input type="hidden" name="offer" value="missed-call-calculator">
+      <input type="hidden" name="_redirect" value="/thank-you/resources/">
       <input type="hidden" name="scenario" id="m-scenario-field">
       {%- include "partials/lead-attribution-fields.njk" %}
-      <p class="hidden"><label>Leave this empty <input name="_gotcha"></label></p>
-    {%- else %}
-    <form class="form" data-lead-form="missed_call_calculator" name="missed-call-calculator-summary" method="POST" action="/thank-you/resources/" data-netlify="true" netlify-honeypot="bot-field">
-      <input type="hidden" name="form-name" value="missed-call-calculator-summary">
-      <input type="hidden" name="offer" value="missed-call-calculator">
-      <input type="hidden" name="scenario" id="m-scenario-field-2">
-      {%- include "partials/lead-attribution-fields.njk" %}
-      <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
-    {%- endif %}
+      <p class="hidden"><label>Leave this empty <input name="_hp"></label></p>
       <div class="full"><label for="m-email">Email</label><input id="m-email" type="email" name="email" autocomplete="email" required aria-required="true"></div>
       <div class="full"><label class="consent-row"><input type="checkbox" name="marketing_consent" value="yes"> Also send me occasional practical tips for home improvement businesses. Unsubscribe any time.</label></div>
       <div class="full"><button class="btn btn--primary" type="submit">Email me my results</button></div>
@@ -156,7 +146,6 @@ nav: "/tools/"
     var scenario = "Monthly calls: " + c + ", missed: " + Math.round(mr * 100) + "%, genuine: " + Math.round(gr * 100) +
       "%, close rate: " + Math.round(cr * 100) + "%, job value: $" + job + ", monthly missed revenue: " + fmtMoney(revMonthly) + ", annual: " + fmtMoney(revAnnual);
     var f1 = $("m-scenario-field"); if (f1) f1.value = scenario;
-    var f2 = $("m-scenario-field-2"); if (f2) f2.value = scenario;
   }
 
   [calls, missedRate, genuineRate, closeRate, jobValue].forEach(function (el) {

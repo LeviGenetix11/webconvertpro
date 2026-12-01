@@ -9,17 +9,26 @@ Netlify stopped deploying because its usage credits ran out. This gets the same 
 3. Vercel reads `vercel.json` in this repo and fills in the build command (`npm run build`) and output directory (`_site`) automatically. Framework preset: choose **Other**.
 4. Click **Deploy**. First deploy takes 1–2 minutes; you'll get a `*.vercel.app` URL.
 
-## 2. Set up form handling (Formspree)
+## 2. Set up form handling (Make.com webhook, as of 2026-12)
 
-Every form on this site (contact, free preview, branding enquiry) used Netlify's built-in form handler, which doesn't exist on Vercel. It's now wired for **Formspree** instead, guarded by one blank config field so the site keeps building safely either way:
+Every form except `branding-preview` (the one with a file upload — still on Formspree, see
+`MAKE-BREVO-SETUP.md`) now POSTs to this site's own serverless function, `api/submit-lead.js`,
+which forwards a normalized payload to a Make.com webhook feeding Brevo. Vercel deploys this
+function automatically from the `api/` folder at the repo root — no separate configuration needed
+for that part. What *does* need setting up, once per environment:
 
-1. Create a free account at formspree.io.
-2. Create one new form (any name — e.g. "WebConvertPro leads").
-3. Copy its form ID from the endpoint URL: `https://formspree.io/f/`**`xxxxxxxx`** ← that part.
-4. Paste it into `src/_data/site.json` → `"formspreeId": "xxxxxxxx"`.
-5. Commit, push, redeploy. Both forms will now post to Formspree, redirect to the existing `/thank-you/` or `/preview/thanks/` pages after submit (same as before), and Formspree emails you each submission.
+1. In the Vercel dashboard → your project → **Settings → Environment Variables**, add
+   `MAKE_WEBHOOK_URL` with the real Make.com custom-webhook address, for **Production** and
+   **Preview** at minimum.
+2. Redeploy (or it takes effect on the next deploy) so the function can read it via
+   `process.env.MAKE_WEBHOOK_URL`.
+3. Full setup — the Make scenario itself, Brevo field mapping, testing steps — is in
+   `MAKE-BREVO-SETUP.md`, not duplicated here.
 
-Until `formspreeId` is filled in, forms fall back to their old Netlify markup — harmless on Vercel (the form won't submit anywhere useful), but it means the build never breaks while you're mid-setup.
+This repo's old Formspree-only setup (previous revision of this section) is kept in git history if
+you ever need to roll back — `branding-preview` still uses the exact same Formspree config
+(`site.formspreeId`) it always did, so that one form needs no extra setup beyond what's already in
+`src/_data/site.json`.
 
 ## 3. Connect webconvertpro.com
 

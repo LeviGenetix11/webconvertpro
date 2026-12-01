@@ -36,20 +36,11 @@ vsl:
     <div class="vsl-form-wrap">
       <h2>Build my free preview</h2>
       <p>Tell us about your business. We'll build a working draft of your new homepage, free, within one business day.</p>
-      {%- if site.formspreeId %}
-      <form class="form" id="preview-form" data-lead-form="preview" name="preview-request" method="POST" action="https://formspree.io/f/{{ site.formspreeId }}">
-        <input type="hidden" name="_next" value="{{ site.url }}/preview/thanks/">
-        <input type="hidden" name="_subject" value="New free-preview request">
+      <form class="form" id="preview-form" data-lead-form="preview" name="preview-request" method="POST" action="/api/submit-lead">
         <input type="hidden" name="source" value="preview">
+        <input type="hidden" name="_redirect" value="/preview/thanks/">
         {%- include "partials/lead-attribution-fields.njk" %}
-        <p class="hidden"><label>Leave this empty <input name="_gotcha"></label></p>
-      {%- else %}
-      <form class="form" id="preview-form" data-lead-form="preview" name="preview-request" method="POST" action="/preview/thanks/" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="preview-request">
-        <input type="hidden" name="source" value="preview">
-        {%- include "partials/lead-attribution-fields.njk" %}
-        <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
-      {%- endif %}
+        <p class="hidden"><label>Leave this empty <input name="_hp"></label></p>
         <div class="full"><label for="v-business">Business name <span class="req" aria-hidden="true">*</span></label><input id="v-business" name="business" autocomplete="organization" required aria-required="true"></div>
         <div><label for="v-trade">Industry <span class="req" aria-hidden="true">*</span></label>
           <select id="v-trade" name="trade" required aria-required="true">

@@ -50,47 +50,36 @@ team. Revisit if WebConvertPro grows beyond one person handling sales.
 - Worth a second look only if you're comfortable with more hands-on configuration in exchange for
   more powerful free automation than HubSpot offers.
 
-## An important finding that applies regardless of which CRM you pick
+## Superseded: the Formspree-webhook blocker below (resolved 2026-12-01)
 
-**Formspree's own help center confirms the free tier is capped at 50 submissions per month, and
-webhooks (the mechanism needed to forward a submission to any CRM automatically) are gated behind
-Formspree's paid Professional/Business tiers.** With 11 separate lead-capture forms live across
-the site today, 50 total submissions/month is a low ceiling once there's real traffic, and no CRM
-integration of any kind is possible without upgrading past Formspree's free plan first. This is a
-real, immediate decision point — not something code can route around — and it applies before any
-of the three CRMs above becomes usable as a live integration rather than a documented future plan.
+The next two subsections describe the situation **before** the Make.com migration — kept for
+historical context, not as current guidance. **As of 2026-12-01, Formspree is no longer the
+transport for 11 of the site's 12 forms.** Every form except `branding-preview` now posts straight
+to this site's own `/api/submit-lead` serverless function, which forwards directly to a Make.com
+webhook — no Formspree submission-count ceiling, no Zapier/Make-polling-Formspree middle step, and
+no waiting on a Formspree plan upgrade. See `MAKE-BREVO-SETUP.md` at the repo root for the current,
+authoritative setup guide — it supersedes "Path A" and "Path B" below entirely for those 11 forms.
 
-## Connecting it to the site, now that the Brevo account exists
+`branding-preview` (the one form with a file upload) is the sole remaining exception still using
+Formspree directly, for the reason explained in `MAKE-BREVO-SETUP.md`'s "Known exception" section.
+Formspree's free-tier submission cap (below) still applies to that one form only.
 
-No form needs to be rebuilt, because `lead-data-schema.md` already standardizes every field name.
-The real blocker is still what it was before the account existed: **Formspree's free tier has no
-webhooks**, so a submission can't reach Brevo automatically without one extra piece in between.
-Two real paths, both doable today without touching this codebase:
+### (Historical) Formspree's free-tier submission cap
 
-**Path A — manual, works right now, zero extra signups.** Open each Formspree notification email
-or dashboard entry, and add the contact to Brevo by hand using the exact column list in
-`content/crm/phase7-pipeline-automation.md` section 2. Slower, but genuinely live today, and
-matches the fields 1:1 so nothing gets lost in translation.
+Formspree's own help center confirms the free tier is capped at 50 submissions per month, and
+webhooks (the mechanism that would have been needed to forward a Formspree submission to any CRM
+automatically) are gated behind Formspree's paid Professional/Business tiers. This was the reason
+the direct-webhook architecture in `MAKE-BREVO-SETUP.md` was built instead of routing through
+Formspree at all for most forms. It remains relevant only to `branding-preview`'s volume.
 
-**Path B — automated via Zapier or Make, both free-tier.** Set up a Zap/scenario:
-1. Trigger: "New submission" on your Formspree form (Zapier/Make both have a native Formspree
-   trigger — no webhook needed on Formspree's side for this, since Zapier/Make poll or use their
-   own integration, not Formspree's gated webhook feature).
-2. Action: "Create or update contact" in Brevo.
-3. Map fields using `lead-data-schema.md`'s table: Formspree's `email`, `business`, `phone`,
-   `trade`, `city`/`service_area`, `source`/`offer`, `utm_*`, `first_touch_source`,
-   `marketing_consent` → the matching Brevo contact attributes (create custom attributes in Brevo
-   for the ones that aren't standard, like `TRADE` or `FIRST_TOUCH_SOURCE`).
-4. Only map `marketing_consent = "yes"` leads into any Brevo list used for the nurture automation
-   in `content/crm/phase7-pipeline-automation.md` section 3 — everyone else goes into a plain
-   contacts list with no automation attached, so consent stays enforced at the integration layer,
-   not just on the form.
+### (Historical) Path A / Path B — manual entry or a Zapier/Make-polls-Formspree bridge
 
-Free tiers (Zapier ~100 tasks/month, Make ~1,000 operations/month as of the research behind this
-doc — confirm current limits) are plenty at current traffic levels; revisit if volume grows.
-
-This is all configuration inside Zapier/Make/Brevo's own dashboards — nothing here requires a code
-change or a new credential added to this repo.
+These were the two options considered before the direct-webhook migration: manually copying
+Formspree submissions into Brevo, or a Zapier/Make scenario polling Formspree's "List Form
+Submissions" action on a schedule (Formspree has no instant trigger in either tool — confirmed
+during this research). Both are now unnecessary for every form except `branding-preview`, which
+could still use either approach if you want it in Brevo without building multipart support — see
+`MAKE-BREVO-SETUP.md`'s checklist.
 
 ## Subdomain decision: not using one
 

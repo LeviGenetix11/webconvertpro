@@ -73,22 +73,12 @@ mobileCtaLabel: "Check my listings"
         <li>No obligation to buy anything afterward</li>
       </ul>
     </div>
-    {%- if site.formspreeId %}
-    <form class="form" data-lead-form="directory_scan" name="directory-scan" method="POST" action="https://formspree.io/f/{{ site.formspreeId }}">
-      <input type="hidden" name="_next" value="{{ site.url }}/directory-scan/thanks/">
-      <input type="hidden" name="_subject" value="New lead: directory scan">
+    <form class="form" data-lead-form="directory_scan" name="directory-scan" method="POST" action="/api/submit-lead">
       <input type="hidden" name="offer" value="directory-scan">
+      <input type="hidden" name="_redirect" value="/directory-scan/thanks/">
       {%- include "partials/lead-attribution-fields.njk" %}
       <p class="fine full">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
-      <p class="hidden"><label>Leave this empty <input name="_gotcha"></label></p>
-    {%- else %}
-    <form class="form" data-lead-form="directory_scan" name="directory-scan" method="POST" action="/directory-scan/thanks/" data-netlify="true" netlify-honeypot="bot-field">
-      <input type="hidden" name="form-name" value="directory-scan">
-      <input type="hidden" name="offer" value="directory-scan">
-      {%- include "partials/lead-attribution-fields.njk" %}
-      <p class="fine full">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
-      <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
-    {%- endif %}
+      <p class="hidden"><label>Leave this empty <input name="_hp"></label></p>
       <div><label for="ds-business">Business name <span class="req" aria-hidden="true">*</span></label><input id="ds-business" name="business" autocomplete="organization" required aria-required="true"></div>
       <div><label for="ds-area">Service area or address <span class="req" aria-hidden="true">*</span></label><input id="ds-area" name="service_area" placeholder="e.g. Whitby and Durham Region" required aria-required="true"></div>
       <div><label for="ds-phone">Phone <span class="req" aria-hidden="true">*</span></label><input id="ds-phone" type="tel" name="phone" autocomplete="tel" required aria-required="true"></div>

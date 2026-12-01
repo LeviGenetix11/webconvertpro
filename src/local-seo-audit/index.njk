@@ -86,22 +86,12 @@ mobileCtaLabel: "Get my free report"
         <li>No payment details, no obligation</li>
       </ul>
     </div>
-    {%- if site.formspreeId %}
-    <form class="form" data-lead-form="local_seo_audit" name="local-seo-audit" method="POST" action="https://formspree.io/f/{{ site.formspreeId }}">
-      <input type="hidden" name="_next" value="{{ site.url }}/local-seo-audit/thanks/">
-      <input type="hidden" name="_subject" value="New lead: local SEO audit">
+    <form class="form" data-lead-form="local_seo_audit" name="local-seo-audit" method="POST" action="/api/submit-lead">
       <input type="hidden" name="offer" value="local-seo-audit">
+      <input type="hidden" name="_redirect" value="/local-seo-audit/thanks/">
       {%- include "partials/lead-attribution-fields.njk" %}
       <p class="fine full">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
-      <p class="hidden"><label>Leave this empty <input name="_gotcha"></label></p>
-    {%- else %}
-    <form class="form" data-lead-form="local_seo_audit" name="local-seo-audit" method="POST" action="/local-seo-audit/thanks/" data-netlify="true" netlify-honeypot="bot-field">
-      <input type="hidden" name="form-name" value="local-seo-audit">
-      <input type="hidden" name="offer" value="local-seo-audit">
-      {%- include "partials/lead-attribution-fields.njk" %}
-      <p class="fine full">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
-      <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
-    {%- endif %}
+      <p class="hidden"><label>Leave this empty <input name="_hp"></label></p>
       <div><label for="ls-business">Business name <span class="req" aria-hidden="true">*</span></label><input id="ls-business" name="business" autocomplete="organization" required aria-required="true"></div>
       <div><label for="ls-city">City or service area <span class="req" aria-hidden="true">*</span></label><input id="ls-city" name="city" placeholder="e.g. Whitby" required aria-required="true"></div>
       <div><label for="ls-trade">Business industry <span class="req" aria-hidden="true">*</span></label><input id="ls-trade" name="trade" placeholder="e.g. roofing, HVAC, renovations" required aria-required="true"></div>

@@ -2,10 +2,10 @@
 
 Everything described here is already wired in code (`src/_includes/layouts/base.njk`,
 `src/assets/js/main.js`). None of it does anything until you add real IDs to
-`src/_data/site.json` — right now `analyticsId`, `metaPixelId`, `googleAdsId` and
+`src/_data/site.json` — right now `analyticsId`, `metaPixelId`, `tiktokPixelId`, `googleAdsId` and
 `googleAdsConversionLabel` are all empty strings, so no tracking script loads and every
-`gtag`/`fbq` call in `main.js` is a safe no-op. This is the "production-ready configuration" the
-code is prepared for — you only need to fill in IDs, no further code changes required.
+`gtag`/`fbq`/`ttq` call in `main.js` is a safe no-op. This is the "production-ready configuration"
+the code is prepared for — you only need to fill in IDs, no further code changes required.
 
 ## 1. Google Analytics 4
 
@@ -27,6 +27,15 @@ code is prepared for — you only need to fill in IDs, no further code changes r
 
 Only a generic `Lead` event fires (on confirmed form submission) — no personal data (name, email,
 phone) is ever sent to Meta or Google from this code.
+
+## 2.5. TikTok Pixel
+
+1. In [TikTok Ads Manager](https://ads.tiktok.com) → Assets → Events → create a Web Pixel.
+2. Copy the **Pixel ID**.
+3. Put it in `site.json` → `"tiktokPixelId": "XXXXXXXXXXXXXXXXXXXX"`.
+4. Rebuild and deploy. A `SubmitForm` event fires on every confirmed submission, same timing and
+   same no-PII rule as the Meta Pixel's `Lead` event above. Available to call manually elsewhere as
+   `window.wcpTrackTikTok(eventName, data)`.
 
 ## 3. Google Ads conversion tracking
 
@@ -62,8 +71,8 @@ architecture change, not a config toggle.
 |---|---|---|
 | `cta_click` | Any element with `data-track-cta="..."` is clicked | `cta_id` |
 | `form_start` | First focus into any lead form | `form_id` |
-| `form_submit` | **Confirmed** success only — Formspree returned a success response | `form_id` |
-| `form_error` | Validation failed, Formspree returned an error, or the network request failed | `form_id`, `reason`: `validation`/`server`/`network` |
+| `form_submit` | **Confirmed** success only — `/api/submit-lead` returned a success response | `form_id` |
+| `form_error` | Validation failed, `/api/submit-lead` returned an error, or the network request failed | `form_id`, `reason`: `validation`/`server`/`network` |
 | `preview_requested` | Any "free preview" form succeeded (hero, `/preview/`, the bottom full-page form on any page) | `form_id` |
 | `audit_requested` | The free website audit form succeeded | `form_id` |
 | `resource_download` | A lead-magnet/report/tool request form succeeded (playbook, directory scan, local SEO audit, competitor analysis, growth assessment, branding preview, calculator) | `form_id` |
@@ -89,7 +98,7 @@ records once per page load.
   and is never overwritten by a later visit. This answers "what originally brought this person to
   the site," even if they return directly (bookmarked, typed the URL) weeks later and convert then.
 
-Both are included in every Formspree submission today — nothing further to configure.
+Both are included in every submission to `/api/submit-lead` today — nothing further to configure.
 
 ## Consent
 

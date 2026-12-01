@@ -1,9 +1,18 @@
 # Standardized lead data schema
 
+**Note (2026-12-01):** this document describes the raw form-field names each `.njk` template
+submits. As of the Make.com migration, those fields are the *input* to `api/submit-lead.js`, which
+normalizes them into a richer canonical payload before forwarding to Make/Brevo — see
+`MAKE-BREVO-SETUP.md`'s payload table for the field names Make and Brevo actually receive (mostly
+the same concepts, some renamed/split, e.g. `name` → `first_name`/`last_name`/`full_name`). This
+file remains accurate for what each form itself sends; `MAKE-BREVO-SETUP.md` is the one to read for
+what happens after that.
+
 Every lead-capture form on the site now submits (or is positioned to submit) a consistent set of
 field names, regardless of which form it is. This means a future CRM/Zapier/Make integration can
 be built once against this schema, rather than once per form. Field names below are the literal
-Formspree POST field names.
+POST field names sent to `/api/submit-lead` (previously Formspree's — the field names themselves
+didn't change in the migration, only the endpoint and transport format, JSON instead of multipart).
 
 | Schema field | Form field name(s) | Collected today? | Notes |
 |---|---|---|---|

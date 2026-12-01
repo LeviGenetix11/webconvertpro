@@ -1,10 +1,15 @@
-# Lead management pipeline (architecture — not yet running in a real CRM)
+# Lead management pipeline (architecture — Brevo account exists, automation not yet built)
+
+**Update (2026-12-01):** Brevo is now the decided CRM, and every form except `branding-preview`
+forwards straight to it via a Make.com webhook — see `MAKE-BREVO-SETUP.md` for the live
+architecture. Nothing below runs automatically yet (the Make scenario and Brevo automations still
+need building per that guide's checklist), but the days of "every submission is a Formspree email
+with no CRM at all" are over — this document now describes the next layer to build on top of a
+real, connected CRM, not a hypothetical future one.
 
 This defines the 12 pipeline stages, the tags/criteria that move a lead between them, and the
-automation triggers, so that whichever CRM gets set up (see `crm-evaluation.md`) can be configured
-directly against this rather than designed from scratch. Nothing here runs automatically today —
-there is no CRM yet. Right now every submission is a Formspree email; this document is what the
-pipeline becomes once one is connected.
+automation triggers, so Brevo's own pipeline/automation features can be configured directly against
+this rather than designed from scratch.
 
 | # | Stage | Entry criteria | Tag | Automation trigger once live |
 |---|---|---|---|---|

@@ -46,20 +46,11 @@ mobileCtaLabel: "Get the free guide"
         <li>No guaranteed rankings, enquiries or revenue — just what you control</li>
       </ul>
     </div>
-    {%- if site.formspreeId %}
-    <form class="form" data-lead-form="growth_playbook" name="growth-playbook" method="POST" action="https://formspree.io/f/{{ site.formspreeId }}">
-      <input type="hidden" name="_next" value="{{ site.url }}/resources/contractor-growth-playbook/thanks/">
-      <input type="hidden" name="_subject" value="New lead: growth playbook download">
+    <form class="form" data-lead-form="growth_playbook" name="growth-playbook" method="POST" action="/api/submit-lead">
       <input type="hidden" name="offer" value="growth-playbook">
+      <input type="hidden" name="_redirect" value="/resources/contractor-growth-playbook/thanks/">
       {%- include "partials/lead-attribution-fields.njk" %}
-      <p class="hidden"><label>Leave this empty <input name="_gotcha"></label></p>
-    {%- else %}
-    <form class="form" data-lead-form="growth_playbook" name="growth-playbook" method="POST" action="/resources/contractor-growth-playbook/thanks/" data-netlify="true" netlify-honeypot="bot-field">
-      <input type="hidden" name="form-name" value="growth-playbook">
-      <input type="hidden" name="offer" value="growth-playbook">
-      {%- include "partials/lead-attribution-fields.njk" %}
-      <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
-    {%- endif %}
+      <p class="hidden"><label>Leave this empty <input name="_hp"></label></p>
       <div class="full"><label for="gp-email">Email <span class="req" aria-hidden="true">*</span></label><input id="gp-email" type="email" name="email" autocomplete="email" required aria-required="true"></div>
       <div class="full"><label for="gp-business">Business name <span>(optional)</span></label><input id="gp-business" name="business" autocomplete="organization"></div>
       <div class="full"><label class="consent-row"><input type="checkbox" name="marketing_consent" value="yes"> Also send me occasional practical tips for home improvement businesses. Unsubscribe any time.</label></div>

@@ -6,10 +6,10 @@
 // is taken).
 //
 // Everything here is mocked where it would otherwise send a real lead or a real marketing email:
-// every Formspree request is intercepted via Playwright's page.route() and never reaches the
-// real network. Nothing in this file submits a real lead or sends a real email. The one
-// exception — clearly labeled — is the broken-links/missing-assets crawl, which makes real
-// requests to your own local dev server only (never to formspree.io or any third party).
+// every /api/submit-lead request is intercepted via Playwright's page.route() and never reaches
+// the real network (so it never reaches the real Make.com webhook either). Nothing in this file
+// submits a real lead or sends a real email. The one exception — clearly labeled — is the
+// broken-links/missing-assets crawl, which makes real requests to your own local dev server only.
 //
 // Run with: npm test
 import { chromium } from "playwright";
@@ -36,14 +36,10 @@ function assert(cond, msg) {
   if (!cond) throw new Error(msg || "assertion failed");
 }
 
-// Submissions go out as multipart/form-data (FormData via fetch), not URL-encoded, so a field's
-// value appears as its own block (`Content-Disposition: form-data; name="x"` then the value on
-// the next non-empty line) rather than as a literal `x=value` substring.
-function multipartFieldEquals(body, name, value) {
+// Submissions go out as a JSON body (fetch to /api/submit-lead), so a field is just a JSON key.
+function jsonFieldEquals(body, name, value) {
   if (!body) return false;
-  const re = new RegExp('name="' + name + '"\\r?\\n\\r?\\n([^\\r\\n]*)');
-  const m = body.match(re);
-  return !!m && m[1] === value;
+  try { return JSON.parse(body)[name] === value; } catch (e) { return false; }
 }
 
 // Captures every gtag("event", name, params) call made on the page, from the very first script
@@ -58,10 +54,10 @@ async function withEventCapture(page) {
   });
 }
 
-async function mockFormspree(page, { status = 200, delayMs = 0, body = "{}" } = {}) {
+async function mockLeadSubmit(page, { status = 200, delayMs = 0, body = '{"ok":true}' } = {}) {
   let requestCount = 0;
   let lastRequestBody = null;
-  await page.route("https://formspree.io/**", async (route) => {
+  await page.route("**/api/submit-lead", async (route) => {
     requestCount++;
     lastRequestBody = route.request().postData();
     if (delayMs) await new Promise((r) => setTimeout(r, delayMs));
@@ -82,9 +78,19 @@ async function fillHeroForm(page, overrides = {}) {
 }
 
 async function main() {
+  console.log("api/submit-lead.js (no browser, no dev server — direct handler invocation)");
+  const apiTest = spawnSync(process.execPath, ["scripts/tests/api-submit-lead.test.mjs"], { encoding: "utf8" });
+  const apiTestOk = apiTest.status === 0;
+  results.push({ name: "api/submit-lead.js unit checks", pass: apiTestOk, error: apiTestOk ? undefined : `exit ${apiTest.status}\nSTDOUT:\n${apiTest.stdout}\nSTDERR:\n${apiTest.stderr}` });
+  if (apiTestOk) {
+    (apiTest.stdout.match(/^\s*✓.*$/gm) || []).forEach((line) => console.log(line));
+  } else {
+    console.log("  ✗ api/submit-lead.js unit checks failed:\n" + apiTest.stdout + apiTest.stderr);
+  }
+
   const browser = await chromium.launch();
 
-  console.log("Navigation & dropdowns");
+  console.log("\nNavigation & dropdowns");
   await record("desktop: Resources dropdown shows all 7 links on hover", async () => {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
@@ -110,7 +116,7 @@ async function main() {
   console.log("\nForm validation & async submission");
   await record("missing required field blocks submission (no network request made)", async () => {
     const page = await browser.newPage();
-    const mock = await mockFormspree(page);
+    const mock = await mockLeadSubmit(page);
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     await fillHeroForm(page, { email: null }); // leave email blank
     await page.click('[data-track-cta="hero_submit"]');
@@ -121,7 +127,7 @@ async function main() {
 
   await record("successful mocked submission shows a branded inline success message", async () => {
     const page = await browser.newPage();
-    await mockFormspree(page, { status: 200 });
+    await mockLeadSubmit(page, { status: 200 });
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     await fillHeroForm(page);
     await page.click('[data-track-cta="hero_submit"]');
@@ -135,7 +141,7 @@ async function main() {
 
   await record("server-side error shows a branded inline error + retry, preserves entered values", async () => {
     const page = await browser.newPage();
-    await mockFormspree(page, { status: 422 });
+    await mockLeadSubmit(page, { status: 422 });
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     await fillHeroForm(page, { business: "Preserve Me Roofing" });
     await page.click('[data-track-cta="hero_submit"]');
@@ -149,7 +155,7 @@ async function main() {
 
   await record("network failure shows connection-specific wording, not the generic server error", async () => {
     const page = await browser.newPage();
-    await page.route("https://formspree.io/**", (route) => route.abort("failed"));
+    await page.route("**/api/submit-lead", (route) => route.abort("failed"));
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     await fillHeroForm(page);
     await page.click('[data-track-cta="hero_submit"]');
@@ -162,7 +168,7 @@ async function main() {
   await record("retry re-submits successfully after a transient server error", async () => {
     const page = await browser.newPage();
     let attempt = 0;
-    await page.route("https://formspree.io/**", async (route) => {
+    await page.route("**/api/submit-lead", async (route) => {
       attempt++;
       await route.fulfill({ status: attempt === 1 ? 500 : 200, contentType: "application/json", body: "{}" });
     });
@@ -178,7 +184,7 @@ async function main() {
 
   await record("duplicate-submission prevention: rapid double-click sends exactly one request", async () => {
     const page = await browser.newPage();
-    const mock = await mockFormspree(page, { delayMs: 500 });
+    const mock = await mockLeadSubmit(page, { delayMs: 500 });
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     await fillHeroForm(page);
     const btn = page.locator('[data-track-cta="hero_submit"]');
@@ -191,34 +197,34 @@ async function main() {
   console.log("\nAttribution & consent");
   await record("UTM parameters persist into the submitted payload", async () => {
     const page = await browser.newPage();
-    const mock = await mockFormspree(page);
+    const mock = await mockLeadSubmit(page);
     await page.goto(BASE + "/?utm_source=automated_test&utm_medium=email&utm_campaign=phase1_5", { waitUntil: "networkidle" });
     await fillHeroForm(page);
     await page.click('[data-track-cta="hero_submit"]');
     await page.waitForTimeout(300);
-    assert(multipartFieldEquals(mock.body, "utm_source", "automated_test"), "utm_source missing/wrong in submitted payload");
-    assert(multipartFieldEquals(mock.body, "utm_campaign", "phase1_5"), "utm_campaign missing/wrong in submitted payload");
+    assert(jsonFieldEquals(mock.body, "utm_source", "automated_test"), "utm_source missing/wrong in submitted payload");
+    assert(jsonFieldEquals(mock.body, "utm_campaign", "phase1_5"), "utm_campaign missing/wrong in submitted payload");
     await page.close();
   });
 
   await record("consent checkbox: unchecked by default, value correct when checked", async () => {
     const page = await browser.newPage();
-    const mockUnchecked = await mockFormspree(page);
+    const mockUnchecked = await mockLeadSubmit(page);
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     await fillHeroForm(page);
     await page.click('[data-track-cta="hero_submit"]');
     await page.waitForTimeout(300);
-    assert(!multipartFieldEquals(mockUnchecked.body, "marketing_consent", "yes"), "consent was sent as yes without being checked");
+    assert(!jsonFieldEquals(mockUnchecked.body, "marketing_consent", "yes"), "consent was sent as yes without being checked");
     await page.close();
 
     const page2 = await browser.newPage();
-    const mockChecked = await mockFormspree(page2);
+    const mockChecked = await mockLeadSubmit(page2);
     await page2.goto(BASE + "/", { waitUntil: "networkidle" });
     await fillHeroForm(page2);
     await page2.check('input[name="marketing_consent"]');
     await page2.click('[data-track-cta="hero_submit"]');
     await page2.waitForTimeout(300);
-    assert(multipartFieldEquals(mockChecked.body, "marketing_consent", "yes"), "checked consent box was not submitted as yes");
+    assert(jsonFieldEquals(mockChecked.body, "marketing_consent", "yes"), "checked consent box was not submitted as yes");
     await page2.close();
   });
 
@@ -226,7 +232,7 @@ async function main() {
   await record("successful hero submission fires exactly the right standardized events", async () => {
     const page = await browser.newPage();
     await withEventCapture(page);
-    await mockFormspree(page, { status: 200 });
+    await mockLeadSubmit(page, { status: 200 });
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     await fillHeroForm(page);
     await page.click("#h-business"); // focus triggers form_start
@@ -245,7 +251,7 @@ async function main() {
   await record("failed submission fires form_error with the right reason, never form_submit", async () => {
     const page = await browser.newPage();
     await withEventCapture(page);
-    await mockFormspree(page, { status: 500 });
+    await mockLeadSubmit(page, { status: 500 });
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     await fillHeroForm(page);
     await page.click('[data-track-cta="hero_submit"]');
@@ -400,7 +406,7 @@ async function main() {
 
   await record("/preview/ short form submits through the same async system", async () => {
     const page = await browser.newPage();
-    const mock = await mockFormspree(page, { status: 200 });
+    const mock = await mockLeadSubmit(page, { status: 200 });
     await page.goto(BASE + "/preview/", { waitUntil: "networkidle" });
     await page.fill("#v-business", "Test Co");
     await page.selectOption("#v-trade", "Roofing");
@@ -435,7 +441,7 @@ async function main() {
   await record("no Google Ads conversion event fires when Ads IDs are unconfigured", async () => {
     const page = await browser.newPage();
     await withEventCapture(page);
-    await mockFormspree(page, { status: 200 });
+    await mockLeadSubmit(page, { status: 200 });
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     await fillHeroForm(page);
     await page.click('[data-track-cta="hero_submit"]');

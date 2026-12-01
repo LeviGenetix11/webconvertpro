@@ -29,7 +29,7 @@
 - [ ] Update one older post with new information
 - [ ] Publish 2 to 4 new posts
 - [ ] Ask every client for a Google review
-- [ ] Check form submissions in Formspree
+- [ ] Check new leads in Brevo (Formspree only for the branding-preview form — see `MAKE-BREVO-SETUP.md`)
 - [ ] Check page speed on PageSpeed Insights for the home page (target 90+ mobile)
 
 ## Technical (already handled by this project)
