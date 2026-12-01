@@ -1,11 +1,13 @@
 # CRM evaluation — HubSpot vs. Zoho CRM vs. Brevo
 
-**No account has been created for any of these.** This is a research/recommendation document
-only, per your instruction not to create paid accounts or hardcode credentials. Figures below are
+**Decided and account created: 2026-12-01 — Brevo, per the recommendation below.** HubSpot and
+Zoho sections below are kept for the record of why Brevo was chosen, not as live options still
+under consideration. No API key or credential for the new account has been added anywhere in this
+codebase — see "Connecting it to the site" below for what that actually requires. Figures below are
 from web research done November 2026, mostly third-party pricing-comparison sites (flagged where a
 vendor's own help center was the source, which is more reliable) — **verify current numbers on
-each vendor's own pricing page before committing**, since third-party figures conflicted on
-several details.
+Brevo's own pricing page before relying on any free-tier limit mentioned below**, since third-party
+figures conflicted on several details.
 
 ## Recommendation: start with Brevo
 
@@ -58,16 +60,40 @@ integration of any kind is possible without upgrading past Formspree's free plan
 real, immediate decision point — not something code can route around — and it applies before any
 of the three CRMs above becomes usable as a live integration rather than a documented future plan.
 
-## How the integration will work later (any of the three)
+## Connecting it to the site, now that the Brevo account exists
 
-No form needs to be rebuilt to add a CRM later, because `lead-data-schema.md` already standardizes
-every field name:
+No form needs to be rebuilt, because `lead-data-schema.md` already standardizes every field name.
+The real blocker is still what it was before the account existed: **Formspree's free tier has no
+webhooks**, so a submission can't reach Brevo automatically without one extra piece in between.
+Two real paths, both doable today without touching this codebase:
 
-1. Formspree (on a plan with webhooks) → sends each submission's fields to a webhook URL, or to
-   Zapier/Make, the moment it's submitted.
-2. Zapier/Make (both have free tiers with monthly task limits — confirm current limits before
-   relying on them for volume) maps the standardized fields to the CRM's contact/deal fields.
-3. The CRM applies the pipeline stages and automation triggers defined in `lead-pipeline.md`.
+**Path A — manual, works right now, zero extra signups.** Open each Formspree notification email
+or dashboard entry, and add the contact to Brevo by hand using the exact column list in
+`content/crm/phase7-pipeline-automation.md` section 2. Slower, but genuinely live today, and
+matches the fields 1:1 so nothing gets lost in translation.
 
-This is configuration, not new code — the forms you have today are already shaped correctly to
-feed into this.
+**Path B — automated via Zapier or Make, both free-tier.** Set up a Zap/scenario:
+1. Trigger: "New submission" on your Formspree form (Zapier/Make both have a native Formspree
+   trigger — no webhook needed on Formspree's side for this, since Zapier/Make poll or use their
+   own integration, not Formspree's gated webhook feature).
+2. Action: "Create or update contact" in Brevo.
+3. Map fields using `lead-data-schema.md`'s table: Formspree's `email`, `business`, `phone`,
+   `trade`, `city`/`service_area`, `source`/`offer`, `utm_*`, `first_touch_source`,
+   `marketing_consent` → the matching Brevo contact attributes (create custom attributes in Brevo
+   for the ones that aren't standard, like `TRADE` or `FIRST_TOUCH_SOURCE`).
+4. Only map `marketing_consent = "yes"` leads into any Brevo list used for the nurture automation
+   in `content/crm/phase7-pipeline-automation.md` section 3 — everyone else goes into a plain
+   contacts list with no automation attached, so consent stays enforced at the integration layer,
+   not just on the form.
+
+Free tiers (Zapier ~100 tasks/month, Make ~1,000 operations/month as of the research behind this
+doc — confirm current limits) are plenty at current traffic levels; revisit if volume grows.
+
+This is all configuration inside Zapier/Make/Brevo's own dashboards — nothing here requires a code
+change or a new credential added to this repo.
+
+## Subdomain decision: not using one
+
+`crm.webconvertpro.com` was considered and dropped (2026-12-01) — Brevo's CRM is accessed directly
+at `app.brevo.com` like any SaaS CRM login, not hosted on a custom domain. Nothing points at this
+subdomain and nothing needs to; it's not reserved for anything anymore.

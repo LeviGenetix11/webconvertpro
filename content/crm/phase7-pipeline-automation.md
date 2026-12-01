@@ -108,15 +108,18 @@ section 1's registry) answers "which resource actually produces booked consultat
 the thing that matters more than raw submission count. This requires no code change — every event
 needed already fires; it's a GA4 configuration step for whenever a GA4 Measurement ID exists.
 
-## 6. What's genuinely blocked until a real account exists
+## 6. What's genuinely blocked, updated now that the Brevo account exists (2026-12-01)
 
 Restating plainly, consistent with every phase's practice of not fabricating a signal that doesn't
 exist:
-- No CRM tag has ever actually been applied automatically — tags above are the *design*, run
-  manually today via the spreadsheet in section 2.
-- No nurture email has ever been sent — there is no ESP account.
+- The Brevo account itself now exists, but **no contact has ever been added to it automatically** —
+  tags above are the *design*, run manually today via the spreadsheet in section 2, or via the
+  Zapier/Make path in `crm-evaluation.md`'s "Connecting it to the site" section, which hasn't been
+  set up yet either.
+- No nurture email has ever been sent from it.
 - No lead has ever been auto-scored or auto-qualified — `lead-pipeline.md` already documents this
   as an intentional, permanent manual step, not a gap to close.
 - Formspree's free-tier 50-submissions/month ceiling and lack of webhooks (per
-  `crm-evaluation.md`) is the actual blocker standing between "architecture is ready" and "any of
-  this runs automatically" — upgrading that plan is the first real step, before Brevo signup.
+  `crm-evaluation.md`) is still the actual blocker for a *direct* Formspree → Brevo connection —
+  Zapier/Make (section "Connecting it to the site" in `crm-evaluation.md`) routes around that
+  specific limit without needing a Formspree upgrade, and is the fastest real next step.
