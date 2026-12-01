@@ -3,19 +3,16 @@
 // mechanism in every commercial electronic message. Sender identity and address below are real,
 // pulled from the account's own Brevo profile (GET /v3/account) — never invented.
 //
-// UNSUBSCRIBE PLACEHOLDER: no primary Brevo documentation (developers.brevo.com) could be found
-// confirming the exact unsubscribe merge-tag syntax for an SMTP template used inside an Automation
-// workflow, and help.brevo.com (where it may be documented) blocks automated fetches. Rather than
-// guess at something CASL-sensitive, every template below ships with a clearly marked placeholder.
-// BEFORE activating any workflow, open each template in Brevo's own visual editor, use its
-// "Insert unsubscribe link" toolbar button (or confirm the correct merge tag in their help centre),
-// and replace the placeholder. Workflows are created as drafts specifically so this review happens
-// before anything sends — see MAKE-BREVO-SETUP.md and brevo-setup/README.md.
+// UNSUBSCRIBE TAG: verified 2026-12-02 by sending a real Brevo test campaign containing
+// `{{ unsubscribe }}` to the account's own inbox and confirming it rendered as a working link
+// (not left as literal text) — not guessed, and not taken from a secondary source. developers.brevo.com
+// never documented this tag, and help.brevo.com blocks automated fetches, so this was the only way
+// to confirm it with certainty before shipping it into 33 CASL-sensitive templates.
 
 export const SENDER = { name: "Web Convert Pro", email: "levi@webconvertpro.com" };
 export const BUSINESS_ADDRESS = "16 Bellotti Crescent, Ajax, ON L1Z 0M2, Canada";
 export const SITE_URL = "https://webconvertpro.com";
-export const UNSUBSCRIBE_PLACEHOLDER = "##UNSUBSCRIBE_LINK_NOT_YET_VERIFIED##";
+export const UNSUBSCRIBE_PLACEHOLDER = "{{ unsubscribe }}";
 
 export function wrapHtml(bodyHtml, { preheader = "" } = {}) {
   return `<!doctype html>

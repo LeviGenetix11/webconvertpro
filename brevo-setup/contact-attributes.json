@@ -25,6 +25,7 @@
     { "name": "LAST_CONTACT_DATE", "category": "normal", "type": "text", "label": "ISO 8601 timestamp of last manual outreach (set manually, not by the API integration)" },
     { "name": "CUSTOMER_STATUS", "category": "normal", "type": "text", "label": "prospect / active_customer / past_customer" },
     { "name": "PREVIEW_STATUS", "category": "normal", "type": "text", "label": "requested / in_progress / delivered" },
-    { "name": "CONSULTATION_STATUS", "category": "normal", "type": "text", "label": "not_booked / booked / completed" }
+    { "name": "CONSULTATION_STATUS", "category": "normal", "type": "text", "label": "not_booked / booked / completed" },
+    { "name": "DEAL_ID", "category": "normal", "type": "text", "label": "Brevo CRM deal id, set once a qualified-lead deal has been created for this contact — used by api/submit-lead.js to avoid creating a second deal on a repeat submission from the same email" }
   ]
 }

@@ -61,6 +61,13 @@ const BREVO_FORM_TYPE_TO_OPTED_IN_LIST = {
   missed_call_calculator: "Website Design Leads (Opted In)", contact: "Website Design Leads (Opted In)",
   "site-plan": "Website Design Leads (Opted In)",
 };
+// Deal-worthy = an actual "build my site" request, not a pure lead-magnet/tool download — per
+// "don't create a deal for every newsletter subscriber or unqualified visitor." New deals are left
+// to land in Brevo's default pipeline/first stage automatically (confirmed live 2026-12-02 — the
+// API rejects an explicit pipeline/deal_stage attribute on create, "Invalid attribute: pipeline
+// passed" — and there's only one pipeline anyway, see pipeline-config.json).
+const DEAL_WORTHY_FORM_TYPES = new Set(["hero", "preview", "contact", "site-plan"]);
+const DEAL_TIMEOUT_MS = 5000;
 
 // Module-scope state — see the file-level comment above re: its real guarantees.
 const rateLimitHits = new Map(); // ip -> number[] (timestamps)
@@ -194,6 +201,38 @@ async function withOneRetry(attempt) {
   return attempt();
 }
 
+// Best-effort, never fatal to the lead-capture response: if any of this fails, we log and move on
+// rather than tell the visitor their submission failed over a secondary CRM enrichment step.
+// Dedup strategy: a DEAL_ID attribute written onto the contact once a deal exists for it — avoids
+// listing/scanning all deals on every request (see brevo-setup/README.md for why that doesn't scale).
+async function maybeCreateDeal(payload, apiKey) {
+  if (!DEAL_WORTHY_FORM_TYPES.has(payload.form_type)) return;
+  const headers = { "api-key": apiKey, accept: "application/json", "content-type": "application/json" };
+  const encodedEmail = encodeURIComponent(payload.email);
+  try {
+    const existingRes = await fetchWithTimeout(`https://api.brevo.com/v3/contacts/${encodedEmail}`, { headers }, DEAL_TIMEOUT_MS);
+    if (!existingRes.ok) return; // can't confirm contact id/dedup state — skip rather than risk a duplicate
+    const contact = await existingRes.json();
+    if (contact.attributes && contact.attributes.DEAL_ID) return; // already has one — don't duplicate
+
+    // No pipeline/deal_stage passed: confirmed live 2026-12-02 that Brevo's API rejects those as
+    // deal attribute keys ("Invalid attribute: pipeline passed") — omitting them entirely still
+    // lands the deal in the only pipeline's first stage by default, which is exactly what we want.
+    const dealName = payload.business_name || payload.email;
+    const dealRes = await fetchWithTimeout("https://api.brevo.com/v3/crm/deals", {
+      method: "POST", headers,
+      body: JSON.stringify({ name: dealName, attributes: {}, linkedContactsIds: [contact.id] }),
+    }, DEAL_TIMEOUT_MS);
+    if (!dealRes.ok) { console.log(JSON.stringify({ at: new Date().toISOString(), warn: "deal_create_failed", status: dealRes.status, body: await dealRes.text() })); return; }
+    const deal = await dealRes.json();
+    await fetchWithTimeout(`https://api.brevo.com/v3/contacts/${encodedEmail}`, {
+      method: "PUT", headers, body: JSON.stringify({ attributes: { DEAL_ID: deal.id } }),
+    }, DEAL_TIMEOUT_MS);
+  } catch (err) {
+    console.log(JSON.stringify({ at: new Date().toISOString(), warn: "deal_create_error", message: err && err.message }));
+  }
+}
+
 async function syncToBrevo(payload) {
   const apiKey = process.env.BREVO_API_KEY;
   if (!apiKey) return { ok: false, status: 500, reason: "not_configured" };
@@ -205,7 +244,7 @@ async function syncToBrevo(payload) {
     updateEnabled: true,
   };
 
-  return withOneRetry(async () => {
+  const result = await withOneRetry(async () => {
     try {
       const res = await fetchWithTimeout("https://api.brevo.com/v3/contacts", {
         method: "POST",
@@ -218,6 +257,9 @@ async function syncToBrevo(payload) {
       return { ok: false, status: timedOut ? 504 : 502, reason: timedOut ? "timeout" : "network" };
     }
   });
+
+  if (result.ok) await maybeCreateDeal(payload, apiKey);
+  return result;
 }
 
 async function forwardToMake(payload) {

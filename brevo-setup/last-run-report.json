@@ -1,121 +1,61 @@
 {
   "mode": "apply",
-  "startedAt": "2026-12-01T20:48:56.879Z",
+  "startedAt": "2026-12-01T21:16:34.667Z",
   "attributes": [],
-  "lists": [
-    {
-      "name": "All Website Leads",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "VSL Campaign Leads",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "Free Website Preview Leads",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "Website Audit Leads",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "Consultation Leads",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "Website Design Leads",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "Local SEO Leads",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "Branding Leads",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "Digital Marketing Leads",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "Newsletter Subscribers",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "Qualified Leads",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "Active Opportunities",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "Proposal Sent",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "Existing Customers",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "Past Customers",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "Inactive Leads",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "Marketing Opt-In Contacts",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "Free Website Preview Leads (Opted In)",
-      "action": "created"
-    },
-    {
-      "name": "VSL Campaign Leads (Opted In)",
-      "action": "created"
-    },
-    {
-      "name": "Website Design Leads (Opted In)",
-      "action": "created"
-    },
-    {
-      "name": "Website Audit Leads (Opted In)",
-      "action": "created"
-    },
-    {
-      "name": "Past Customers (Opted In)",
-      "action": "created"
-    },
-    {
-      "name": "Inactive Leads (Opted In)",
-      "action": "created"
-    }
-  ],
+  "lists": [],
   "pipeline": [],
   "templates": [],
-  "workflows": [],
-  "errors": [],
-  "finishedAt": "2026-12-01T20:48:58.955Z"
+  "workflows": [
+    {
+      "name": "Free Website Preview Nurture",
+      "action": "error",
+      "error": "POST /automation/workflows -> HTTP 503: Service unavailable"
+    },
+    {
+      "name": "VSL Lead Nurturing",
+      "action": "error",
+      "error": "POST /automation/workflows -> HTTP 503: Service unavailable"
+    },
+    {
+      "name": "General Inquiry Follow-up",
+      "action": "error",
+      "error": "POST /automation/workflows -> HTTP 503: Service unavailable"
+    },
+    {
+      "name": "Website Audit Follow-up",
+      "action": "error",
+      "error": "POST /automation/workflows -> HTTP 503: Service unavailable"
+    },
+    {
+      "name": "Proposal Follow-up",
+      "action": "error",
+      "error": "POST /automation/workflows -> HTTP 503: Service unavailable"
+    },
+    {
+      "name": "Customer Onboarding",
+      "action": "error",
+      "error": "POST /automation/workflows -> HTTP 503: Service unavailable"
+    },
+    {
+      "name": "Reviews and Referrals",
+      "action": "error",
+      "error": "POST /automation/workflows -> HTTP 503: Service unavailable"
+    },
+    {
+      "name": "Lead Reactivation",
+      "action": "error",
+      "error": "POST /automation/workflows -> HTTP 503: Service unavailable"
+    }
+  ],
+  "errors": [
+    "workflow Free Website Preview Nurture: POST /automation/workflows -> HTTP 503: Service unavailable",
+    "workflow VSL Lead Nurturing: POST /automation/workflows -> HTTP 503: Service unavailable",
+    "workflow General Inquiry Follow-up: POST /automation/workflows -> HTTP 503: Service unavailable",
+    "workflow Website Audit Follow-up: POST /automation/workflows -> HTTP 503: Service unavailable",
+    "workflow Proposal Follow-up: POST /automation/workflows -> HTTP 503: Service unavailable",
+    "workflow Customer Onboarding: POST /automation/workflows -> HTTP 503: Service unavailable",
+    "workflow Reviews and Referrals: POST /automation/workflows -> HTTP 503: Service unavailable",
+    "workflow Lead Reactivation: POST /automation/workflows -> HTTP 503: Service unavailable"
+  ],
+  "finishedAt": "2026-12-01T21:17:02.234Z"
 }

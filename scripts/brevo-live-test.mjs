@@ -55,7 +55,13 @@ const contact = await check.json();
 console.log("Confirmed in Brevo — attributes:", JSON.stringify(contact.attributes));
 console.log("List IDs:", contact.listIds);
 
-// Clean up — delete the disposable test contact.
+// Clean up — delete any deal this run created (form_type "hero" is deal-worthy), then the contact.
+if (contact.attributes && contact.attributes.DEAL_ID) {
+  const delDeal = await fetch(`https://api.brevo.com/v3/crm/deals/${contact.attributes.DEAL_ID}`, {
+    method: "DELETE", headers: { "api-key": key, accept: "application/json" },
+  });
+  console.log("Deal cleanup status:", delDeal.status, delDeal.ok ? "(removed)" : "(FAILED TO REMOVE — delete manually in Brevo)");
+}
 const del = await fetch(`https://api.brevo.com/v3/contacts/${encodeURIComponent(TEST_EMAIL)}`, {
   method: "DELETE",
   headers: { "api-key": key, accept: "application/json" },

@@ -35,15 +35,33 @@ async function freshHandler() {
   return mod.default;
 }
 
-// Intercepts global fetch calls to Brevo's contacts endpoint; everything else passes through
-// (there shouldn't be anything else in these tests, but this keeps the seam obvious).
-async function withMockBrevoFetch(responder, fn) {
+// Full mock of every Brevo endpoint api/submit-lead.js calls: the contact upsert, the dedup-check
+// GET and mark-DEAL_ID PUT (both /v3/contacts/{email}), and the deal POST. Everything else (there
+// shouldn't be anything else) passes through to the real fetch, which would surface loudly as a
+// real network call failing in a test — the opposite of silently mocked, so any gap here is obvious.
+// `router(method, url, bodyObj)` returns a plain JS value to respond with (or throws to simulate a
+// non-ok status via the `respond` helper below) — override per test for the scenario under test.
+function jsonResponse(status, data) {
+  return { ok: status < 400, status, json: async () => data, text: async () => JSON.stringify(data) };
+}
+
+const defaultRouter = (method, url) => {
+  if (method === "POST" && /\/v3\/contacts$/.test(url)) return jsonResponse(201, { id: 1 });
+  if (method === "GET" && /\/v3\/contacts\//.test(url)) return jsonResponse(200, { id: 1, attributes: {} });
+  if (method === "POST" && /\/v3\/crm\/deals$/.test(url)) return jsonResponse(201, { id: "deal-1" });
+  if (method === "PUT" && /\/v3\/contacts\//.test(url)) return jsonResponse(204, {});
+  return jsonResponse(404, { message: "unhandled route in test mock: " + method + " " + url });
+};
+
+async function withMockBrevo(router, fn) {
   const received = [];
   const originalFetch = global.fetch;
-  global.fetch = async (url, options) => {
-    if (typeof url === "string" && url.includes("api.brevo.com/v3/contacts")) {
-      received.push({ url, body: JSON.parse(options.body), headers: options.headers });
-      return responder(received.length);
+  global.fetch = async (url, options = {}) => {
+    if (typeof url === "string" && url.includes("api.brevo.com")) {
+      const method = options.method || "GET";
+      const bodyObj = options.body ? JSON.parse(options.body) : undefined;
+      received.push({ method, url, body: bodyObj, headers: options.headers });
+      return router(method, url, bodyObj, options.headers);
     }
     return originalFetch(url, options);
   };
@@ -54,8 +72,24 @@ async function withMockBrevoFetch(responder, fn) {
   }
 }
 
+// Back-compat shim for the many existing tests that only care about the contact-upsert call and
+// pass a simple (n) => status responder — they get the default router for every other endpoint.
+// `upsertOnly` is built incrementally as real upsert calls happen (not filtered after the fact),
+// since filtering a snapshot taken before any fetch has fired would always see an empty array.
+async function withMockBrevoFetch(responder, fn) {
+  const upsertOnly = [];
+  await withMockBrevo((method, url, bodyObj, headers) => {
+    if (method === "POST" && /\/v3\/contacts$/.test(url)) {
+      upsertOnly.push({ method, url, body: bodyObj, headers });
+      const r = responder(upsertOnly.length);
+      return r.json ? r : jsonResponse(r.status, {});
+    }
+    return defaultRouter(method, url, bodyObj);
+  }, () => fn(upsertOnly));
+}
+
 function okResponse(status = 201) {
-  return { ok: status < 400, status, text: async () => "{}" };
+  return { status };
 }
 
 async function run() {
@@ -119,6 +153,53 @@ async function run() {
     const sent = received[0] || {};
     check("opted-in list (23) is excluded when marketing_consent is not yes", !(sent.body.listIds || []).includes(23), JSON.stringify(sent.body.listIds));
     check("segment list (8) is still included regardless of consent", (sent.body.listIds || []).includes(8));
+  });
+
+  await withMockBrevo((method, url, bodyObj) => {
+    if (method === "POST" && /\/v3\/crm\/deals$/.test(url)) return jsonResponse(400, { message: "should not be called" });
+    return defaultRouter(method, url, bodyObj);
+  }, async (received) => {
+    const handler = await freshHandler();
+    const { res, state } = fakeRes();
+    await handler(fakeReq({ origin: "https://webconvertpro.com", body: { email: "nodealform@example.com", source: "growth_playbook" } }), res);
+    const dealCalls = received.filter((r) => r.method === "POST" && /\/v3\/crm\/deals$/.test(r.url));
+    check("a non-deal-worthy form type (resource download) never creates a deal", dealCalls.length === 0, `status=${state.status}`);
+    check("the main response still succeeds even with the deals-endpoint trap route in place", state.status === 200);
+  });
+
+  await withMockBrevo(defaultRouter, async (received) => {
+    const handler = await freshHandler();
+    const { res, state } = fakeRes();
+    await handler(fakeReq({ origin: "https://webconvertpro.com", body: { email: "dealworthy@example.com", name: "Pat Roofer", business: "Pat's Roofing", source: "hero" } }), res);
+    const dealCalls = received.filter((r) => r.method === "POST" && /\/v3\/crm\/deals$/.test(r.url));
+    const markCalls = received.filter((r) => r.method === "PUT" && /\/v3\/contacts\//.test(r.url));
+    check("a deal-worthy form type (hero) creates exactly one deal", dealCalls.length === 1, `created ${dealCalls.length}`);
+    check("the deal is named after the business, not the raw email", dealCalls[0] && dealCalls[0].body.name === "Pat's Roofing");
+    check("the deal is linked to the contact id from the dedup-check lookup", dealCalls[0] && JSON.stringify(dealCalls[0].body.linkedContactsIds) === "[1]");
+    check("the contact is marked with the new DEAL_ID afterward", markCalls.length === 1 && markCalls[0].body.attributes.DEAL_ID === "deal-1");
+    check("the main response still succeeds", state.status === 200);
+  });
+
+  await withMockBrevo((method, url) => {
+    if (method === "GET" && /\/v3\/contacts\//.test(url)) return jsonResponse(200, { id: 1, attributes: { DEAL_ID: "already-exists-1" } });
+    return defaultRouter(method, url);
+  }, async (received) => {
+    const handler = await freshHandler();
+    const { res, state } = fakeRes();
+    await handler(fakeReq({ origin: "https://webconvertpro.com", body: { email: "repeatcustomer@example.com", source: "preview" } }), res);
+    const dealCalls = received.filter((r) => r.method === "POST" && /\/v3\/crm\/deals$/.test(r.url));
+    check("a contact that already has a DEAL_ID is never given a second deal", dealCalls.length === 0, `created ${dealCalls.length}`);
+    check("the main response still succeeds even when deal-dedup skips deal creation", state.status === 200);
+  });
+
+  await withMockBrevo((method, url) => {
+    if (method === "GET" && /\/v3\/contacts\//.test(url)) return jsonResponse(500, { message: "down" });
+    return defaultRouter(method, url);
+  }, async (received) => {
+    const handler = await freshHandler();
+    const { res, state } = fakeRes();
+    await handler(fakeReq({ origin: "https://webconvertpro.com", body: { email: "dealcheckdown@example.com", source: "hero" } }), res);
+    check("the main lead-capture response still succeeds even if the deal dedup-check call fails", state.status === 200, `status=${state.status}`);
   });
 
   await withMockBrevoFetch(() => okResponse(201), async (received) => {
