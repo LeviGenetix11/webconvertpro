@@ -1,0 +1,113 @@
+{
+  "_comment": "Verified against Brevo's live GET /v3/automation/catalog and /v3/automation/catalog/{type}/schema on 2026-12-01 — not guessed. templateKey values are resolved by setup.mjs to the real Brevo template_id created from email-templates.json; this file never hardcodes a numeric id. Every workflow is created via POST /v3/automation/workflows, which always returns status=draft — none of these activate themselves. requiresMarketingConsent is this author's CASL interpretation (see README), not a legal ruling — confirm before activating.",
+  "workflows": [
+    {
+      "key": "wf1_free_preview",
+      "name": "Free Website Preview Nurture",
+      "triggerListName": "Free Website Preview Leads (Opted In)",
+      "requiresMarketingConsent": true,
+      "reentry": { "allowed": false },
+      "steps": [
+        { "templateKey": "wf1_free_preview.confirm", "delayAfter": null },
+        { "templateKey": "wf1_free_preview.day1_followup", "delayAfter": "P1D" },
+        { "templateKey": "wf1_free_preview.day3_demo", "delayAfter": "P2D" },
+        { "templateKey": "wf1_free_preview.day5_seo", "delayAfter": "P2D" },
+        { "templateKey": "wf1_free_preview.day7_consult", "delayAfter": "P2D" },
+        { "templateKey": "wf1_free_preview.day14_final", "delayAfter": "P7D" }
+      ]
+    },
+    {
+      "key": "wf2_vsl_nurture",
+      "name": "VSL Lead Nurturing",
+      "triggerListName": "VSL Campaign Leads (Opted In)",
+      "requiresMarketingConsent": true,
+      "reentry": { "allowed": false },
+      "steps": [
+        { "templateKey": "wf2_vsl_nurture.day0_intro", "delayAfter": null },
+        { "templateKey": "wf2_vsl_nurture.day2_problems", "delayAfter": "P2D" },
+        { "templateKey": "wf2_vsl_nurture.day4_benefits", "delayAfter": "P2D" },
+        { "templateKey": "wf2_vsl_nurture.day7_objections", "delayAfter": "P3D" },
+        { "templateKey": "wf2_vsl_nurture.day10_preview_invite", "delayAfter": "P3D" }
+      ]
+    },
+    {
+      "key": "wf3_general_inquiry",
+      "name": "General Inquiry Follow-up",
+      "triggerListName": "Website Design Leads (Opted In)",
+      "requiresMarketingConsent": true,
+      "reentry": { "allowed": false },
+      "steps": [
+        { "templateKey": "wf3_general_inquiry.confirm", "delayAfter": null },
+        { "templateKey": "wf3_general_inquiry.day3_service_followup", "delayAfter": "P3D" },
+        { "templateKey": "wf3_general_inquiry.day7_consult", "delayAfter": "P4D" }
+      ]
+    },
+    {
+      "key": "wf4_website_audit",
+      "name": "Website Audit Follow-up",
+      "triggerListName": "Website Audit Leads (Opted In)",
+      "requiresMarketingConsent": true,
+      "reentry": { "allowed": false },
+      "steps": [
+        { "templateKey": "wf4_website_audit.confirm", "delayAfter": null },
+        { "templateKey": "wf4_website_audit.day3_opportunities", "delayAfter": "P3D" },
+        { "templateKey": "wf4_website_audit.day7_next_steps", "delayAfter": "P4D" },
+        { "templateKey": "wf4_website_audit.day10_consult", "delayAfter": "P3D" }
+      ]
+    },
+    {
+      "key": "wf5_proposal_followup",
+      "name": "Proposal Follow-up",
+      "triggerListName": "Proposal Sent",
+      "requiresMarketingConsent": false,
+      "consentNote": "Treated as continuing an active, specifically-requested transaction (a proposal already sent at the lead's own request), not cold marketing — CASL's existing-relationship allowance. Confirm this reading before activating; switch to true and re-point the trigger at a consent-gated list if you'd rather be conservative.",
+      "reentry": { "allowed": false },
+      "steps": [
+        { "templateKey": "wf5_proposal_followup.day2_followup", "delayAfter": "P2D" },
+        { "templateKey": "wf5_proposal_followup.day5_questions", "delayAfter": "P3D" },
+        { "templateKey": "wf5_proposal_followup.day10_value", "delayAfter": "P5D" },
+        { "templateKey": "wf5_proposal_followup.day14_final", "delayAfter": "P4D" }
+      ]
+    },
+    {
+      "key": "wf6_customer_onboarding",
+      "name": "Customer Onboarding",
+      "triggerListName": "Existing Customers",
+      "requiresMarketingConsent": false,
+      "consentNote": "Transactional — servicing a paid engagement already agreed to, not promotional. Trigger list is populated manually (or by a future automation) when a deal reaches Closed Won; api/submit-lead.js never adds anyone here directly.",
+      "reentry": { "allowed": false },
+      "steps": [
+        { "templateKey": "wf6_customer_onboarding.welcome", "delayAfter": null },
+        { "templateKey": "wf6_customer_onboarding.day1_info", "delayAfter": "P1D" },
+        { "templateKey": "wf6_customer_onboarding.day3_expectations", "delayAfter": "P2D" },
+        { "templateKey": "wf6_customer_onboarding.day7_checkin", "delayAfter": "P4D" },
+        { "templateKey": "wf6_customer_onboarding.day14_status", "delayAfter": "P7D" }
+      ]
+    },
+    {
+      "key": "wf7_reviews_referrals",
+      "name": "Reviews and Referrals",
+      "triggerListName": "Past Customers (Opted In)",
+      "requiresMarketingConsent": true,
+      "consentNote": "The review ask and referral ask both have a promotional flavor (asking the recipient to help generate new business), so gated behind consent despite the existing relationship. Trigger list is populated manually when a project completes, not by api/submit-lead.js.",
+      "reentry": { "allowed": false },
+      "steps": [
+        { "templateKey": "wf7_reviews_referrals.completion_feedback", "delayAfter": null },
+        { "templateKey": "wf7_reviews_referrals.day14_review", "delayAfter": "P14D" },
+        { "templateKey": "wf7_reviews_referrals.day30_referral", "delayAfter": "P16D" }
+      ]
+    },
+    {
+      "key": "wf8_lead_reactivation",
+      "name": "Lead Reactivation",
+      "triggerListName": "Inactive Leads (Opted In)",
+      "requiresMarketingConsent": true,
+      "reentry": { "allowed": false },
+      "steps": [
+        { "templateKey": "wf8_lead_reactivation.day0_reintro", "delayAfter": null },
+        { "templateKey": "wf8_lead_reactivation.day7_opportunity", "delayAfter": "P7D" },
+        { "templateKey": "wf8_lead_reactivation.day14_preview_invite", "delayAfter": "P7D" }
+      ]
+    }
+  ]
+}

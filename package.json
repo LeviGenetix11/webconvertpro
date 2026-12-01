@@ -16,6 +16,7 @@
   "devDependencies": {
     "@11ty/eleventy": "3.1.7",
     "playwright": "^1.65.1",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.5",
+    "vercel": "^68.1.0"
   }
 }

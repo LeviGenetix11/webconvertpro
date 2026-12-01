@@ -1,0 +1,30 @@
+{
+  "_comment": "FIRSTNAME, LASTNAME and EMAIL are Brevo built-ins — not listed here, never created. Every attribute below is category=normal, which is the only category that supports plain text/boolean values without the enumeration complexity category-type attributes require (see MAKE-BREVO-SETUP.md history and Brevo's own docs warning to verify enumeration bodies against a live sandbox before relying on them). Kept simple deliberately.",
+  "attributes": [
+    { "name": "PHONE", "category": "normal", "type": "text", "label": "Phone number" },
+    { "name": "BUSINESS_NAME", "category": "normal", "type": "text", "label": "Business name" },
+    { "name": "INDUSTRY", "category": "normal", "type": "text", "label": "Industry / trade" },
+    { "name": "WEBSITE_URL", "category": "normal", "type": "text", "label": "Existing website URL" },
+    { "name": "BUSINESS_LOCATION", "category": "normal", "type": "text", "label": "City / service area" },
+    { "name": "SERVICES_REQUESTED", "category": "normal", "type": "text", "label": "Package/service requested" },
+    { "name": "PROJECT_BUDGET", "category": "normal", "type": "text", "label": "Stated project budget" },
+    { "name": "PROJECT_DESCRIPTION", "category": "normal", "type": "text", "label": "Free-text project description" },
+    { "name": "LEAD_SOURCE", "category": "normal", "type": "text", "label": "Which form/resource generated the lead" },
+    { "name": "LEAD_STATUS", "category": "normal", "type": "text", "label": "Pipeline stage label (mirrors the deal's pipeline stage; kept as a contact field too for list segmentation/filtering)" },
+    { "name": "FORM_TYPE", "category": "normal", "type": "text", "label": "The data-lead-form id of the originating form" },
+    { "name": "LANDING_PAGE", "category": "normal", "type": "text", "label": "First page of the visit" },
+    { "name": "SUBMISSION_DATE", "category": "normal", "type": "text", "label": "ISO 8601 timestamp of the most recent form submission" },
+    { "name": "MARKETING_CONSENT", "category": "normal", "type": "boolean", "label": "Opted in to ongoing marketing contact" },
+    { "name": "CONSENT_TIMESTAMP", "category": "normal", "type": "text", "label": "ISO 8601 timestamp consent was given (CASL record-keeping)" },
+    { "name": "CONSENT_WORDING_VERSION", "category": "normal", "type": "text", "label": "Which version of the consent checkbox wording was shown" },
+    { "name": "UTM_SOURCE", "category": "normal", "type": "text", "label": null },
+    { "name": "UTM_MEDIUM", "category": "normal", "type": "text", "label": null },
+    { "name": "UTM_CAMPAIGN", "category": "normal", "type": "text", "label": null },
+    { "name": "UTM_CONTENT", "category": "normal", "type": "text", "label": null },
+    { "name": "UTM_TERM", "category": "normal", "type": "text", "label": null },
+    { "name": "LAST_CONTACT_DATE", "category": "normal", "type": "text", "label": "ISO 8601 timestamp of last manual outreach (set manually, not by the API integration)" },
+    { "name": "CUSTOMER_STATUS", "category": "normal", "type": "text", "label": "prospect / active_customer / past_customer" },
+    { "name": "PREVIEW_STATUS", "category": "normal", "type": "text", "label": "requested / in_progress / delivered" },
+    { "name": "CONSULTATION_STATUS", "category": "normal", "type": "text", "label": "not_booked / booked / completed" }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "_comment": "VERIFIED against Brevo's own API reference (developers.brevo.com) on 2026-12-01: there is NO API endpoint to create a pipeline or to add/rename/reorder/delete its stages — only GET endpoints exist for reading them. Stage ID assignment is the only pipeline-related write available (via POST /v3/crm/deals and PATCH /v3/crm/deals/{id}, using an EXISTING stage's ID). This file documents the desired stage names; setup.mjs reads the real pipeline, name-matches what it can, and prints exact manual UI instructions for anything that doesn't already exist. This is not a workaround to avoid — it's the one honest option per Brevo's actual API surface.",
+  "pipelineName": "Deals Pipeline",
+  "desiredStages": [
+    "New Lead",
+    "Contacted",
+    "Preview Requested",
+    "Preview In Progress",
+    "Preview Delivered",
+    "Consultation Booked",
+    "Consultation Completed",
+    "Proposal Sent",
+    "Negotiation",
+    "Closed Won",
+    "Closed Lost"
+  ],
+  "defaultBrevoStages": ["New", "Qualifying", "Demo scheduled", "Pending commitment", "In negotiation", "Won", "Lost"],
+  "manualRenameSuggestion": {
+    "New": "New Lead",
+    "Qualifying": "Contacted",
+    "Demo scheduled": "Preview Delivered",
+    "Pending commitment": "Proposal Sent",
+    "In negotiation": "Negotiation",
+    "Won": "Closed Won",
+    "Lost": "Closed Lost"
+  },
+  "manualAddSuggestion": ["Preview Requested", "Preview In Progress", "Consultation Booked", "Consultation Completed"]
+}

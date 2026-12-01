@@ -1,0 +1,20 @@
+# Loose reference/competitor-research media living at the repo root — not part of the website
+# (nothing under src/ references these), and several are OneDrive "cloud-only" placeholders
+# (RecallOnDataAccess attribute) that fail to read during Vercel's upload step with a generic
+# "UNKNOWN: unknown error, read". Excluding them here fixed that deploy failure on 2026-12-01.
+*.png
+*.jpg
+*.jpeg
+*.mp4
+Actionaxis*
+lead\ magnets/
+
+# Side projects that live in this folder but aren't this site (same exclusions as .gitignore).
+SEO_brief/
+SEO-local/
+locations/
+
+# Planning material / lead-magnet drafts — never meant to be deployed.
+content/
+brevo-setup/*.json
+brevo-setup/*.mjs

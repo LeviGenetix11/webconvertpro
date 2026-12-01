@@ -13,3 +13,9 @@ content/outreach/lead-lists/*
 /SEO_brief/
 /SEO-local/
 /locations/
+.vercel
+.env
+.env.local
+.env.vercel
+.env.testcheck
+!**/.env.example

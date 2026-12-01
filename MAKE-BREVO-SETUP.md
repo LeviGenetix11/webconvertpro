@@ -1,25 +1,32 @@
 # Make.com + Brevo setup — the lead-capture migration off Formspree
 
-This is the setup guide for the architecture migrated in 2026-12:
+**Updated 2026-12-01: Make.com is no longer in the request path.** The architecture below describes
+the first migration (Formspree → Make → Brevo), kept for its still-accurate payload/field
+documentation. What actually runs now is simpler — `api/submit-lead.js` calls Brevo's API directly:
 
 ```
 Website form (fetch, JSON) → /api/submit-lead (Vercel serverless function)
-                                     → Make.com webhook
-                                           → Brevo CRM contact + lists + automation
-                                           → internal new-lead notification
+                                     → Brevo API directly (contact + CRM lists)
+                                           [Make.com webhook kept as an automatic rollback path —
+                                            used only if BREVO_API_KEY is unset; see api/submit-lead.js]
 ```
 
-Everything in `api/submit-lead.js` and the form templates is done and tested (see "What's already
-built" below). What's left is entirely inside your Make.com and Brevo dashboards — nothing more to
-code — plus one environment variable in Vercel. The exact remaining checklist is at the bottom.
+Full details on the Brevo-direct provisioning (attributes, lists, email templates, automation
+workflows) are in `brevo-setup/README.md` and the JSON configs alongside it — that's now the
+primary reference for the CRM side. This file stays accurate for the serverless function's own
+behavior (validation, security, the payload shape) and the historical Make.com scenario design,
+useful if you ever want Make back in the loop (e.g. to add a step this function doesn't do, like
+posting to Slack) without touching `api/submit-lead.js` again.
 
 ## What's already built (no further code needed)
 
 - **`api/submit-lead.js`** — one Vercel serverless function, used by every form except
   `branding-preview` (see "Known exception" below). It validates the email, rejects disallowed
-  origins, silently drops honeypot-caught spam, rate-limits (best-effort, see its own comments),
-  dedupes by `submission_id`, normalizes every form's fields into one consistent JSON shape (the
-  table below), and forwards that JSON to `MAKE_WEBHOOK_URL` with an 8-second timeout.
+  origins, silently drops honeypot-caught spam, rate-limits and dedupes (best-effort, see its own
+  comments), sanitizes every free-text field, normalizes every form's fields into one consistent
+  shape, and sends it to Brevo's `/v3/contacts` endpoint directly (one automatic retry on a
+  transient failure) with an 8-second timeout. Falls back to forwarding to `MAKE_WEBHOOK_URL`
+  automatically if `BREVO_API_KEY` isn't set — a rollback that needs no redeploy.
 - **Every form's markup** now posts to `/api/submit-lead` instead of Formspree directly — same
   visual design, same validation, same branded loading/success/error states in `main.js`, just a
   different endpoint and JSON instead of multipart under the hood.

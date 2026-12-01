@@ -1,10 +1,14 @@
 // Centralized lead-submission endpoint for every form on the site.
 //
-// Website form (fetch, JSON body) -> this function -> Make.com webhook -> Brevo CRM + automation.
-// See MAKE-BREVO-SETUP.md for the Make.com scenario this feeds and the Brevo field mapping.
+// Website form (fetch, JSON body) -> this function -> Brevo API directly (contact + CRM lists).
+// See MAKE-BREVO-SETUP.md for history and brevo-setup/ for the provisioning script, field mapping
+// (field-mapping.json) and list IDs (list-ids.json) this function's BREVO_* constants mirror by
+// hand — keep both in sync manually when either changes, per field-mapping.json's own note.
 //
-// This function never talks to Brevo directly — it only normalizes and forwards to one Make.com
-// webhook URL, kept out of client code entirely (MAKE_WEBHOOK_URL, a server-only env var).
+// Rollback without a redeploy: if BREVO_API_KEY is unset, this function falls back to the earlier
+// Make.com-webhook path (MAKE_WEBHOOK_URL) automatically. Remove MAKE_WEBHOOK_URL and this
+// fallback branch once the Brevo-direct path is confirmed solid in production — not done yet,
+// per "keep Formspree/Make available as rollback until verified."
 //
 // Best-effort protections only (see each section): this runs on Vercel's serverless Node runtime,
 // which does not guarantee a warm instance or shared memory between invocations. The in-memory
@@ -17,10 +21,46 @@ const ALLOWED_ORIGINS = [
   "https://www.webconvertpro.com",
 ];
 const CONSENT_WORDING_VERSION = "v1";
+const BREVO_TIMEOUT_MS = 8000;
 const MAKE_TIMEOUT_MS = 8000;
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX = 8;
 const DEDUP_TTL_MS = 5 * 60_000;
+
+// Mirrors brevo-setup/field-mapping.json and brevo-setup/list-ids.json, captured 2026-12-01.
+// Re-sync by hand if either changes in Brevo (list IDs are stable once created, but if a list is
+// ever deleted and recreated it gets a new id).
+const BREVO_ATTRIBUTE_MAP = {
+  first_name: "FIRSTNAME", last_name: "LASTNAME", phone: "PHONE", business_name: "BUSINESS_NAME",
+  industry: "INDUSTRY", existing_website: "WEBSITE_URL", business_location: "BUSINESS_LOCATION",
+  services_of_interest: "SERVICES_REQUESTED", budget: "PROJECT_BUDGET", project_description: "PROJECT_DESCRIPTION",
+  lead_source: "LEAD_SOURCE", form_type: "FORM_TYPE", landing_page_url: "LANDING_PAGE",
+  submitted_at: "SUBMISSION_DATE", marketing_consent: "MARKETING_CONSENT", consent_timestamp: "CONSENT_TIMESTAMP",
+  consent_wording_version: "CONSENT_WORDING_VERSION", utm_source: "UTM_SOURCE", utm_medium: "UTM_MEDIUM",
+  utm_campaign: "UTM_CAMPAIGN", utm_content: "UTM_CONTENT", utm_term: "UTM_TERM",
+};
+const BREVO_LIST_IDS = {
+  "All Website Leads": 6, "VSL Campaign Leads": 7, "Free Website Preview Leads": 8, "Website Audit Leads": 9,
+  "Consultation Leads": 10, "Website Design Leads": 11, "Local SEO Leads": 12, "Branding Leads": 13,
+  "Digital Marketing Leads": 14, "Newsletter Subscribers": 15, "Qualified Leads": 16, "Active Opportunities": 17,
+  "Proposal Sent": 18, "Existing Customers": 19, "Past Customers": 20, "Inactive Leads": 21,
+  "Marketing Opt-In Contacts": 22, "Free Website Preview Leads (Opted In)": 23, "VSL Campaign Leads (Opted In)": 24,
+  "Website Design Leads (Opted In)": 25, "Website Audit Leads (Opted In)": 26, "Past Customers (Opted In)": 27,
+  "Inactive Leads (Opted In)": 28,
+};
+const BREVO_FORM_TYPE_TO_LIST = {
+  hero: "Free Website Preview Leads", preview: "VSL Campaign Leads", website_audit: "Website Audit Leads",
+  local_seo_audit: "Local SEO Leads", competitor_analysis: "Digital Marketing Leads", growth_assessment: "Digital Marketing Leads",
+  directory_scan: "Local SEO Leads", branding_preview: "Branding Leads", growth_playbook: "Digital Marketing Leads",
+  calculator: "Website Design Leads", missed_call_calculator: "Website Design Leads", contact: "Website Design Leads",
+  "site-plan": "Website Design Leads",
+};
+const BREVO_FORM_TYPE_TO_OPTED_IN_LIST = {
+  hero: "Free Website Preview Leads (Opted In)", preview: "VSL Campaign Leads (Opted In)",
+  website_audit: "Website Audit Leads (Opted In)", calculator: "Website Design Leads (Opted In)",
+  missed_call_calculator: "Website Design Leads (Opted In)", contact: "Website Design Leads (Opted In)",
+  "site-plan": "Website Design Leads (Opted In)",
+};
 
 // Module-scope state — see the file-level comment above re: its real guarantees.
 const rateLimitHits = new Map(); // ip -> number[] (timestamps)
@@ -115,27 +155,96 @@ function buildPayload(body, req) {
   };
 }
 
+async function fetchWithTimeout(url, options, timeoutMs) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function buildBrevoAttributes(payload) {
+  const attributes = {};
+  for (const [payloadKey, brevoKey] of Object.entries(BREVO_ATTRIBUTE_MAP)) {
+    const value = payload[payloadKey];
+    if (value === "" || value === undefined || value === null) continue;
+    attributes[brevoKey] = value;
+  }
+  return attributes;
+}
+
+function buildBrevoListIds(payload) {
+  const ids = new Set([BREVO_LIST_IDS["All Website Leads"]]);
+  const segmentList = BREVO_FORM_TYPE_TO_LIST[payload.form_type];
+  if (segmentList && BREVO_LIST_IDS[segmentList]) ids.add(BREVO_LIST_IDS[segmentList]);
+  if (payload.marketing_consent) {
+    const optedInList = BREVO_FORM_TYPE_TO_OPTED_IN_LIST[payload.form_type];
+    if (optedInList && BREVO_LIST_IDS[optedInList]) ids.add(BREVO_LIST_IDS[optedInList]);
+  }
+  return [...ids];
+}
+
+// One automatic retry on a transient failure (timeout/network/5xx) — not for 4xx, which a retry
+// wouldn't fix. Distinct from the client's own "Try again" button, which needs a person to click it.
+async function withOneRetry(attempt) {
+  const first = await attempt();
+  if (first.ok || (first.status && first.status < 500)) return first;
+  return attempt();
+}
+
+async function syncToBrevo(payload) {
+  const apiKey = process.env.BREVO_API_KEY;
+  if (!apiKey) return { ok: false, status: 500, reason: "not_configured" };
+
+  const body = {
+    email: payload.email,
+    attributes: buildBrevoAttributes(payload),
+    listIds: buildBrevoListIds(payload),
+    updateEnabled: true,
+  };
+
+  return withOneRetry(async () => {
+    try {
+      const res = await fetchWithTimeout("https://api.brevo.com/v3/contacts", {
+        method: "POST",
+        headers: { "api-key": apiKey, accept: "application/json", "content-type": "application/json" },
+        body: JSON.stringify(body),
+      }, BREVO_TIMEOUT_MS);
+      return { ok: res.ok, status: res.status, reason: res.ok ? "ok" : "brevo_error" };
+    } catch (err) {
+      const timedOut = err && err.name === "AbortError";
+      return { ok: false, status: timedOut ? 504 : 502, reason: timedOut ? "timeout" : "network" };
+    }
+  });
+}
+
 async function forwardToMake(payload) {
   const webhookUrl = process.env.MAKE_WEBHOOK_URL;
   if (!webhookUrl) {
     return { ok: false, status: 500, reason: "not_configured" };
   }
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), MAKE_TIMEOUT_MS);
-  try {
-    const res = await fetch(webhookUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-      signal: controller.signal,
-    });
-    return { ok: res.ok, status: res.status, reason: res.ok ? "ok" : "make_error" };
-  } catch (err) {
-    const timedOut = err && err.name === "AbortError";
-    return { ok: false, status: timedOut ? 504 : 502, reason: timedOut ? "timeout" : "network" };
-  } finally {
-    clearTimeout(timeout);
-  }
+  return withOneRetry(async () => {
+    try {
+      const res = await fetchWithTimeout(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      }, MAKE_TIMEOUT_MS);
+      return { ok: res.ok, status: res.status, reason: res.ok ? "ok" : "make_error" };
+    } catch (err) {
+      const timedOut = err && err.name === "AbortError";
+      return { ok: false, status: timedOut ? 504 : 502, reason: timedOut ? "timeout" : "network" };
+    }
+  });
+}
+
+// Brevo-direct is primary; Make.com is the rollback path, used automatically only when
+// BREVO_API_KEY isn't configured — see the file-level comment.
+async function syncLead(payload) {
+  if (process.env.BREVO_API_KEY) return syncToBrevo(payload);
+  return forwardToMake(payload);
 }
 
 export default async function handler(req, res) {
@@ -194,7 +303,7 @@ export default async function handler(req, res) {
   }
 
   const payload = buildPayload(body, req);
-  const result = await forwardToMake(payload);
+  const result = await syncLead(payload);
 
   // Privacy-conscious logging: structural metadata only, never name/email/phone/message content.
   console.log(JSON.stringify({

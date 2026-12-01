@@ -1,0 +1,15 @@
+{
+  "accountEmail": "levi@webconvertpro.com",
+  "senderName": "Web Convert Pro",
+  "senderEmail": "levi@webconvertpro.com",
+  "sendingDomain": "webconvertpro.com",
+  "apiBaseUrl": "https://api.brevo.com/v3",
+  "files": {
+    "attributes": "contact-attributes.json",
+    "lists": "contact-lists.json",
+    "pipeline": "pipeline-config.json",
+    "fieldMapping": "field-mapping.json",
+    "emailTemplates": "email-templates.json",
+    "automation": "automation-config.json"
+  }
+}

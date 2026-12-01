@@ -1,0 +1,427 @@
+{
+  "_comment": "33 templates across 8 workflows. bodyHtml entries are paragraphs (wrapped in <p> by setup.mjs); text is the hand-written plain-text alternative. Merge tags use Brevo's {{ contact.ATTR }} syntax. No testimonials, review counts, client counts or guarantees beyond references/stats.md's two approved stats and the 'next business day' process commitment — per CLAUDE.md's proof rule.",
+  "workflows": {
+    "wf1_free_preview": {
+      "label": "Free Website Preview",
+      "emails": [
+        {
+          "key": "confirm",
+          "subject": "Got your request — here's what happens next",
+          "preheader": "Your free homepage preview is being built.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "Thanks for asking us to build a free preview of your new website. We build your new homepage first, and you see it before you pay anything.",
+            "Your working draft will be ready within one business day. We'll email you the link the moment it's up, built around your business name, your trade and the city you serve.",
+            "No action needed from you right now — just watch your inbox."
+          ],
+          "cta": { "label": "See how the process works", "href": "https://webconvertpro.com/preview/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nThanks for asking us to build a free preview of your new website. We build your new homepage first, and you see it before you pay anything.\n\nYour working draft will be ready within one business day. We'll email you the link the moment it's up, built around your business name, your trade and the city you serve.\n\nNo action needed from you right now — just watch your inbox.\n\nSee how the process works: https://webconvertpro.com/preview/"
+        },
+        {
+          "key": "day1_followup",
+          "subject": "A quick note while your preview is being built",
+          "preheader": "What we're doing with your business details right now.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "While we build your homepage draft, a quick note on what actually goes into it: your business name, the trade you work in, and the city you serve, written directly into the page copy — not swapped into a generic template.",
+            "If there's anything specific you want us to show (a service you want featured, a competitor you want us to look at), reply to this email and we'll factor it in before you see the draft."
+          ],
+          "cta": { "label": "See examples of our work", "href": "https://webconvertpro.com/services/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nWhile we build your homepage draft, a quick note on what actually goes into it: your business name, the trade you work in, and the city you serve, written directly into the page copy — not swapped into a generic template.\n\nIf there's anything specific you want us to show (a service you want featured, a competitor you want us to look at), reply to this email and we'll factor it in before you see the draft.\n\nSee examples of our work: https://webconvertpro.com/services/"
+        },
+        {
+          "key": "day3_demo",
+          "subject": "What makes a homepage actually convert",
+          "preheader": "The difference between a website that just exists and one that works.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "The average website converts about 2.35% of visitors into leads — top performers convert at 5% or higher. The difference usually isn't design polish. It's whether the page answers three questions fast: what you do, where you do it, and how to reach you.",
+            "That's the structure every WebConvertPro homepage is built around. Your preview will show you exactly how it applies to your business."
+          ],
+          "cta": { "label": "See your free preview offer", "href": "https://webconvertpro.com/preview/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nThe average website converts about 2.35% of visitors into leads — top performers convert at 5% or higher. The difference usually isn't design polish. It's whether the page answers three questions fast: what you do, where you do it, and how to reach you.\n\nThat's the structure every WebConvertPro homepage is built around. Your preview will show you exactly how it applies to your business.\n\nSee your free preview offer: https://webconvertpro.com/preview/"
+        },
+        {
+          "key": "day5_seo",
+          "subject": "Why the city on your site matters more than people think",
+          "preheader": "Local SEO basics, in plain terms.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "When someone searches \"roofer near me\" or \"basement renovation Whitby,\" Google matches that search to pages that name the service and the city together. A homepage that only says \"serving the GTA\" rarely ranks against a competitor whose page names the actual town.",
+            "That's one of the things we build into your preview from the start, not something added later. If local search is a priority for you, our Google Business Profile service is worth a look too."
+          ],
+          "cta": { "label": "See Google Business Profile management", "href": "https://webconvertpro.com/google-business-profile/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nWhen someone searches \"roofer near me\" or \"basement renovation Whitby,\" Google matches that search to pages that name the service and the city together. A homepage that only says \"serving the GTA\" rarely ranks against a competitor whose page names the actual town.\n\nThat's one of the things we build into your preview from the start, not something added later. If local search is a priority for you, our Google Business Profile service is worth a look too.\n\nSee Google Business Profile management: https://webconvertpro.com/google-business-profile/"
+        },
+        {
+          "key": "day7_consult",
+          "subject": "Ready to walk through your preview together?",
+          "preheader": "A 15-minute call, no pressure.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "If you've had a chance to look at your preview, the next step is a short call: we walk through it together, compare it to a couple of local competitors, and make live changes where you want them.",
+            "If you like it, Starter goes live the next business day. If you don't, you owe nothing and we won't chase you."
+          ],
+          "cta": { "label": "Book a time", "href": "https://webconvertpro.com/contact/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nIf you've had a chance to look at your preview, the next step is a short call: we walk through it together, compare it to a couple of local competitors, and make live changes where you want them.\n\nIf you like it, Starter goes live the next business day. If you don't, you owe nothing and we won't chase you.\n\nBook a time: https://webconvertpro.com/contact/"
+        },
+        {
+          "key": "day14_final",
+          "subject": "Still thinking it over? Your preview isn't going anywhere",
+          "preheader": "No deadline, no pressure — just checking in.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "Your free preview is still sitting there if you'd like another look. No deadline on our end, and no cost to keep it.",
+            "If your plans have changed or this isn't the right time, no action needed — we'll stop following up on this specific request. If you'd like to pick it back up, just reply."
+          ],
+          "cta": { "label": "See your preview again", "href": "https://webconvertpro.com/preview/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nYour free preview is still sitting there if you'd like another look. No deadline on our end, and no cost to keep it.\n\nIf your plans have changed or this isn't the right time, no action needed — we'll stop following up on this specific request. If you'd like to pick it back up, just reply.\n\nSee your preview again: https://webconvertpro.com/preview/"
+        }
+      ]
+    },
+    "wf2_vsl_nurture": {
+      "label": "VSL Lead Nurturing",
+      "emails": [
+        {
+          "key": "day0_intro",
+          "subject": "See your new website before you pay",
+          "preheader": "The offer behind the video you just watched.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "Thanks for watching. Here's the offer in one line: we build your new website first, and you see it before you pay anything.",
+            "If you'd like us to build yours, send us your business name, trade and city — the draft is ready within one business day."
+          ],
+          "cta": { "label": "Build my free preview", "href": "https://webconvertpro.com/preview/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nThanks for watching. Here's the offer in one line: we build your new website first, and you see it before you pay anything.\n\nIf you'd like us to build yours, send us your business name, trade and city — the draft is ready within one business day.\n\nBuild my free preview: https://webconvertpro.com/preview/"
+        },
+        {
+          "key": "day2_problems",
+          "subject": "The 3 things that quietly kill a contractor website",
+          "preheader": "Slow load times, generic copy, and no clear city focus.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "Three things show up again and again on home services websites that aren't producing leads: slow load times (53% of mobile visits are abandoned once a page passes 3 seconds), copy that could describe any business in any city, and no clear path to contact you.",
+            "Your free preview is a straightforward way to see where your current site stands against those three, without committing to anything."
+          ],
+          "cta": { "label": "Get my free preview", "href": "https://webconvertpro.com/preview/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nThree things show up again and again on home services websites that aren't producing leads: slow load times (53% of mobile visits are abandoned once a page passes 3 seconds), copy that could describe any business in any city, and no clear path to contact you.\n\nYour free preview is a straightforward way to see where your current site stands against those three, without committing to anything.\n\nGet my free preview: https://webconvertpro.com/preview/"
+        },
+        {
+          "key": "day4_benefits",
+          "subject": "What actually changes when a site is built right",
+          "preheader": "Written for your trade and your city, not a stock template.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "Every homepage we build names your trade and your service area directly in the copy, loads fast on a phone, and gives a visitor a clear way to reach you within a few seconds of landing.",
+            "It's a proven layout, applied to your business specifically — not a generic site with your logo dropped in."
+          ],
+          "cta": { "label": "See the Starter and Growth plans", "href": "https://webconvertpro.com/services/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nEvery homepage we build names your trade and your service area directly in the copy, loads fast on a phone, and gives a visitor a clear way to reach you within a few seconds of landing.\n\nIt's a proven layout, applied to your business specifically — not a generic site with your logo dropped in.\n\nSee the Starter and Growth plans: https://webconvertpro.com/services/"
+        },
+        {
+          "key": "day7_objections",
+          "subject": "\"What if I don't like it?\" — fair question",
+          "preheader": "You see the site before any money changes hands.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "The most common hesitation we hear is some version of \"what if I pay and don't like what I get.\" That's exactly why we build the homepage first and show it to you before any payment is involved.",
+            "If it's not right for you, you owe nothing and we won't chase you. If it is, Starter goes live the next business day after you approve it."
+          ],
+          "cta": { "label": "Start my free preview", "href": "https://webconvertpro.com/preview/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nThe most common hesitation we hear is some version of \"what if I pay and don't like what I get.\" That's exactly why we build the homepage first and show it to you before any payment is involved.\n\nIf it's not right for you, you owe nothing and we won't chase you. If it is, Starter goes live the next business day after you approve it.\n\nStart my free preview: https://webconvertpro.com/preview/"
+        },
+        {
+          "key": "day10_preview_invite",
+          "subject": "Last note on this — your free preview is still open",
+          "preheader": "No cost, no obligation, ready when you are.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "This is the last note in this series. If you'd like a working draft of your new homepage, free and with no obligation, the offer still stands.",
+            "If now isn't the time, that's fine — reply any time and we'll pick it back up."
+          ],
+          "cta": { "label": "Get my free preview", "href": "https://webconvertpro.com/preview/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nThis is the last note in this series. If you'd like a working draft of your new homepage, free and with no obligation, the offer still stands.\n\nIf now isn't the time, that's fine — reply any time and we'll pick it back up.\n\nGet my free preview: https://webconvertpro.com/preview/"
+        }
+      ]
+    },
+    "wf3_general_inquiry": {
+      "label": "General Inquiry",
+      "emails": [
+        {
+          "key": "confirm",
+          "subject": "Got your message — here's what happens next",
+          "preheader": "We'll reply personally within one business day.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "Thanks for reaching out to WebConvertPro. We read every message personally and will reply within one business day with specific next steps for what you asked about."
+          ],
+          "cta": { "label": "See our services", "href": "https://webconvertpro.com/services/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nThanks for reaching out to WebConvertPro. We read every message personally and will reply within one business day with specific next steps for what you asked about.\n\nSee our services: https://webconvertpro.com/services/"
+        },
+        {
+          "key": "day3_service_followup",
+          "subject": "A closer look at what we build",
+          "preheader": "Websites, local SEO and social content for home services businesses.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "In case it's useful while you decide: we build websites, manage Google Business Profiles and run social content, specifically for contractors, renovators, roofers, plumbers, electricians, HVAC, landscapers, painters and cleaners across the GTA.",
+            "If one of those is what you had in mind, the pages below go into more detail."
+          ],
+          "cta": { "label": "See web design", "href": "https://webconvertpro.com/web-design/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nIn case it's useful while you decide: we build websites, manage Google Business Profiles and run social content, specifically for contractors, renovators, roofers, plumbers, electricians, HVAC, landscapers, painters and cleaners across the GTA.\n\nIf one of those is what you had in mind, the pages below go into more detail.\n\nSee web design: https://webconvertpro.com/web-design/"
+        },
+        {
+          "key": "day7_consult",
+          "subject": "Want to talk it through?",
+          "preheader": "A short, no-pressure call.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "If it's easier to talk it through than go back and forth by email, we're glad to set up a short call — no cost, no obligation."
+          ],
+          "cta": { "label": "Book a time", "href": "https://webconvertpro.com/contact/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nIf it's easier to talk it through than go back and forth by email, we're glad to set up a short call — no cost, no obligation.\n\nBook a time: https://webconvertpro.com/contact/"
+        }
+      ]
+    },
+    "wf4_website_audit": {
+      "label": "Website Audit",
+      "emails": [
+        {
+          "key": "confirm",
+          "subject": "Your website audit request is confirmed",
+          "preheader": "We'll review your site and send results shortly.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "Thanks for requesting a free audit of your current website. We'll review it against the same basics we build every WebConvertPro site around — load speed, clarity, and whether it's written for your actual city — and send you the results shortly."
+          ],
+          "cta": { "label": "See what we check for", "href": "https://webconvertpro.com/free-website-audit/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nThanks for requesting a free audit of your current website. We'll review it against the same basics we build every WebConvertPro site around — load speed, clarity, and whether it's written for your actual city — and send you the results shortly.\n\nSee what we check for: https://webconvertpro.com/free-website-audit/"
+        },
+        {
+          "key": "day3_opportunities",
+          "subject": "What a website audit actually looks for",
+          "preheader": "The same three things, every time.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "A site that passes the load-speed test, names your trade and city clearly, and makes it obvious how to contact you is doing the fundamentals right. Most of the gaps we find come down to one of those three.",
+            "Your audit results will point out specifically which of these, if any, need attention on your current site."
+          ],
+          "cta": { "label": "See the free preview offer", "href": "https://webconvertpro.com/preview/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nA site that passes the load-speed test, names your trade and city clearly, and makes it obvious how to contact you is doing the fundamentals right. Most of the gaps we find come down to one of those three.\n\nYour audit results will point out specifically which of these, if any, need attention on your current site.\n\nSee the free preview offer: https://webconvertpro.com/preview/"
+        },
+        {
+          "key": "day7_next_steps",
+          "subject": "Where to go from your audit results",
+          "preheader": "Two paths, depending on what we found.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "If your audit turned up a few fixable issues, a Starter rebuild can often be live the next business day after you approve a free preview. If it turned up more involved gaps (missing local SEO, no consistent branding), Growth or Growth Partner covers that alongside the rebuild."
+          ],
+          "cta": { "label": "Compare Starter and Growth", "href": "https://webconvertpro.com/services/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nIf your audit turned up a few fixable issues, a Starter rebuild can often be live the next business day after you approve a free preview. If it turned up more involved gaps (missing local SEO, no consistent branding), Growth or Growth Partner covers that alongside the rebuild.\n\nCompare Starter and Growth: https://webconvertpro.com/services/"
+        },
+        {
+          "key": "day10_consult",
+          "subject": "Want to go over your audit together?",
+          "preheader": "A short call to walk through the findings.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "If you'd like us to walk through your audit results and what we'd recommend specifically for your site, we're glad to set up a short call."
+          ],
+          "cta": { "label": "Book a time", "href": "https://webconvertpro.com/contact/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nIf you'd like us to walk through your audit results and what we'd recommend specifically for your site, we're glad to set up a short call.\n\nBook a time: https://webconvertpro.com/contact/"
+        }
+      ]
+    },
+    "wf5_proposal_followup": {
+      "label": "Proposal Follow-up",
+      "emails": [
+        {
+          "key": "day2_followup",
+          "subject": "Following up on your proposal",
+          "preheader": "Any questions so far?",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "Wanted to check in on the proposal we sent over. Happy to answer anything that's come up, or adjust the scope if your priorities have shifted since we talked."
+          ],
+          "cta": { "label": "Reply with questions", "href": "mailto:levi@webconvertpro.com" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nWanted to check in on the proposal we sent over. Happy to answer anything that's come up, or adjust the scope if your priorities have shifted since we talked.\n\nReply with questions: levi@webconvertpro.com"
+        },
+        {
+          "key": "day5_questions",
+          "subject": "Common questions on a proposal like yours",
+          "preheader": "Timeline, payment and what's included.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "A few things that usually come up at this stage: Starter can go live the next business day once you approve the draft; Growth and Growth Partner builds typically take longer since there's more involved, and we'll have given you a specific timeline in your proposal; and payment only happens after you've seen and approved the work, not before.",
+            "If anything in your specific proposal is unclear, reply and we'll clarify."
+          ],
+          "cta": { "label": "See pricing details", "href": "https://webconvertpro.com/services/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nA few things that usually come up at this stage: Starter can go live the next business day once you approve the draft; Growth and Growth Partner builds typically take longer since there's more involved, and we'll have given you a specific timeline in your proposal; and payment only happens after you've seen and approved the work, not before.\n\nIf anything in your specific proposal is unclear, reply and we'll clarify.\n\nSee pricing details: https://webconvertpro.com/services/"
+        },
+        {
+          "key": "day10_value",
+          "subject": "What's actually included in your build",
+          "preheader": "A reminder of the scope in your proposal.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "Worth restating what your proposal covers: a site written specifically for your trade and city, built to load fast on mobile, with a clear path for visitors to reach you — not a template with your name swapped in.",
+            "If you'd like to revisit any part of the scope before deciding, we're glad to go through it again."
+          ],
+          "cta": { "label": "Reply to discuss scope", "href": "mailto:levi@webconvertpro.com" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nWorth restating what your proposal covers: a site written specifically for your trade and city, built to load fast on mobile, with a clear path for visitors to reach you — not a template with your name swapped in.\n\nIf you'd like to revisit any part of the scope before deciding, we're glad to go through it again.\n\nReply to discuss scope: levi@webconvertpro.com"
+        },
+        {
+          "key": "day14_final",
+          "subject": "Checking in one last time on your proposal",
+          "preheader": "No pressure — just want to know where things stand.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "Haven't heard back on the proposal, so just checking where things stand on your end. If timing isn't right now, that's completely fine — reply whenever it makes sense and we'll pick it back up."
+          ],
+          "cta": { "label": "Reply any time", "href": "mailto:levi@webconvertpro.com" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nHaven't heard back on the proposal, so just checking where things stand on your end. If timing isn't right now, that's completely fine — reply whenever it makes sense and we'll pick it back up.\n\nReply any time: levi@webconvertpro.com"
+        }
+      ]
+    },
+    "wf6_customer_onboarding": {
+      "label": "Customer Onboarding",
+      "emails": [
+        {
+          "key": "welcome",
+          "subject": "Welcome — here's how your build gets started",
+          "preheader": "What we need from you to get moving.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "Glad to have {{ contact.BUSINESS_NAME }} on board. Next step is gathering a few details from you — logo files, photos you want used, and any specific service details you want featured — so we can get your build moving."
+          ],
+          "cta": { "label": "Reply with your details", "href": "mailto:levi@webconvertpro.com" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nGlad to have {{ contact.BUSINESS_NAME }} on board. Next step is gathering a few details from you — logo files, photos you want used, and any specific service details you want featured — so we can get your build moving.\n\nReply with your details: levi@webconvertpro.com"
+        },
+        {
+          "key": "day1_info",
+          "subject": "A quick checklist for your build",
+          "preheader": "Logo, photos, service list, service area.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "If you haven't sent these yet, here's the short list that speeds things up: your logo file, a few real photos of your work if you have them, the services you want listed, and the specific towns or areas you serve.",
+            "If you don't have all of it handy, send what you have — we can work with what's available and follow up on the rest."
+          ],
+          "cta": { "label": "Reply with what you have", "href": "mailto:levi@webconvertpro.com" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nIf you haven't sent these yet, here's the short list that speeds things up: your logo file, a few real photos of your work if you have them, the services you want listed, and the specific towns or areas you serve.\n\nIf you don't have all of it handy, send what you have — we can work with what's available and follow up on the rest.\n\nReply with what you have: levi@webconvertpro.com"
+        },
+        {
+          "key": "day3_expectations",
+          "subject": "What to expect while we build",
+          "preheader": "Timeline and how we'll keep you posted.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "A quick note on what the build process looks like from here: we'll be in touch directly as your site comes together, and you'll get a working link to review before anything goes live.",
+            "If you have questions at any point, reply to this email rather than waiting — it goes straight to us."
+          ],
+          "cta": { "label": "Reply with a question", "href": "mailto:levi@webconvertpro.com" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nA quick note on what the build process looks like from here: we'll be in touch directly as your site comes together, and you'll get a working link to review before anything goes live.\n\nIf you have questions at any point, reply to this email rather than waiting — it goes straight to us.\n\nReply with a question: levi@webconvertpro.com"
+        },
+        {
+          "key": "day7_checkin",
+          "subject": "Checking in on your build",
+          "preheader": "Let us know if anything's changed on your end.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "Checking in partway through your build. If anything's changed since we started (a new service, a different service area, updated photos), reply and let us know before we get further along."
+          ],
+          "cta": { "label": "Reply with updates", "href": "mailto:levi@webconvertpro.com" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nChecking in partway through your build. If anything's changed since we started (a new service, a different service area, updated photos), reply and let us know before we get further along.\n\nReply with updates: levi@webconvertpro.com"
+        },
+        {
+          "key": "day14_status",
+          "subject": "An update on where your build stands",
+          "preheader": "We'll confirm your actual status directly.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "Wanted to touch base on where your build currently stands. We'll follow up separately, directly, with your specific status rather than a generic update here — reply if you'd like that sooner."
+          ],
+          "cta": { "label": "Reply for a status update", "href": "mailto:levi@webconvertpro.com" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nWanted to touch base on where your build currently stands. We'll follow up separately, directly, with your specific status rather than a generic update here — reply if you'd like that sooner.\n\nReply for a status update: levi@webconvertpro.com"
+        }
+      ]
+    },
+    "wf7_reviews_referrals": {
+      "label": "Reviews and Referrals",
+      "emails": [
+        {
+          "key": "completion_feedback",
+          "subject": "Your site is live — how did we do?",
+          "preheader": "A quick, honest check-in.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "Now that {{ contact.BUSINESS_NAME }}'s new site is live, we'd like to know how the process went for you, start to finish. Reply directly with any feedback, good or otherwise."
+          ],
+          "cta": { "label": "Reply with your feedback", "href": "mailto:levi@webconvertpro.com" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nNow that {{ contact.BUSINESS_NAME }}'s new site is live, we'd like to know how the process went for you, start to finish. Reply directly with any feedback, good or otherwise.\n\nReply with your feedback: levi@webconvertpro.com"
+        },
+        {
+          "key": "day14_review",
+          "subject": "A favour, if you have two minutes",
+          "preheader": "A Google review helps other local business owners find us.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "If you've been happy with your new site so far, a short Google review would genuinely help — it's one of the main ways other local business owners find us.",
+            "No pressure either way, and thanks for considering it."
+          ],
+          "cta": { "label": "Leave a Google review", "href": "https://webconvertpro.com/contact/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nIf you've been happy with your new site so far, a short Google review would genuinely help — it's one of the main ways other local business owners find us.\n\nNo pressure either way, and thanks for considering it.\n\nContact us: https://webconvertpro.com/contact/"
+        },
+        {
+          "key": "day30_referral",
+          "subject": "Know another business owner who needs this?",
+          "preheader": "We only take one business per trade, per city.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "We only build for one business per trade in each city we serve, so if you know another local business owner (a different trade, or a different area) who'd benefit from a free preview, feel free to pass this along."
+          ],
+          "cta": { "label": "Share our free preview offer", "href": "https://webconvertpro.com/preview/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nWe only build for one business per trade in each city we serve, so if you know another local business owner (a different trade, or a different area) who'd benefit from a free preview, feel free to pass this along.\n\nShare our free preview offer: https://webconvertpro.com/preview/"
+        }
+      ]
+    },
+    "wf8_lead_reactivation": {
+      "label": "Lead Reactivation",
+      "emails": [
+        {
+          "key": "day0_reintro",
+          "subject": "It's been a while — still interested in a new website?",
+          "preheader": "A quick reintroduction.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "It's been some time since we last connected about a new website for {{ contact.BUSINESS_NAME }}. Wanted to check whether that's still something you're thinking about."
+          ],
+          "cta": { "label": "See the free preview offer", "href": "https://webconvertpro.com/preview/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nIt's been some time since we last connected about a new website for {{ contact.BUSINESS_NAME }}. Wanted to check whether that's still something you're thinking about.\n\nSee the free preview offer: https://webconvertpro.com/preview/"
+        },
+        {
+          "key": "day7_opportunity",
+          "subject": "A quick way to check where your site stands",
+          "preheader": "Our free audit covers the basics in minutes.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "If a full rebuild isn't the priority right now, a free audit of your current site is a lower-commitment way to see where things stand — load speed, clarity, and whether it's written for your city."
+          ],
+          "cta": { "label": "Get a free website audit", "href": "https://webconvertpro.com/free-website-audit/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nIf a full rebuild isn't the priority right now, a free audit of your current site is a lower-commitment way to see where things stand — load speed, clarity, and whether it's written for your city.\n\nGet a free website audit: https://webconvertpro.com/free-website-audit/"
+        },
+        {
+          "key": "day14_preview_invite",
+          "subject": "The offer's still the same: see it before you pay",
+          "preheader": "Last note in this series.",
+          "bodyHtml": [
+            "Hi {{ contact.FIRSTNAME }},",
+            "Last note from us on this. If you'd like a free working draft of a new homepage for {{ contact.BUSINESS_NAME }}, built before you pay anything, the offer still stands whenever you're ready."
+          ],
+          "cta": { "label": "Build my free preview", "href": "https://webconvertpro.com/preview/" },
+          "text": "Hi {{ contact.FIRSTNAME }},\n\nLast note from us on this. If you'd like a free working draft of a new homepage for {{ contact.BUSINESS_NAME }}, built before you pay anything, the offer still stands whenever you're ready.\n\nBuild my free preview: https://webconvertpro.com/preview/"
+        }
+      ]
+    }
+  }
+}

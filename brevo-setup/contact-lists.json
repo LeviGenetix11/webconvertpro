@@ -1,0 +1,29 @@
+{
+  "_comment": "folder is created first (if it doesn't exist) and every list below is created inside it. 'marketing' controls whether submit-lead.js's list-add step is gated behind marketing_consent=true (see field-mapping.json) — membership in a non-marketing list must never imply marketing permission.",
+  "folderName": "WebConvertPro",
+  "lists": [
+    { "name": "All Website Leads", "marketing": false },
+    { "name": "VSL Campaign Leads", "marketing": false },
+    { "name": "Free Website Preview Leads", "marketing": false },
+    { "name": "Website Audit Leads", "marketing": false },
+    { "name": "Consultation Leads", "marketing": false },
+    { "name": "Website Design Leads", "marketing": false },
+    { "name": "Local SEO Leads", "marketing": false },
+    { "name": "Branding Leads", "marketing": false },
+    { "name": "Digital Marketing Leads", "marketing": false },
+    { "name": "Newsletter Subscribers", "marketing": true },
+    { "name": "Qualified Leads", "marketing": false },
+    { "name": "Active Opportunities", "marketing": false },
+    { "name": "Proposal Sent", "marketing": false },
+    { "name": "Existing Customers", "marketing": false },
+    { "name": "Past Customers", "marketing": false },
+    { "name": "Inactive Leads", "marketing": false },
+    { "name": "Marketing Opt-In Contacts", "marketing": true },
+    { "name": "Free Website Preview Leads (Opted In)", "marketing": true, "_automationTrigger": "wf1_free_preview" },
+    { "name": "VSL Campaign Leads (Opted In)", "marketing": true, "_automationTrigger": "wf2_vsl_nurture" },
+    { "name": "Website Design Leads (Opted In)", "marketing": true, "_automationTrigger": "wf3_general_inquiry" },
+    { "name": "Website Audit Leads (Opted In)", "marketing": true, "_automationTrigger": "wf4_website_audit" },
+    { "name": "Past Customers (Opted In)", "marketing": true, "_automationTrigger": "wf7_reviews_referrals" },
+    { "name": "Inactive Leads (Opted In)", "marketing": true, "_automationTrigger": "wf8_lead_reactivation" }
+  ]
+}

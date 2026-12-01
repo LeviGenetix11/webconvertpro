@@ -1,0 +1,121 @@
+{
+  "mode": "apply",
+  "startedAt": "2026-12-01T20:48:56.879Z",
+  "attributes": [],
+  "lists": [
+    {
+      "name": "All Website Leads",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "VSL Campaign Leads",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "Free Website Preview Leads",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "Website Audit Leads",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "Consultation Leads",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "Website Design Leads",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "Local SEO Leads",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "Branding Leads",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "Digital Marketing Leads",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "Newsletter Subscribers",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "Qualified Leads",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "Active Opportunities",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "Proposal Sent",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "Existing Customers",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "Past Customers",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "Inactive Leads",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "Marketing Opt-In Contacts",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "Free Website Preview Leads (Opted In)",
+      "action": "created"
+    },
+    {
+      "name": "VSL Campaign Leads (Opted In)",
+      "action": "created"
+    },
+    {
+      "name": "Website Design Leads (Opted In)",
+      "action": "created"
+    },
+    {
+      "name": "Website Audit Leads (Opted In)",
+      "action": "created"
+    },
+    {
+      "name": "Past Customers (Opted In)",
+      "action": "created"
+    },
+    {
+      "name": "Inactive Leads (Opted In)",
+      "action": "created"
+    }
+  ],
+  "pipeline": [],
+  "templates": [],
+  "workflows": [],
+  "errors": [],
+  "finishedAt": "2026-12-01T20:48:58.955Z"
+}
