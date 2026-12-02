@@ -46,5 +46,8 @@
         { "key": "Cache-Control", "value": "no-store" }
       ]
     }
+  ],
+  "crons": [
+    { "path": "/api/check-bookings", "schedule": "0 12 * * *" }
   ]
 }

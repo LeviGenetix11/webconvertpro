@@ -88,6 +88,16 @@ async function main() {
     console.log("  ✗ api/submit-lead.js unit checks failed:\n" + apiTest.stdout + apiTest.stderr);
   }
 
+  console.log("\napi/check-bookings.js (no browser, no dev server — direct handler invocation)");
+  const bookingsTest = spawnSync(process.execPath, ["scripts/tests/api-check-bookings.test.mjs"], { encoding: "utf8" });
+  const bookingsTestOk = bookingsTest.status === 0;
+  results.push({ name: "api/check-bookings.js unit checks", pass: bookingsTestOk, error: bookingsTestOk ? undefined : `exit ${bookingsTest.status}\nSTDOUT:\n${bookingsTest.stdout}\nSTDERR:\n${bookingsTest.stderr}` });
+  if (bookingsTestOk) {
+    (bookingsTest.stdout.match(/^\s*✓.*$/gm) || []).forEach((line) => console.log(line));
+  } else {
+    console.log("  ✗ api/check-bookings.js unit checks failed:\n" + bookingsTest.stdout + bookingsTest.stderr);
+  }
+
   const browser = await chromium.launch();
 
   console.log("\nNavigation & dropdowns");

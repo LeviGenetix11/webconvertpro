@@ -16,12 +16,12 @@ in this directory with full detail; this page is the summary.
 | 5 — Brevo CRM completion | 🟡 | Attributes/lists done; qualified-lead deal creation live; pipeline stages still default names (API can't rename them — confirmed, manual only). See [brevo-crm.md](brevo-crm.md). |
 | 6 — Email automation workflows | ⛔ | 33 templates done (with verified unsubscribe tag + branded footer); 8 workflows blocked by a persistent `503` on Brevo's own brand-new workflow-creation endpoint (6+ retries across two sessions). See [email-automation.md](email-automation.md). |
 | 7 — Compliance & testing | 🟡 | Unsubscribe tag verified live; all template links verified live; consent-gating logic unit-tested. Full send/mobile-render testing blocked until workflows can be created. See [email-automation.md](email-automation.md). |
-| 8 — Google Calendar / booking | ⏸️ | No Google Calendar connector exists in this session. Waiting on you to connect one. |
+| 8 — Google Calendar / booking | ✅ | Real OAuth integration built, verified live with an actual test booking: auto-detects Appointment Schedule bookings, creates/updates the Brevo contact, marks consultation status. Runs daily via Vercel Cron. See [google-calendar.md](google-calendar.md). |
 | 9 — VSL campaign | 🟡 | Page/offer/CTA/FAQ structure live; **no actual video asset has ever been produced** — this needs real video/voiceover work outside what I can generate. See [vsl-campaign.md](vsl-campaign.md). |
 | 10 — Analytics & tracking | ⛔ | Code is ready (GA4/Meta/TikTok/Google Ads all wired, no-op until configured); all tracking IDs are genuinely empty — needs your real account IDs. See [analytics.md](analytics.md). |
 | 11 — Notion HQ | ⏸️ | No Notion connector exists in this session. Waiting on you to connect one. |
-| 12 — Google Drive | ⏸️ | No Google Drive connector exists in this session. Waiting on you to connect one. |
-| 13 — Make.com automations | ⛔ | No Make.com API credential configured in this session (only the webhook URL, used as a rollback path, not full scenario-management access). Draft blueprint JSON possible once prioritized. |
+| 12 — Google Drive | ⏸️ | The Google OAuth client/token from Phase 8 already has reusable infrastructure in place, but the Drive API scope wasn't requested and no Drive-specific work has started. Lower lift than Phase 8 was, now that the OAuth groundwork exists. |
+| 13 — Make.com automations | 🟡 | API token connected and verified (account "Levi WCP", team found). Audited directly: **0 scenarios exist**; 2 orphaned, unused resources found from an earlier design (a mailhook and an HTTP webhook, left alone per your choice). Nothing built yet — every listed use case (appointment automation, Drive folders, Notion projects, social publishing) depends on a connector from #11/#12/#14 that doesn't exist yet. |
 | 14 — Social media scheduler | ⏸️ | No social-platform API connectors exist in this session; also depends on the Notion HQ in #11. |
 | 15 — Cost optimization | ✅ | See [monthly-costs.md](monthly-costs.md) — effectively $0/month at current usage on every service in play. |
 | 16 — End-to-end testing | 🟡 | The reachable segment (form → Brevo contact/list/deal) tested live twice (local + Vercel preview + production) with disposable test contacts. Steps 10–17 of the full customer journey depend on #8/#11/#12, not yet reachable. |
@@ -35,7 +35,7 @@ in this directory with full detail; this page is the summary.
 | Capture leads | ✅ Yes — live in production, verified end-to-end |
 | Deliver confirmation emails | ⛔ No — templates exist but can't send until the automation workflow blocker clears (Brevo-side `503`) or you send manually |
 | Nurture consenting prospects | ⛔ No — same blocker |
-| Book consultations | 📋 Manual only — `site.calendarUrl` already links to your real Google Calendar booking page; no CRM-side automation around it yet |
+| Book consultations | ✅ Yes — real Google Calendar booking page, and bookings now auto-update the Brevo contact (verified with a real test booking) |
 | Manage sales opportunities | 🟡 Partial — deals now auto-create for qualified leads; pipeline stages still show Brevo's default names until renamed manually |
 | Deliver website previews | 📋 Manual — same as always, this was never meant to be automated |
 | Onboard customers | ⏸️ Not started — depends on Notion/Drive (#11/#12) |
