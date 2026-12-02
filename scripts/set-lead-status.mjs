@@ -29,6 +29,15 @@ export const STATUS_FIELDS = {
   customer: { attribute: "CUSTOMER_STATUS", values: ["prospect", "active_customer", "past_customer"] },
   consultation: { attribute: "CONSULTATION_STATUS", values: ["not_booked", "booked", "completed"] },
 };
+// Workflow exit conditions are "contact added to list" (Brevo's API only supports trigger-type
+// exits), so these values also add the contact to the list that exits it from the nurture
+// sequences. List ids mirror brevo-setup/list-ids.json. Adding to a list never enrolls anyone in a
+// workflow except Existing Customers -> Customer Onboarding, which is the intended next step.
+export const STATUS_LISTS = {
+  "CONSULTATION_STATUS:booked": { id: 10, name: "Consultation Leads" },
+  "CUSTOMER_STATUS:active_customer": { id: 19, name: "Existing Customers" },
+  "CUSTOMER_STATUS:past_customer": { id: 20, name: "Past Customers" },
+};
 
 async function main() {
   const [email, field, value] = process.argv.slice(2);
@@ -53,6 +62,14 @@ async function main() {
   const putRes = await fetch(url, { method: "PUT", headers, body: JSON.stringify({ attributes: { [spec.attribute]: value } }) });
   if (!putRes.ok) { console.error(`Brevo rejected the update (HTTP ${putRes.status}): ${await putRes.text()}`); process.exit(1); }
   console.log(`${spec.attribute}: ${attrs[spec.attribute] || "(empty)"} -> ${value}`);
+  const list = STATUS_LISTS[`${spec.attribute}:${value}`];
+  if (list) {
+    const addRes = await fetch(`https://api.brevo.com/v3/contacts/lists/${list.id}/contacts/add`, { method: "POST", headers, body: JSON.stringify({ emails: [email.trim().toLowerCase()] }) });
+    const addBody = await addRes.text();
+    if (addRes.ok) console.log(`Added to list "${list.name}" (exits the matching nurture workflows).`);
+    else if (/already/i.test(addBody)) console.log(`Already in list "${list.name}".`);
+    else { console.error(`Status saved, but adding to list "${list.name}" failed (HTTP ${addRes.status}): ${addBody}`); process.exit(1); }
+  }
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();

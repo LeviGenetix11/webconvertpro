@@ -71,6 +71,8 @@ if (!APPLY) { console.log("\nDry run — nothing changed. Re-run with --apply.")
 
 const result = await api("PUT", `/automation/workflows/${WORKFLOW_ID}`, {
   version, name: def.name, triggers: def.triggers.map((t) => ({ type: t.type, lists: t.lists })), steps, reentry: def.triggers[0].reentry,
+  // Exit when booked (booking sync adds to Consultation Leads) or won (Existing Customers).
+  exit_conditions: [{ type: "added_to_lists", lists: [{ id: 10, name: "Consultation Leads" }, { id: 19, name: "Existing Customers" }] }],
 });
 const after = await api("GET", `/automation/workflows/${WORKFLOW_ID}`);
 const afterDef = after.definition || after;
