@@ -98,6 +98,16 @@ async function main() {
     console.log("  ✗ api/check-bookings.js unit checks failed:\n" + bookingsTest.stdout + bookingsTest.stderr);
   }
 
+  console.log("\napi/calendar-webhook.js + push channel (no browser, no dev server — direct handler invocation)");
+  const webhookTest = spawnSync(process.execPath, ["scripts/tests/api-calendar-webhook.test.mjs"], { encoding: "utf8" });
+  const webhookTestOk = webhookTest.status === 0;
+  results.push({ name: "api/calendar-webhook.js unit checks", pass: webhookTestOk, error: webhookTestOk ? undefined : `exit ${webhookTest.status}\nSTDOUT:\n${webhookTest.stdout}\nSTDERR:\n${webhookTest.stderr}` });
+  if (webhookTestOk) {
+    (webhookTest.stdout.match(/^\s*✓.*$/gm) || []).forEach((line) => console.log(line));
+  } else {
+    console.log("  ✗ api/calendar-webhook.js unit checks failed:\n" + webhookTest.stdout + webhookTest.stderr);
+  }
+
   const browser = await chromium.launch();
 
   console.log("\nNavigation & dropdowns");
