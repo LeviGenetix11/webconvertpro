@@ -104,9 +104,20 @@ async function main() {
   await record("desktop: Resources dropdown shows all 7 links on hover", async () => {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
-    await page.locator("a", { hasText: "Resources" }).first().hover();
-    const count = await page.locator(".nav-item.has-dropdown .dropdown a").count();
+    const resourcesItem = page.locator(".nav-item.has-dropdown", { has: page.locator("a", { hasText: "Resources" }) });
+    await resourcesItem.locator("a").first().hover();
+    const count = await resourcesItem.locator(".dropdown a").count();
     assert(count === 7, `expected 7 dropdown links, got ${count}`);
+    await page.close();
+  });
+
+  await record("desktop: Services dropdown shows all 5 links on hover", async () => {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    const servicesItem = page.locator(".nav-item.has-dropdown", { has: page.locator("a", { hasText: "Services" }) }).first();
+    await servicesItem.locator("a").first().hover();
+    const count = await servicesItem.locator(".dropdown a").count();
+    assert(count === 5, `expected 5 dropdown links, got ${count}`);
     await page.close();
   });
 

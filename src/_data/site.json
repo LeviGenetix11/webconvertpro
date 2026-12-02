@@ -18,9 +18,13 @@
   "googleAdsConversionLabel": "",
   "formspreeId": "maeokvjq",
   "nav": [
-    { "href": "/services/", "label": "Services" },
-    { "href": "/branding/", "label": "Branding" },
-    { "href": "/locations/", "label": "Service Areas" },
+    { "href": "/services/", "label": "Services", "children": [
+      { "href": "/services/", "label": "All services" },
+      { "href": "/web-design/", "label": "Web design" },
+      { "href": "/google-business-profile/", "label": "Local SEO & Google Business Profile" },
+      { "href": "/branding/", "label": "Branding" },
+      { "href": "/locations/", "label": "Service areas" }
+    ] },
     { "href": "/blog/", "label": "Blog" },
     { "href": "/#portfolio", "label": "Portfolio" },
     { "href": "/resources/", "label": "Resources", "children": [
@@ -32,7 +36,6 @@
       { "href": "/digital-growth-assessment/", "label": "Digital growth assessment" },
       { "href": "/tools/", "label": "Free business tools" }
     ] },
-    { "href": "/#pricing", "label": "Pricing" },
-    { "href": "/about/", "label": "About" }
+    { "href": "/#pricing", "label": "Pricing" }
   ]
 }
