@@ -26,8 +26,15 @@
   },
   "notMappedToAnyAttribute": ["submission_id", "message", "referrer", "first_touch_source", "site"],
   "_note_pipeline_lists": "Consultation Leads, Qualified Leads, Active Opportunities, Proposal Sent, Existing Customers, Past Customers and Inactive Leads are stage-driven, not form-driven — no form submission maps directly to them. They're populated manually (or by a future automation) as a deal/contact progresses through pipeline-config.json's stages, not by api/submit-lead.js.",
+  "_note_form_type_normalization": "2026-12-02: forms send their hidden source/offer value (never a form_type field). api/submit-lead.js normalizes it (lowercase, hyphens/spaces -> underscores) before these lookups, e.g. website-audit -> website_audit. Every preview-offer form (hero, contact, home, services, starter, custom, locations, web_design_<city>) routes to the Free Website Preview lists via isPreviewPageForm() in the code, not via this table.",
   "formTypeToList": {
     "hero": "Free Website Preview Leads",
+    "contact": "Free Website Preview Leads",
+    "home|services|starter|custom|locations|web_design_<city>": "Free Website Preview Leads",
+    "digital_growth_assessment": "Digital Marketing Leads",
+    "gbp": "Local SEO Leads",
+    "social": "Digital Marketing Leads",
+    "branding": "Branding Leads",
     "preview": "VSL Campaign Leads",
     "website_audit": "Website Audit Leads",
     "local_seo_audit": "Local SEO Leads",
@@ -38,19 +45,18 @@
     "growth_playbook": "Digital Marketing Leads",
     "calculator": "Website Design Leads",
     "missed_call_calculator": "Website Design Leads",
-    "contact": "Website Design Leads",
-    "site-plan": "Website Design Leads"
+    "site_plan": "Website Design Leads"
   },
   "alwaysAddTo": ["All Website Leads"],
   "marketingListsRequireConsent": ["Newsletter Subscribers", "Marketing Opt-In Contacts"],
   "_note_opted_in_lists": "formTypeToOptedInList is DISTINCT from formTypeToList: these lists only ever get a contact added when marketing_consent=true, because each one is a workflow trigger (automation-config.json) and Brevo's added_to_lists trigger has no built-in consent check — gating has to happen at write time, not at the trigger. A non-consenting lead still lands in formTypeToList's plain CRM segment, just never in the matching (Opted In) list, so it never enters that workflow.",
   "formTypeToOptedInList": {
     "hero": "Free Website Preview Leads (Opted In)",
+    "contact|home|services|starter|custom|locations|web_design_<city>": "Free Website Preview Leads (Opted In)",
     "preview": "VSL Campaign Leads (Opted In)",
     "website_audit": "Website Audit Leads (Opted In)",
     "calculator": "Website Design Leads (Opted In)",
     "missed_call_calculator": "Website Design Leads (Opted In)",
-    "contact": "Website Design Leads (Opted In)",
-    "site-plan": "Website Design Leads (Opted In)"
+    "site_plan": "Website Design Leads (Opted In)"
   }
 }

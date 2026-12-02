@@ -10,11 +10,11 @@ in this directory with full detail; this page is the summary.
 | Phase | Status | Summary |
 |---|---|---|
 | 1 — Infrastructure audit | ✅ | See [infrastructure.md](infrastructure.md). Connector readiness for the Make.com automation program (Notion, Google Drive/Sheets/Search Console/Analytics/GBP/Places, PageSpeed, social platforms, OpenAI/Claude) audited 2026-12-02 — see [connector-readiness.md](connector-readiness.md). |
-| 2 — DNS & domain authentication | 📋 | Records obtained and verified safe to apply; **not yet applied** — needs your action in Namecheap. See [dns-configuration.md](dns-configuration.md). |
+| 2 — DNS & domain authentication | ✅ | SPF (Private Email + Brevo), Brevo code, 2× DKIM and DMARC applied 2026-12-02; Brevo reports `verified` + `authenticated`. See [dns-configuration.md](dns-configuration.md). |
 | 3 — Namecheap Private Email + Brevo Conversations | ⛔📋 | No API exists for either integration point (confirmed live). Manual setup only. See [email-and-conversations.md](email-and-conversations.md). |
 | 4 — Email signatures | ✅ | 4 versions + branded template footer, live on all 33 templates. See `../../email-signatures/`. |
 | 5 — Brevo CRM completion | 🟡 | Attributes/lists done; qualified-lead deal creation live; pipeline stages still default names (API can't rename them — confirmed, manual only). See [brevo-crm.md](brevo-crm.md). |
-| 6 — Email automation workflows | ⛔ | 33 templates done (with verified unsubscribe tag + branded footer); 8 workflows blocked by a persistent `503` on Brevo's own brand-new workflow-creation endpoint (retried again 2026-12-02, still `503` — 7+ retries across three sessions now). See [email-automation.md](email-automation.md). |
+| 6 — Email automation workflows | 🟡 | All 8 exist and verified against config (#1 active, hand-built; #2–#8 inactive drafts). Transactional preview confirmation (template 70) built and live-tested on a Vercel preview; production go-live awaits approval. Remaining: exit conditions, activation. See [../../BREVO-MANUAL-ACTIONS.md](../../BREVO-MANUAL-ACTIONS.md) and [brevo-verification-2026-12-02.md](brevo-verification-2026-12-02.md). |
 | 7 — Compliance & testing | 🟡 | Unsubscribe tag verified live; all template links verified live; consent-gating logic unit-tested. Full send/mobile-render testing blocked until workflows can be created. See [email-automation.md](email-automation.md). |
 | 8 — Google Calendar / booking | ✅ | Real OAuth integration built, verified live with an actual test booking: auto-detects Appointment Schedule bookings, creates/updates the Brevo contact, marks consultation status. Runs daily via Vercel Cron. See [google-calendar.md](google-calendar.md). |
 | 9 — VSL campaign | 🟡 | Page/offer/CTA/FAQ structure live; **no actual video asset has ever been produced** — this needs real video/voiceover work outside what I can generate. See [vsl-campaign.md](vsl-campaign.md). |
@@ -33,8 +33,8 @@ in this directory with full detail; this page is the summary.
 | Capability | Ready? |
 |---|---|
 | Capture leads | ✅ Yes — live in production, verified end-to-end |
-| Deliver confirmation emails | ⛔ No — templates exist but can't send until the automation workflow blocker clears (Brevo-side `503`) or you send manually |
-| Nurture consenting prospects | ⛔ No — same blocker |
+| Deliver confirmation emails | 🟡 Opted-in preview leads: yes (workflow #1). All preview leads incl. non-consenting: built and verified on preview, awaiting production approval |
+| Nurture consenting prospects | 🟡 Free Website Preview: live. Other 7 workflows built, inactive until you add exit conditions and activate |
 | Book consultations | ✅ Yes — real Google Calendar booking page, and bookings now auto-update the Brevo contact (verified with a real test booking) |
 | Manage sales opportunities | 🟡 Partial — deals now auto-create for qualified leads; pipeline stages still show Brevo's default names until renamed manually |
 | Deliver website previews | 📋 Manual — same as always, this was never meant to be automated |
@@ -49,8 +49,8 @@ real assets only you can supply (video, tracking IDs), or waiting on connector a
 Google, Make, social) this session doesn't have yet.
 
 ## Critical path items (not optional improvements)
-1. Retry `node brevo-setup/setup.mjs --apply --only=workflows` periodically until Brevo's `503` clears — nothing else in email automation can proceed until it does.
-2. Apply the DNS records in [dns-configuration.md](dns-configuration.md) — email deliverability for the 33 templates is currently unauthenticated.
+1. ~~Retry the workflow API~~: ✅ recovered 2026-12-02, all 8 workflows exist. Do **not** re-run `setup.mjs --only=workflows`, because it would duplicate the hand-built Free Preview workflow (different name).
+2. ~~Apply the DNS records in [dns-configuration.md](dns-configuration.md)~~ — ✅ done 2026-12-02, Brevo domain authenticated.
 3. Rename pipeline stages manually (5 minutes in Brevo's UI) — see [brevo-crm.md](brevo-crm.md).
 4. Decide on real tracking IDs (GA4/Meta/TikTok/Google Ads) — everything downstream of Phase 10 needs this.
 

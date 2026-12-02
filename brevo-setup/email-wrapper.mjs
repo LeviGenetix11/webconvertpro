@@ -12,7 +12,7 @@
 export const SENDER = { name: "Web Convert Pro", email: "levi@webconvertpro.com" };
 export const BUSINESS_ADDRESS = "16 Bellotti Crescent, Ajax, ON L1Z 0M2, Canada";
 export const SITE_URL = "https://webconvertpro.com";
-export const LOGO_URL = "https://webconvertpro.com/assets/img/logo.png";
+export const LOGO_URL = "https://webconvertpro.com/assets/img/logo.png?v=2";
 export const UNSUBSCRIBE_PLACEHOLDER = "{{ unsubscribe }}";
 // Verified directly by the account owner 2026-12-02 — LinkedIn/YouTube omitted, no verified profile.
 export const SOCIAL = {
@@ -54,6 +54,15 @@ Questions? Reply to this email or write to <a href="mailto:${SENDER.email}" styl
 </table>
 </body>
 </html>`;
+}
+
+// Transactional envelope (service messages sent by api/submit-lead.js regardless of marketing
+// consent): same branding and sender identification, but no social links and no unsubscribe link,
+// so it carries nothing promotional.
+export function wrapTransactionalHtml(bodyHtml, { preheader = "" } = {}) {
+  return wrapHtml(bodyHtml, { preheader })
+    .replace(/<a href="https:\/\/www\.facebook\.com[\s\S]*?TikTok<\/a><br>\n/, "")
+    .replace(/<a href="\{\{ unsubscribe \}\}"[^\n]*\n/, "");
 }
 
 export function ctaButton(label, href) {

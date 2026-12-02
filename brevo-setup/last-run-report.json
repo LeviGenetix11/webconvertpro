@@ -1,61 +1,317 @@
 {
   "mode": "apply",
-  "startedAt": "2026-12-02T07:03:56.556Z",
-  "attributes": [],
-  "lists": [],
-  "pipeline": [],
-  "templates": [],
-  "workflows": [
+  "startedAt": "2026-12-02T20:55:08.831Z",
+  "attributes": [
     {
-      "name": "Free Website Preview Nurture",
-      "action": "error",
-      "error": "POST /automation/workflows -> HTTP 503: Service unavailable"
+      "name": "PHONE",
+      "action": "skipped",
+      "reason": "already exists"
     },
     {
-      "name": "VSL Lead Nurturing",
-      "action": "error",
-      "error": "POST /automation/workflows -> HTTP 503: Service unavailable"
+      "name": "BUSINESS_NAME",
+      "action": "skipped",
+      "reason": "already exists"
     },
     {
-      "name": "General Inquiry Follow-up",
-      "action": "error",
-      "error": "POST /automation/workflows -> HTTP 503: Service unavailable"
+      "name": "INDUSTRY",
+      "action": "skipped",
+      "reason": "already exists"
     },
     {
-      "name": "Website Audit Follow-up",
-      "action": "error",
-      "error": "POST /automation/workflows -> HTTP 503: Service unavailable"
+      "name": "WEBSITE_URL",
+      "action": "skipped",
+      "reason": "already exists"
     },
     {
-      "name": "Proposal Follow-up",
-      "action": "error",
-      "error": "POST /automation/workflows -> HTTP 503: Service unavailable"
+      "name": "BUSINESS_LOCATION",
+      "action": "skipped",
+      "reason": "already exists"
     },
     {
-      "name": "Customer Onboarding",
-      "action": "error",
-      "error": "POST /automation/workflows -> HTTP 503: Service unavailable"
+      "name": "SERVICES_REQUESTED",
+      "action": "skipped",
+      "reason": "already exists"
     },
     {
-      "name": "Reviews and Referrals",
-      "action": "error",
-      "error": "POST /automation/workflows -> HTTP 503: Service unavailable"
+      "name": "PROJECT_BUDGET",
+      "action": "skipped",
+      "reason": "already exists"
     },
     {
-      "name": "Lead Reactivation",
-      "action": "error",
-      "error": "POST /automation/workflows -> HTTP 503: Service unavailable"
+      "name": "PROJECT_DESCRIPTION",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "LEAD_SOURCE",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "LEAD_STATUS",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "FORM_TYPE",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "LANDING_PAGE",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "SUBMISSION_DATE",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "MARKETING_CONSENT",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "CONSENT_TIMESTAMP",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "CONSENT_WORDING_VERSION",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "UTM_SOURCE",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "UTM_MEDIUM",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "UTM_CAMPAIGN",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "UTM_CONTENT",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "UTM_TERM",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "LAST_CONTACT_DATE",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "CUSTOMER_STATUS",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "PREVIEW_STATUS",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "PREVIEW_CONFIRMATION_SENT",
+      "action": "created"
+    },
+    {
+      "name": "CONSULTATION_STATUS",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "DEAL_ID",
+      "action": "skipped",
+      "reason": "already exists"
     }
   ],
-  "errors": [
-    "workflow Free Website Preview Nurture: POST /automation/workflows -> HTTP 503: Service unavailable",
-    "workflow VSL Lead Nurturing: POST /automation/workflows -> HTTP 503: Service unavailable",
-    "workflow General Inquiry Follow-up: POST /automation/workflows -> HTTP 503: Service unavailable",
-    "workflow Website Audit Follow-up: POST /automation/workflows -> HTTP 503: Service unavailable",
-    "workflow Proposal Follow-up: POST /automation/workflows -> HTTP 503: Service unavailable",
-    "workflow Customer Onboarding: POST /automation/workflows -> HTTP 503: Service unavailable",
-    "workflow Reviews and Referrals: POST /automation/workflows -> HTTP 503: Service unavailable",
-    "workflow Lead Reactivation: POST /automation/workflows -> HTTP 503: Service unavailable"
+  "lists": [],
+  "pipeline": [],
+  "templates": [
+    {
+      "name": "txn.preview_confirm",
+      "action": "created",
+      "id": 70
+    },
+    {
+      "name": "wf1_free_preview.confirm",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf1_free_preview.day1_followup",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf1_free_preview.day3_demo",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf1_free_preview.day5_seo",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf1_free_preview.day7_consult",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf1_free_preview.day14_final",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf2_vsl_nurture.day0_intro",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf2_vsl_nurture.day2_problems",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf2_vsl_nurture.day4_benefits",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf2_vsl_nurture.day7_objections",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf2_vsl_nurture.day10_preview_invite",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf3_general_inquiry.confirm",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf3_general_inquiry.day3_service_followup",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf3_general_inquiry.day7_consult",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf4_website_audit.confirm",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf4_website_audit.day3_opportunities",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf4_website_audit.day7_next_steps",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf4_website_audit.day10_consult",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf5_proposal_followup.day2_followup",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf5_proposal_followup.day5_questions",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf5_proposal_followup.day10_value",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf5_proposal_followup.day14_final",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf6_customer_onboarding.welcome",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf6_customer_onboarding.day1_info",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf6_customer_onboarding.day3_expectations",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf6_customer_onboarding.day7_checkin",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf6_customer_onboarding.day14_status",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf7_reviews_referrals.completion_feedback",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf7_reviews_referrals.day14_review",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf7_reviews_referrals.day30_referral",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf8_lead_reactivation.day0_reintro",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf8_lead_reactivation.day7_opportunity",
+      "action": "skipped",
+      "reason": "already exists"
+    },
+    {
+      "name": "wf8_lead_reactivation.day14_preview_invite",
+      "action": "skipped",
+      "reason": "already exists"
+    }
   ],
-  "finishedAt": "2026-12-02T07:04:25.527Z"
+  "workflows": [],
+  "errors": [],
+  "finishedAt": "2026-12-02T20:55:10.355Z"
 }

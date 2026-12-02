@@ -23,14 +23,16 @@ safe to replace.
 
 | Type | Host | Value | TTL |
 |---|---|---|---|
-| TXT | `@` | `v=spf1 include:spf.brevo.com ~all` | Automatic (or 3600) |
+| TXT | `@` | `v=spf1 include:spf.privateemail.com include:spf.brevo.com ~all` | Automatic (or 3600) |
 | TXT | `@` | `brevo-code:45669f51ccc73e118fba73f1cde584a5` | Automatic |
 | CNAME | `brevo1._domainkey` | `b1.webconvertpro-com.dkim.brevo.com` | Automatic |
 | CNAME | `brevo2._domainkey` | `b2.webconvertpro-com.dkim.brevo.com` | Automatic |
 | TXT | `_dmarc` | `v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com` | Automatic |
 
 **The first TXT row REPLACES the existing `@` SPF record** (only one SPF record is valid per
-domain — don't add a second one). The `brevo-code` TXT is a separate, additional `@` TXT record
+domain — don't add a second one). It must include **both** `spf.privateemail.com` (the live mailbox
+provider — corrected 2026-12-02; an earlier version of this table omitted it, which would have made
+everyday mailbox email fail SPF) and `spf.brevo.com`. The `brevo-code` TXT is a separate, additional `@` TXT record
 (multiple non-SPF TXT records at the same host are fine). No `_dmarc` record exists yet, so that
 one is a clean addition.
 
@@ -44,5 +46,14 @@ one is a clean addition.
    `"authenticated": true, "verified": true`.
 
 ## Status
-Not yet applied, as of 2026-12-02 — waiting on you to make the change in Namecheap (no API access
-exists to do this directly). Verification step 5 above will be re-run once you confirm it's done.
+✅ **Applied and verified 2026-12-02.** All five records confirmed live on Namecheap's authoritative
+nameserver and on Google (8.8.8.8) and Cloudflare (1.1.1.1) public resolvers. Brevo authentication
+triggered via `PUT /v3/senders/domains/webconvertpro.com/authenticate`; `GET` now returns
+`"verified": true, "authenticated": true` with all four Brevo records (`dkim1`, `dkim2`,
+`brevo_code`, `dmarc`) at `status: true`. MX records untouched.
+
+Optional cleanup: five leftover GoHighLevel/Mailgun records on the `mailer.` subdomain (`mailer` SPF,
+`_dmarc.mailer`, and `krs`/`mailo`/`mx` `_domainkey` keys) are harmless and can be deleted at will.
+Optional extra: Private Email's own DKIM (`default._domainkey`) is not set up yet.
+
+Later: once a few weeks of DMARC reports look clean, consider tightening `p=none` → `p=quarantine`.

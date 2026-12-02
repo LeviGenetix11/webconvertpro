@@ -172,15 +172,55 @@ async function reportPipeline() {
 }
 
 // ---------- Email templates ----------
+// Name -> id, preferring the LOWEST id per name. When a workflow is built in Brevo's editor (or via
+// the API), Brevo copies each chosen template into a new, workflow-owned template with the SAME
+// name and a higher id (confirmed 2026-12-02: ids 36–41 copy 1–6). Those copies can't be edited
+// via /smtp/templates/{id} (404), so the original (lowest id) is always the one we want.
+async function existingTemplateIds() {
+  const existing = await brevo("GET", "/smtp/templates?limit=500");
+  const byName = new Map();
+  for (const t of existing.templates || []) {
+    if (!byName.has(t.name) || t.id < byName.get(t.name)) byName.set(t.name, t.id);
+  }
+  return byName;
+}
+
 async function provisionTemplates() {
   if (!stageEnabled("templates")) return {};
   console.log("\n== Email templates ==");
-  const { wrapHtml, wrapText, ctaButton, SENDER } = await import("./email-wrapper.mjs");
+  const { wrapHtml, wrapTransactionalHtml, ctaButton } = await import("./email-wrapper.mjs");
   const config = readJson("email-templates.json");
   const crmConfig = readJson("crm-config.json");
-  const existing = await brevo("GET", "/smtp/templates?limit=200");
-  const existingByName = new Map((existing.templates || []).map((t) => [t.name, t.id]));
+  const existingByName = await existingTemplateIds();
   const idMap = {};
+
+  // Transactional templates (sent by api/submit-lead.js, not by a workflow). Created ACTIVE.
+  for (const [key, email] of Object.entries(config.transactional || {})) {
+    if (key.startsWith("_")) continue;
+    const templateName = `txn.${key}`;
+    if (existingByName.has(templateName)) {
+      logLine("skip", `${templateName} already exists (id ${existingByName.get(templateName)})`);
+      report.templates.push({ name: templateName, action: "skipped", reason: "already exists" });
+      idMap[templateName] = existingByName.get(templateName);
+      continue;
+    }
+    if (!APPLY) { logLine("would-create", templateName); report.templates.push({ name: templateName, action: "would-create" }); continue; }
+    try {
+      const created = await brevo("POST", "/smtp/templates", {
+        templateName, subject: email.subject,
+        sender: { name: crmConfig.senderName, email: crmConfig.senderEmail },
+        htmlContent: wrapTransactionalHtml(email.bodyHtml.map((p) => `<p>${p}</p>`).join("\n"), { preheader: email.preheader }),
+        isActive: true,
+      });
+      logLine("created", `${templateName} (id ${created.id}) — update PREVIEW_CONFIRMATION_TEMPLATE_ID in api/submit-lead.js if it changed`);
+      report.templates.push({ name: templateName, action: "created", id: created.id });
+      idMap[templateName] = created.id;
+    } catch (e) {
+      logLine("error", `${templateName}: ${e.message}`);
+      report.templates.push({ name: templateName, action: "error", error: e.message });
+      report.errors.push(`template ${templateName}: ${e.message}`);
+    }
+  }
 
   for (const [wfKey, wf] of Object.entries(config.workflows)) {
     for (const email of wf.emails) {
@@ -224,24 +264,45 @@ async function provisionWorkflows(templateIdMap) {
   console.log("\n== Automation workflows (created as DRAFTS — never activated by this script) ==");
   // Always independently resolve existing template ids too, so `--only=workflows` works even when
   // the templates stage didn't run in this same invocation (idempotent re-run, not just same-run).
-  const existingTemplates = await brevo("GET", "/smtp/templates?limit=200");
-  const existingTemplateIdMap = Object.fromEntries((existingTemplates.templates || []).map((t) => [t.name, t.id]));
-  templateIdMap = { ...existingTemplateIdMap, ...templateIdMap };
+  templateIdMap = { ...Object.fromEntries(await existingTemplateIds()), ...templateIdMap };
   const config = readJson("automation-config.json");
   const listsConfig = readJson("contact-lists.json");
   const configuredListNames = new Set(listsConfig.lists.map((l) => l.name));
   const lists = await brevo("GET", "/contacts/lists?limit=50");
   const listByName = new Map((lists.lists || []).map((l) => [l.name, l.id]));
+  // Duplicate guard: a workflow counts as existing if ANY workflow (any status) has the same
+  // normalized name OR is triggered by the same list. Name alone isn't enough — the Free Website
+  // Preview workflow was built by hand as "WCP — Free Website Preview Nurture #1", which a plain
+  // name match missed (a 2026-12-02 re-run would have duplicated it). Every configured workflow has
+  // its own trigger list, so a list match is a reliable signal. If the details can't be read, abort
+  // the stage rather than risk creating duplicates.
+  const normName = (n) => String(n || "").toLowerCase().replace(/^wcp\s*[—–-]\s*/, "").replace(/\s*#\d+\s*$/, "").replace(/[^a-z0-9]+/g, " ").trim();
   const existingWorkflows = await brevo("GET", "/automation/workflows?limit=50");
-  const existingByName = new Set((existingWorkflows.workflows || existingWorkflows.items || []).map((w) => w.name));
+  const existingSummaries = existingWorkflows.workflows || existingWorkflows.items || [];
+  const existing = [];
+  for (const w of existingSummaries) {
+    let triggerListIds = [];
+    try {
+      const full = await brevo("GET", `/automation/workflows/${w.id}`);
+      const def = full.definition || full;
+      triggerListIds = (def.triggers || []).flatMap((t) => (t.lists || []).map((l) => l.id));
+    } catch (e) {
+      logLine("error", `could not read workflow ${w.id} (${w.name}) — aborting workflows stage to avoid duplicates`);
+      report.errors.push(`workflow ${w.id} unreadable: ${e.message}`);
+      return;
+    }
+    existing.push({ id: w.id, name: w.name, norm: normName(w.name), triggerListIds });
+  }
 
   for (const wf of config.workflows) {
-    if (existingByName.has(wf.name)) {
-      logLine("skip", `${wf.name} already exists`);
-      report.workflows.push({ name: wf.name, action: "skipped", reason: "already exists" });
+    const wantListId = listByName.get(wf.triggerListName);
+    const match = existing.find((e) => e.norm === normName(wf.name) || (wantListId && e.triggerListIds.includes(wantListId)));
+    if (match) {
+      logLine("skip", `${wf.name} already exists as #${match.id} "${match.name}"`);
+      report.workflows.push({ name: wf.name, action: "skipped", reason: `already exists as #${match.id}` });
       continue;
     }
-    const listId = listByName.get(wf.triggerListName);
+    const listId = wantListId;
     if (!listId && !configuredListNames.has(wf.triggerListName)) {
       logLine("error", `${wf.name}: trigger list "${wf.triggerListName}" isn't in contact-lists.json at all — fix the config`);
       report.workflows.push({ name: wf.name, action: "error", error: `list ${wf.triggerListName} not configured anywhere` });

@@ -241,6 +241,88 @@ async function run() {
     check("a 4xx from Brevo surfaces as a server-side error to the client", state.status === 400);
   });
 
+  // ---------- Form-type normalization / routing (fixed 2026-12-02) ----------
+  const listIdsFor = async (body) => {
+    let ids = null;
+    await withMockBrevoFetch(() => okResponse(201), async (received) => {
+      const handler = await freshHandler();
+      const { res } = fakeRes();
+      await handler(fakeReq({ origin: "https://webconvertpro.com", body: { email: `route${Math.random()}@example.com`, ...body } }), res);
+      ids = ((received[0] || {}).body || {}).listIds || [];
+    });
+    return ids.sort((a, b) => a - b);
+  };
+  check("hyphenated offer 'website-audit' reaches Website Audit Leads (9) + opted-in (26)", JSON.stringify(await listIdsFor({ offer: "website-audit", marketing_consent: "yes" })) === "[6,9,26]");
+  check("hyphenated 'missed-call-calculator' reaches Website Design Leads (11)", (await listIdsFor({ source: "missed-call-calculator" })).includes(11));
+  for (const src of ["contact", "home", "services", "starter", "custom", "locations", "web-design-ajax", "web-design-oshawa"]) {
+    check(`preview-offer form '${src}' reaches Free Website Preview Leads (8) and, with consent, (23)`, JSON.stringify(await listIdsFor({ source: src, marketing_consent: "yes" })) === "[6,8,23]");
+  }
+  check("'gbp' form reaches Local SEO Leads (12)", (await listIdsFor({ source: "gbp" })).includes(12));
+
+  // ---------- Transactional preview confirmation ----------
+  const savedMode = process.env.PREVIEW_CONFIRMATION_MODE;
+  const isSend = (r) => r.method === "POST" && /\/v3\/smtp\/email$/.test(r.url);
+  const confirmRouter = (overrides = {}) => (method, url, bodyObj) => {
+    if (method === "POST" && /\/v3\/smtp\/email$/.test(url)) return overrides.send ? overrides.send() : jsonResponse(201, { messageId: "m1" });
+    if (method === "GET" && /\/v3\/contacts\//.test(url) && overrides.contact) return overrides.contact();
+    return defaultRouter(method, url, bodyObj);
+  };
+  async function submitWith(mode, body, overrides) {
+    if (mode === undefined) delete process.env.PREVIEW_CONFIRMATION_MODE; else process.env.PREVIEW_CONFIRMATION_MODE = mode;
+    let out;
+    await withMockBrevo(confirmRouter(overrides), async (received) => {
+      const handler = await freshHandler();
+      const { res, state } = fakeRes();
+      await handler(fakeReq({ origin: "https://webconvertpro.com", ip: `192.0.2.${Math.floor(Math.random() * 250)}`, body: { email: "conf@example.com", name: "Sam Lee", ...body } }), res);
+      out = { received, state, sends: received.filter(isSend), puts: received.filter((r) => r.method === "PUT") };
+    });
+    return out;
+  }
+
+  let r = await submitWith(undefined, { source: "hero", marketing_consent: "no" });
+  check("confirmation is OFF by default (env unset): no transactional send", r.sends.length === 0 && r.state.status === 200);
+
+  r = await submitWith("all", { source: "hero", marketing_consent: "no" });
+  check("mode=all: a non-consenting preview request gets exactly one confirmation", r.sends.length === 1, `sends=${r.sends.length}`);
+  check("confirmation uses template 70, the lead's email, and params.FIRSTNAME", r.sends[0] && r.sends[0].body.templateId === 70 && r.sends[0].body.to[0].email === "conf@example.com" && r.sends[0].body.params.FIRSTNAME === "Sam");
+  const markPut = r.puts.find((p) => p.body.attributes.PREVIEW_CONFIRMATION_SENT);
+  check("contact is marked PREVIEW_CONFIRMATION_SENT before sending, and PREVIEW_STATUS=requested when empty", !!markPut && markPut.body.attributes.PREVIEW_STATUS === "requested" && r.received.indexOf(markPut) < r.received.indexOf(r.sends[0]));
+  check("non-consenting lead is still NOT added to the opted-in workflow list (23)", !r.received[0].body.listIds.includes(23));
+
+  r = await submitWith("all", { source: "hero", marketing_consent: "yes" });
+  check("mode=all: a consenting preview request also gets exactly one confirmation", r.sends.length === 1);
+
+  r = await submitWith("non_consent", { source: "hero", marketing_consent: "yes" });
+  check("mode=non_consent: consenting lead gets NO backend confirmation (workflow sends it)", r.sends.length === 0);
+  r = await submitWith("non_consent", { source: "contact", marketing_consent: "no" });
+  check("mode=non_consent: non-consenting lead from a preview-offer form gets one", r.sends.length === 1);
+
+  r = await submitWith("all", { source: "hero" }, { contact: () => jsonResponse(200, { id: 1, attributes: { PREVIEW_CONFIRMATION_SENT: new Date(Date.now() - 3600_000).toISOString() } }) });
+  check("a repeat submission within 7 days gets no second confirmation", r.sends.length === 0 && r.state.status === 200);
+  r = await submitWith("all", { source: "hero" }, { contact: () => jsonResponse(200, { id: 1, attributes: { PREVIEW_CONFIRMATION_SENT: new Date(Date.now() - 8 * 86400_000).toISOString() } }) });
+  check("a submission more than 7 days later does get a new confirmation", r.sends.length === 1);
+  r = await submitWith("all", { source: "hero" }, { contact: () => jsonResponse(200, { id: 1, attributes: { PREVIEW_STATUS: "delivered" } }) });
+  const mp = r.puts.find((p) => p.body.attributes.PREVIEW_CONFIRMATION_SENT);
+  check("an existing PREVIEW_STATUS (e.g. delivered) is never overwritten", mp && !("PREVIEW_STATUS" in mp.body.attributes));
+
+  r = await submitWith("all", { source: "growth-playbook" });
+  check("non-preview forms (resource downloads) never get the preview confirmation", r.sends.length === 0);
+
+  r = await submitWith("all", { source: "hero" }, { send: () => jsonResponse(500, { message: "down" }) });
+  check("a failed send never fails the captured lead (still 200)", r.state.status === 200);
+  check("a failed send clears the dedup mark so a genuine retry still gets a confirmation", r.puts.some((p) => p.body.attributes.PREVIEW_CONFIRMATION_SENT === ""));
+
+  r = await submitWith("all", { source: "hero" }, { send: () => { throw new Error("network"); } });
+  check("a thrown network error on send never fails the captured lead", r.state.status === 200);
+
+  r = await submitWith("all", { source: "hero" }, { contact: () => jsonResponse(500, {}) });
+  check("if the contact can't be read, no confirmation is sent (no blind duplicate) and the lead still succeeds", r.sends.length === 0 && r.state.status === 200);
+
+  r = await submitWith("all", { source: "hero", name: "" });
+  check("a blank name sends an empty FIRSTNAME so the template's 'there' fallback applies", r.sends[0] && r.sends[0].body.params.FIRSTNAME === "");
+
+  if (savedMode === undefined) delete process.env.PREVIEW_CONFIRMATION_MODE; else process.env.PREVIEW_CONFIRMATION_MODE = savedMode;
+
   delete process.env.BREVO_API_KEY;
   await (async () => {
     const handler = await freshHandler();
