@@ -95,6 +95,12 @@ const posts = {
     "clock-calendar": { query: "clock calendar desk", alt: "Clock and calendar representing a website build timeline" },
     "gathering-files": { query: "small business owner photos files laptop", alt: "Small business owner gathering photos and files for a website" },
   },
+  "local-seo-for-small-business": {
+    hero: { query: "smartphone map search local business", alt: "Smartphone showing a local business search result on a map" },
+    "map-search-near-me": { query: "woman using phone outdoors walking", alt: "Customer searching for a nearby business on a smartphone map" },
+    "business-profile-update": { query: "business owner laptop profile update", alt: "Business owner updating their online business profile" },
+    "consistent-directory-listing": { query: "business directory listing screen", alt: "Business name and address listed consistently across directories" },
+  },
   "how-often-should-i-post-on-social-media": {
     hero: { query: "social media content calendar phone", alt: "Monthly social media content calendar planned on a phone" },
     "posting-consistency": { query: "smartphone social media feed scrolling", alt: "Scrolling a business's social media feed on a smartphone" },

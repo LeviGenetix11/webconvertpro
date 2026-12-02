@@ -45,6 +45,8 @@
 | business branding services | 140 (verified, Semrush `ca`) | 36 (verified) | Commercial | Secondary on `/branding/` |
 | construction company logo design | 20 (verified, Semrush `ca`) | n/a | Commercial | Secondary on `/branding/` |
 | small business branding services gta | 0 (checked 2026-11-26 via Semrush: no tracked volume in `ca` database) | n/a | — | Not used as primary — see note below |
+| local seo for small business | 320 (verified, Semrush `ca`) | 22 (verified) | Info | Blog (published) |
+| what is local seo | 110 (verified, Semrush `ca`) | 63 (verified) | Info | Not used — lower volume, higher difficulty than "local seo for small business" |
 
 ## Local city pages (build after the core pages rank)
 One page per city, each with unique content (local examples, local reviews, local trades), not a copy with the city swapped:

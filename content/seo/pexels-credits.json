@@ -460,5 +460,39 @@
       "pexelsUrl": "https://www.pexels.com/photo/man-cutting-a-hedge-with-a-trimmer-in-the-garden-24595769/",
       "publicPath": "/assets/img/industries/landscaping.jpg"
     }
+  },
+  "local-seo-for-small-business": {
+    "hero": {
+      "alt": "Smartphone showing a local business search result on a map",
+      "query": "smartphone map search local business",
+      "photographer": "Theo  Decker",
+      "photographerUrl": "https://www.pexels.com/@theo-decker",
+      "pexelsUrl": "https://www.pexels.com/photo/person-wearing-bracelets-holding-black-phone-5448160/",
+      "publicPath": "/assets/img/blog/local-seo-for-small-business/hero.jpg"
+    },
+    "map-search-near-me": {
+      "alt": "Customer searching for a nearby business on a smartphone map",
+      "query": "woman using phone outdoors walking",
+      "photographer": "Andrea Piacquadio",
+      "photographerUrl": "https://www.pexels.com/@olly",
+      "pexelsUrl": "https://www.pexels.com/photo/woman-in-white-sleeveless-dress-holding-black-smartphone-3917763/",
+      "publicPath": "/assets/img/blog/local-seo-for-small-business/map-search-near-me.jpg"
+    },
+    "business-profile-update": {
+      "alt": "Business owner updating their online business profile",
+      "query": "business owner laptop profile update",
+      "photographer": "Sora Shimazaki",
+      "photographerUrl": "https://www.pexels.com/@sora-shimazaki",
+      "pexelsUrl": "https://www.pexels.com/photo/serious-businessman-touching-chin-while-working-on-laptop-5668884/",
+      "publicPath": "/assets/img/blog/local-seo-for-small-business/business-profile-update.jpg"
+    },
+    "consistent-directory-listing": {
+      "alt": "Business name and address listed consistently across directories",
+      "query": "business directory listing screen",
+      "photographer": "Pixabay",
+      "photographerUrl": "https://www.pexels.com/@pixabay",
+      "pexelsUrl": "https://www.pexels.com/photo/computer-codes-207580/",
+      "publicPath": "/assets/img/blog/local-seo-for-small-business/consistent-directory-listing.jpg"
+    }
   }
 }

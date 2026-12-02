@@ -1,6 +1,6 @@
 {
   "mode": "apply",
-  "startedAt": "2026-12-01T21:16:34.667Z",
+  "startedAt": "2026-12-02T07:03:56.556Z",
   "attributes": [],
   "lists": [],
   "pipeline": [],
@@ -57,5 +57,5 @@
     "workflow Reviews and Referrals: POST /automation/workflows -> HTTP 503: Service unavailable",
     "workflow Lead Reactivation: POST /automation/workflows -> HTTP 503: Service unavailable"
   ],
-  "finishedAt": "2026-12-01T21:17:02.234Z"
+  "finishedAt": "2026-12-02T07:04:25.527Z"
 }

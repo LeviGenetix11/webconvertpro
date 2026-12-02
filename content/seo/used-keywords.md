@@ -156,6 +156,12 @@ Every primary keyword that already has a page. The `/blog` and `/service` skills
 - **Secondaries:** general contractor website design, home addition [city] (not yet built)
 - **Source:** unverified, topical judgment.
 
+### local seo for small business
+- **Page:** `/blog/local-seo-for-small-business/`
+- **Type:** Blog post
+- **Secondaries:** what is local seo, google business profile ranking factors, local seo ranking factors, how does local seo work, local seo vs seo
+- **Source:** verified via Semrush `phrase_these` (database `ca`): volume 320/mo, keyword difficulty 22, informational intent — the highest verified volume of any blog post published so far. Checked alongside "what is local seo" (110/mo, KD 63 — harder, lower volume, not used as primary) and several zero-volume candidates ("how to get a business listed on google maps" returned 10/mo, "how often should i update my website" 10/mo, "is seo or paid ads better for contractors" no tracked volume).
+
 ---
 
 ## How to add an entry
