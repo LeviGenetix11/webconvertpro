@@ -1,0 +1,30 @@
+{
+  "_comment": "Single source of truth for every signature variant. Verified fields only: logo URL confirmed live (200 OK) on 2026-12-02 after the .vercelignore fix; phone/email from src/_data/site.json; social URLs provided directly by the account owner. LinkedIn and YouTube omitted — no verified profile exists for either.",
+  "name": "Levi Lindsay",
+  "title": "Founder & Digital Growth Strategist",
+  "company": "WebConvertPro",
+  "website": "https://webconvertpro.com",
+  "location": "Greater Toronto Area, Canada",
+  "services": "Web Design | Local SEO | Branding | Digital Marketing",
+  "ctaText": "Request Your FREE Personalized Website Preview",
+  "ctaUrl": "https://webconvertpro.com/preview/",
+  "supportingCopy": "No upfront payment. No obligation.",
+  "tagline": "Built to impress. Designed to convert.",
+  "email": "levi@webconvertpro.com",
+  "phoneDisplay": "(416) 605-2901",
+  "phoneHref": "tel:+14166052901",
+  "logoUrl": "https://webconvertpro.com/assets/img/logo.png",
+  "social": {
+    "facebook": "https://www.facebook.com/profile.php?id=61597095414354",
+    "instagram": "https://www.instagram.com/webconvertpro/",
+    "tiktok": "https://www.tiktok.com/@webconvertpro"
+  },
+  "colors": {
+    "ink": "#101D35",
+    "cobalt": "#1769D2",
+    "green": "#65B83F",
+    "mist": "#EEF1F6",
+    "paper": "#F7F9FC",
+    "inkSoft": "#64748B"
+  }
+}

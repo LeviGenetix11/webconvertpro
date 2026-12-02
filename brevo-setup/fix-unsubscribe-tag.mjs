@@ -1,7 +1,7 @@
-// One-off correction: the 33 templates were created with a placeholder footer before the real
-// Brevo unsubscribe tag ({{ unsubscribe }}) was verified. This regenerates each template's
-// htmlContent with email-wrapper.mjs's current (now-correct) wrapper and PUTs it to Brevo.
-// Safe to re-run — just overwrites htmlContent with the current wrapper output each time.
+// Re-sync tool: regenerates every template's htmlContent from email-wrapper.mjs's CURRENT wrapper
+// and PUTs it to Brevo. Originally written to fix the unsubscribe-tag placeholder (2026-12-02);
+// also used to push the branded logo/social footer out to all 33 templates the same day. Re-run
+// this any time email-wrapper.mjs changes — safe to re-run, just overwrites htmlContent each time.
 import { readFileSync } from "node:fs";
 
 function loadEnvFile(path) {

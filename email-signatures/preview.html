@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WebConvertPro — Email Signature Preview</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; background: #F7F9FC; margin: 0; padding: 32px 20px; color: #101D35; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .intro { color: #64748B; font-size: 14px; margin: 0 0 28px; }
+  .card { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+  .card h2 { font-size: 15px; margin: 0 0 4px; }
+  .card .desc { color: #64748B; font-size: 12px; margin: 0 0 16px; }
+  .preview-box { border: 1px dashed #CBD5E1; border-radius: 8px; padding: 18px; background: #FBFCFE; overflow: auto; }
+  button.copy { margin-top: 14px; background: #1769D2; color: #fff; border: 0; border-radius: 6px; padding: 9px 16px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  button.copy:hover { background: #11529E; }
+  button.copy.copied { background: #65B83F; }
+  pre { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>WebConvertPro Email Signatures</h1>
+<p class="intro">Four versions, built from <code>signature-data.json</code>. Click "Copy HTML" under each, then paste directly into your email client's signature editor (most accept pasted HTML in their visual signature box).</p>
+
+<div class="card">
+  <h2>1. Premium HTML signature — individual business emails</h2>
+  <p class="desc">Use in Gmail/Outlook/Apple Mail's signature settings for everyday one-to-one emails.</p>
+  <div class="preview-box" id="preview-1"></div>
+  <button class="copy" data-target="src-1">Copy HTML</button>
+  <pre id="src-1"></pre>
+</div>
+
+<div class="card">
+  <h2>2. Simplified rich-text — Brevo Conversations</h2>
+  <p class="desc">Brevo Conversations has no public API for signatures (confirmed 2026-12-02), so this is copy-paste only. If its editor doesn't accept pasted HTML cleanly, use the plain-text version in <code>2-brevo-conversations-signature-plaintext.txt</code> instead.</p>
+  <div class="preview-box" id="preview-2"></div>
+  <button class="copy" data-target="src-2">Copy HTML</button>
+  <pre id="src-2"></pre>
+</div>
+
+<div class="card">
+  <h2>3. Compact mobile-friendly signature</h2>
+  <p class="desc">For phone/tablet mail apps where a full signature gets cramped.</p>
+  <div class="preview-box" id="preview-3"></div>
+  <button class="copy" data-target="src-3">Copy HTML</button>
+  <pre id="src-3"></pre>
+</div>
+
+<div class="card">
+  <h2>4. Branded marketing footer — Brevo templates</h2>
+  <p class="desc">Already live: applied to all 33 existing templates via <code>brevo-setup/fix-unsubscribe-tag.mjs</code>. This is the reference copy for any future template built by hand.</p>
+  <div class="preview-box" id="preview-4"></div>
+  <button class="copy" data-target="src-4">Copy HTML</button>
+  <pre id="src-4"></pre>
+</div>
+
+</div>
+
+<script>
+// Embedded directly (not fetched) so this file works opened straight from disk, no local server needed.
+const SIGNATURES = {
+  "src-1": `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;max-width:520px;">
+<tr>
+<td style="padding:0 20px 0 0;vertical-align:top;" width="110">
+<a href="https://webconvertpro.com" style="text-decoration:none;"><img src="https://webconvertpro.com/assets/img/logo.png" width="100" alt="WebConvertPro" style="display:block;border:0;max-width:100px;height:auto;"></a>
+</td>
+<td style="border-left:3px solid #65B83F;padding:0 0 0 20px;vertical-align:top;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr><td style="font-size:16px;font-weight:700;color:#101D35;padding-bottom:2px;">Levi Lindsay</td></tr>
+<tr><td style="font-size:13px;color:#1769D2;font-weight:600;padding-bottom:6px;">Founder &amp; Digital Growth Strategist, WebConvertPro</td></tr>
+<tr><td style="font-size:12px;color:#64748B;padding-bottom:10px;">Web Design | Local SEO | Branding | Digital Marketing &mdash; Greater Toronto Area, Canada</td></tr>
+<tr><td style="font-size:13px;color:#101D35;padding-bottom:3px;">
+<a href="tel:+14166052901" style="color:#101D35;text-decoration:none;">(416) 605-2901</a> &nbsp;|&nbsp;
+<a href="mailto:levi@webconvertpro.com" style="color:#101D35;text-decoration:none;">levi@webconvertpro.com</a> &nbsp;|&nbsp;
+<a href="https://webconvertpro.com" style="color:#1769D2;text-decoration:none;">webconvertpro.com</a>
+</td></tr>
+<tr><td style="padding:12px 0 10px;">
+<a href="https://webconvertpro.com/preview/" style="display:inline-block;background:#65B83F;color:#ffffff;font-size:13px;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:5px;">Request Your FREE Personalized Website Preview</a>
+</td></tr>
+<tr><td style="font-size:11px;color:#64748B;padding-bottom:10px;">No upfront payment. No obligation.</td></tr>
+<tr><td style="font-size:11px;font-style:italic;color:#64748B;padding-bottom:10px;">Built to impress. Designed to convert.</td></tr>
+<tr><td style="font-size:12px;">
+<a href="https://www.facebook.com/profile.php?id=61597095414354" style="color:#1769D2;text-decoration:none;margin-right:10px;">Facebook</a>
+<a href="https://www.instagram.com/webconvertpro/" style="color:#1769D2;text-decoration:none;margin-right:10px;">Instagram</a>
+<a href="https://www.tiktok.com/@webconvertpro" style="color:#1769D2;text-decoration:none;">TikTok</a>
+</td></tr>
+</table>
+</td>
+</tr>
+</table>`,
+  "src-2": `<p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#101D35;line-height:1.5;">
+<strong>Levi Lindsay</strong><br>
+Founder &amp; Digital Growth Strategist, WebConvertPro<br>
+<a href="tel:+14166052901" style="color:#101D35;">(416) 605-2901</a> &nbsp;|&nbsp;
+<a href="mailto:levi@webconvertpro.com" style="color:#101D35;">levi@webconvertpro.com</a> &nbsp;|&nbsp;
+<a href="https://webconvertpro.com" style="color:#1769D2;">webconvertpro.com</a><br>
+<a href="https://webconvertpro.com/preview/" style="color:#65B83F;font-weight:700;">Request Your FREE Personalized Website Preview</a> &mdash; no upfront payment, no obligation.
+</p>`,
+  "src-3": `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;max-width:320px;">
+<tr><td style="vertical-align:middle;padding:0 10px 0 0;" width="60">
+<a href="https://webconvertpro.com"><img src="https://webconvertpro.com/assets/img/logo.png" width="52" alt="WebConvertPro" style="display:block;border:0;max-width:52px;height:auto;"></a>
+</td>
+<td style="vertical-align:middle;">
+<div style="font-size:14px;font-weight:700;color:#101D35;">Levi Lindsay</div>
+<div style="font-size:11px;color:#1769D2;font-weight:600;">WebConvertPro</div>
+<div style="font-size:11px;color:#101D35;margin-top:3px;">
+<a href="tel:+14166052901" style="color:#101D35;text-decoration:none;">(416) 605-2901</a>
+</div>
+<div style="font-size:11px;margin-top:3px;">
+<a href="https://webconvertpro.com/preview/" style="color:#65B83F;font-weight:700;text-decoration:none;">Free Website Preview &rarr;</a>
+</div>
+</td></tr>
+</table>`,
+  "src-4": `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EEF1F6;">
+<tr><td style="padding:20px 32px;text-align:center;">
+<a href="https://webconvertpro.com"><img src="https://webconvertpro.com/assets/img/logo.png" width="90" alt="WebConvertPro" style="display:inline-block;border:0;max-width:90px;height:auto;margin-bottom:10px;"></a><br>
+<span style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#64748B;line-height:1.6;">
+Web Convert Pro &middot; 16 Bellotti Crescent, Ajax, ON L1Z 0M2, Canada<br>
+Questions? Reply to this email or write to <a href="mailto:levi@webconvertpro.com" style="color:#1769D2;">levi@webconvertpro.com</a><br>
+<a href="https://www.facebook.com/profile.php?id=61597095414354" style="color:#64748B;">Facebook</a> &middot;
+<a href="https://www.instagram.com/webconvertpro/" style="color:#64748B;">Instagram</a> &middot;
+<a href="https://www.tiktok.com/@webconvertpro" style="color:#64748B;">TikTok</a><br>
+<a href="{{ unsubscribe }}" style="color:#64748B;">Unsubscribe from these emails</a>
+</span>
+</td></tr>
+</table>`
+};
+
+for (const [id, html] of Object.entries(SIGNATURES)) {
+  document.getElementById(id).textContent = html;
+  document.getElementById("preview-" + id.split("-")[1]).innerHTML = html;
+}
+
+document.querySelectorAll("button.copy").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var html = document.getElementById(btn.dataset.target).textContent;
+    try {
+      var blob = new Blob([html], { type: "text/html" });
+      var item = new ClipboardItem({ "text/html": blob, "text/plain": new Blob([html], { type: "text/plain" }) });
+      navigator.clipboard.write([item]);
+    } catch (e) {
+      navigator.clipboard.writeText(html);
+    }
+    btn.textContent = "Copied!";
+    btn.classList.add("copied");
+    setTimeout(function () { btn.textContent = "Copy HTML"; btn.classList.remove("copied"); }, 1800);
+  });
+});
+</script>
+</body>
+</html>
