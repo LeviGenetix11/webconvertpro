@@ -2,6 +2,9 @@
 export default function (eleventyConfig) {
   // Copy images, CSS and JS to the built site unchanged
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  // Browsers (notably bookmark-bar favicon fetchers) request /favicon.ico directly,
+  // ignoring <link rel="icon">, so it needs to exist at the site root too.
+  eleventyConfig.addPassthroughCopy({ "src/favicon.ico": "favicon.ico" });
 
   // Rebuild when assets change during `npm start`
   eleventyConfig.addWatchTarget("src/assets");
