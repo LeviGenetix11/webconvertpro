@@ -18,7 +18,7 @@ Only what Brevo's API can't do, or what needs your decision. Last updated 2026-1
 | 8 | Lead Reactivation | Consultation Leads, Existing Customers |
 
 How contacts reach those lists:
-- **Consultation Leads:** automatically, when the daily booking sync (`api/check-bookings.js`, noon UTC) finds a booking.
+- **Consultation Leads:** automatically, within seconds of a booking (Google Calendar push → `api/calendar-webhook.js`), with the daily `api/check-bookings.js` run as a backstop.
 - **Existing / Past Customers:** run `node scripts/set-lead-status.mjs <email> customer active_customer` (or `past_customer`). It sets `CUSTOMER_STATUS` and adds the list in one step. If you add the contact to the list by hand in Brevo instead, set the status field too.
 
 ## 1. Tell Claude whether you'd added exit conditions to workflow #1
@@ -35,5 +35,5 @@ All are inactive and verified against the config, with exits set. Suggested orde
 
 Proposal Follow-up and Customer Onboarding send without marketing consent, as service email to people you're working with. Confirm you're comfortable with that first. Activating sends nothing on its own: each workflow only starts for contacts added to its trigger list afterwards.
 
-## 4. Decide on instant booking sync (optional)
-Bookings currently reach Brevo once a day, so a lead can get one more nurture email after booking. Google Calendar push notifications would make it near-instant (new `/api/calendar-webhook` endpoint, with the daily cron kept as a backup and for channel renewal). Tell Claude if you want it built.
+## 4. Fix a stray typo in brevo-setup/fix-unsubscribe-tag.mjs
+Its first function line reads `wdfunction loadEnvFile(path) {`. Two stray keystrokes break the script, and the change isn't committed. Run `git checkout -- brevo-setup/fix-unsubscribe-tag.mjs` to restore it (Claude was blocked from doing this itself).

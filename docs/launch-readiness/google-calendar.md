@@ -48,3 +48,13 @@ information isn't lost, just not reflected on the pipeline board yet.
 Vercel's Hobby plan allows cron jobs at most once per day (confirmed against Vercel's own docs,
 not assumed) — a booking is reflected in the CRM within 24 hours, not instantly. Acceptable for
 this use case; would need a paid Vercel plan for finer-grained scheduling.
+
+## Instant sync via push notifications (2026-12-02)
+- `api/calendar-webhook.js` receives Google Calendar push notifications and runs a 2h-lookback sync. Bookings reach Brevo within seconds: `CONSULTATION_STATUS=booked`, `LEAD_STATUS=Consultation Booked`, and the contact is added to *Consultation Leads*, which exits the nurture workflows.
+- The channel is opened by the daily cron (`api/check-bookings.js`, `0 12 * * *`) with a 27h lifetime. Channels can't be extended, so renewals overlap by a few hours, which is harmless because the sync is idempotent. The cron keeps its own 26h sync as a backstop.
+- Authentication: the channel token is an HMAC of `CRON_SECRET` (no extra env var). Requests with a missing or forged `X-Goog-Channel-Token` get 401.
+- Verified in production 2026-12-02:
+  - Google accepted the watch (no domain verification needed). Channel `wcp-bookings-1796247812850` expires 2026-12-04T00:43Z.
+  - Google's `sync` handshake hit the webhook and was logged.
+  - A signed `exists` notification ran a real sync (200), and a forged token got 401.
+- **If bookings stop arriving instantly:** check the latest `check-bookings` log for `watch.error`. A failed renewal leaves the daily backstop running.
