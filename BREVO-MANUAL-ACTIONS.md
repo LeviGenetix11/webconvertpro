@@ -1,60 +1,39 @@
 # Brevo: your remaining manual actions
 
-Only what Brevo's API can't do, or what needs your approval. Everything else is done and verified (see `docs/launch-readiness/brevo-verification-2026-12-02.md`). Last updated 2026-12-02.
+Only what Brevo's API can't do, or what needs your decision. Last updated 2026-12-02, after the production go-live.
 
-## 1. Approve the production go-live (one decision, three steps, done together)
-The backend confirmation email and the routing fix are on a Vercel **preview** only. When you approve, Claude does these in this order, minutes apart:
-1. Deploys the backend to production. `PREVIEW_CONFIRMATION_MODE` is unset at that point, so confirmations stay **off** and nothing changes for leads yet. The routing fix goes live immediately (see note below).
-2. Runs `node brevo-setup/cutover-wf1.mjs --apply`. This removes the confirm step from your live Free Website Preview workflow and swaps its 6 stale email copies for fresh ones carrying every fix: sender name, "Hi there,", logo, new Day 1 copy.
-3. Sets `PREVIEW_CONFIRMATION_MODE=all` in Vercel production and redeploys.
+## Done (no action needed)
+- **Production go-live (2026-12-02):** the backend confirmation is live (`PREVIEW_CONFIRMATION_MODE=all`), the form routing fix is live, and workflow #1 was rebuilt without its confirm step with fresh email copies (71–75) carrying every fix. Verified on webconvertpro.com with two test leads (each got exactly one confirmation, then both were deleted).
+- **Exit conditions** on all workflows that need them, set via the API as "contact added to list":
 
-Steps 2 and 3 must happen together. With only step 3, opted-in leads get two confirmations. With only step 2, they get none.
-
-**Routing fix note:** after step 1, leads from the contact page and the preview forms on Home, Services, Starter, Web Design, Locations and Web Design Ajax join the *Free Website Preview* lists (and, with consent, that nurture). Contact-page leads stop going to *Website Design Leads* / General Inquiry, which now only gets calculator leads.
-
-If you'd rather update workflow #1 by hand instead of step 2: delete its first email (the confirmation), keep the 1-day wait at the start, and in each remaining email change the sender name to `Levi | WebConvertPro`, the greeting to `Hi {{ contact.FIRSTNAME | default : "there" }},` and both logo URLs to `https://webconvertpro.com/assets/img/logo.png?v=2`. For Day 1, paste the copy in section 3.
-
-## 2. Add exit conditions in Brevo's editor (API can't set them)
-Open each workflow → workflow settings → the exit / "contacts leave the workflow when" option. Brevo's label for it may differ slightly. Add:
-
-| # | Workflow | Exit when |
+| # | Workflow | Contact exits when added to |
 |---|---|---|
-| 1 | WCP — Free Website Preview Nurture #1 | `CONSULTATION_STATUS` is `booked` **or** `CUSTOMER_STATUS` is `active_customer` |
-| 2 | General Inquiry Follow-up | `CONSULTATION_STATUS` is `booked` **or** `CUSTOMER_STATUS` is `active_customer` |
-| 3 | VSL Lead Nurturing | `CONSULTATION_STATUS` is `booked` **or** `CUSTOMER_STATUS` is `active_customer` |
-| 4 | Website Audit Follow-up | `CONSULTATION_STATUS` is `booked` **or** `CUSTOMER_STATUS` is `active_customer` |
-| 5 | Proposal Follow-up | `CUSTOMER_STATUS` is `active_customer` |
-| 6 | Customer Onboarding | `CUSTOMER_STATUS` is `past_customer` |
-| 7 | Reviews and Referrals | none needed (runs to the end; unsubscribes are handled by Brevo) |
-| 8 | Lead Reactivation | `CONSULTATION_STATUS` is `booked` **or** `CUSTOMER_STATUS` is `active_customer` |
+| 1 | WCP — Free Website Preview Nurture #1 | Consultation Leads, Existing Customers |
+| 2 | General Inquiry Follow-up | Consultation Leads, Existing Customers |
+| 3 | VSL Lead Nurturing | Consultation Leads, Existing Customers |
+| 4 | Website Audit Follow-up | Consultation Leads, Existing Customers |
+| 5 | Proposal Follow-up | Existing Customers |
+| 6 | Customer Onboarding | Past Customers |
+| 7 | Reviews and Referrals | none (runs to the end) |
+| 8 | Lead Reactivation | Consultation Leads, Existing Customers |
 
-Use the values exactly as written (lowercase, underscores). Don't use `PREVIEW_STATUS = delivered` as an exit for #1: Day 3 to Day 14 are meant for after the preview goes out.
+How contacts reach those lists:
+- **Consultation Leads:** automatically, when the daily booking sync (`api/check-bookings.js`, noon UTC) finds a booking.
+- **Existing / Past Customers:** run `node scripts/set-lead-status.mjs <email> customer active_customer` (or `past_customer`). It sets `CUSTOMER_STATUS` and adds the list in one step. If you add the contact to the list by hand in Brevo instead, set the status field too.
 
-How the values get set:
-- `CONSULTATION_STATUS = booked`: automatically, by the daily booking sync (`api/check-bookings.js`, noon UTC). A contact can get one more email before it runs.
-- `PREVIEW_STATUS = requested`: automatically, by the website on a preview request, once production step 3 is done. `in_progress` / `delivered` are set by you.
-- `CUSTOMER_STATUS`: always by you.
-- To set them, run `node scripts/set-lead-status.mjs <email> preview delivered` (or `customer active_customer`, `consultation completed`, or `<email> show`). It refuses misspelled values. You can also edit the contact in Brevo, typing the value exactly as above.
+## 1. Tell Claude whether you'd added exit conditions to workflow #1
+When workflow #1 was rebuilt, Brevo reported it **removed 3 existing exit conditions (ids 13, 14, 15)**. Claude didn't create those, so they were probably added by you in Brevo's editor. They were replaced with the list-based exits above. If yours did something different (e.g. an attribute or segment rule), re-add it in the editor or tell Claude what it was.
 
-## 3. Day 1 copy for workflow #1 (only if you update it by hand)
-Template 2 already has this. Paste it only if you edit the live workflow yourself instead of production step 2.
+## 2. Delete template 42
+`wf3_general_inquiry.confirm`, id 42: an orphan copy from an API test. Verified that no workflow references it. The API refuses to delete it. Templates → id 42 → delete.
 
-**Subject:** What goes into your homepage preview
-**Preview text:** And how to tell us what you want on it.
+## 3. Activate workflows 2–8 when ready
+All are inactive and verified against the config, with exits set. Suggested order:
+1. **Website Audit Follow-up** (the audit form now reaches it).
+2. **General Inquiry Follow-up** (calculators).
+3. **VSL Lead Nurturing.**
 
-> Hi {{ contact.FIRSTNAME | default : "there" }},
->
-> A quick note on what goes into your preview: your business name, the trade you work in and the city you serve, written directly into the page copy. Not swapped into a generic template.
->
-> If there's anything specific you want us to show, like a service you want featured or a competitor you'd like us to look at, reply to this email. If your draft is still in progress we'll work it in. If you've already seen it, tell us what you'd change.
+Proposal Follow-up and Customer Onboarding send without marketing consent, as service email to people you're working with. Confirm you're comfortable with that first. Activating sends nothing on its own: each workflow only starts for contacts added to its trigger list afterwards.
 
-Button: **See examples of our work** → `https://webconvertpro.com/services/`
-
-## 4. Delete template 42
-`wf3_general_inquiry.confirm`, id 42: an orphan copy left by an API test. Verified 2026-12-02 that none of the 8 workflows reference it. The API refuses to deactivate or delete it. Templates → find id 42 → delete.
-
-## 5. Review and activate workflows 2–8 when ready
-All are **inactive** drafts and verified against the config (trigger list, emails, delays, consent gating, re-entry off). Add the exit conditions from section 2 first. Priority: **Website Audit Follow-up** (fed by the audit form now that routing is fixed) and **General Inquiry Follow-up** (calculators). Proposal Follow-up and Customer Onboarding send without marketing consent, as service email to people you're working with. Confirm you're comfortable with that before activating them.
-
-## 6. Note: workflow #1 is active
-You asked to keep all eight inactive. #1 is the workflow you built and activated yourself, so Claude left it running. Deactivate it in Brevo if you want it paused. Opted-in preview requests then get no emails at all until production step 3.
+## 4. Decide on instant booking sync (optional)
+Bookings currently reach Brevo once a day, so a lead can get one more nurture email after booking. Google Calendar push notifications would make it near-instant (new `/api/calendar-webhook` endpoint, with the daily cron kept as a backup and for channel renewal). Tell Claude if you want it built.

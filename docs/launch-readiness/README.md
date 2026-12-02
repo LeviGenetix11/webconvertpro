@@ -14,7 +14,7 @@ in this directory with full detail; this page is the summary.
 | 3 — Namecheap Private Email + Brevo Conversations | ⛔📋 | No API exists for either integration point (confirmed live). Manual setup only. See [email-and-conversations.md](email-and-conversations.md). |
 | 4 — Email signatures | ✅ | 4 versions + branded template footer, live on all 33 templates. See `../../email-signatures/`. |
 | 5 — Brevo CRM completion | 🟡 | Attributes/lists done; qualified-lead deal creation live; pipeline stages still default names (API can't rename them — confirmed, manual only). See [brevo-crm.md](brevo-crm.md). |
-| 6 — Email automation workflows | 🟡 | All 8 exist and verified against config (#1 active, hand-built; #2–#8 inactive drafts). Transactional preview confirmation (template 70) built and live-tested on a Vercel preview; production go-live awaits approval. Remaining: exit conditions, activation. See [../../BREVO-MANUAL-ACTIONS.md](../../BREVO-MANUAL-ACTIONS.md) and [brevo-verification-2026-12-02.md](brevo-verification-2026-12-02.md). |
+| 6 — Email automation workflows | 🟡 | All 8 exist, verified, with exit conditions. #1 Free Website Preview live (rebuilt 2026-12-02, no confirm step). #2–#8 inactive until you activate them. Transactional preview confirmation (template 70) **live in production** 2026-12-02. See [../../BREVO-MANUAL-ACTIONS.md](../../BREVO-MANUAL-ACTIONS.md). |
 | 7 — Compliance & testing | 🟡 | Unsubscribe tag verified live; all template links verified live; consent-gating logic unit-tested. Full send/mobile-render testing blocked until workflows can be created. See [email-automation.md](email-automation.md). |
 | 8 — Google Calendar / booking | ✅ | Real OAuth integration built, verified live with an actual test booking: auto-detects Appointment Schedule bookings, creates/updates the Brevo contact, marks consultation status. Runs daily via Vercel Cron. See [google-calendar.md](google-calendar.md). |
 | 9 — VSL campaign | 🟡 | Page/offer/CTA/FAQ structure live; **no actual video asset has ever been produced** — this needs real video/voiceover work outside what I can generate. See [vsl-campaign.md](vsl-campaign.md). |
@@ -33,7 +33,7 @@ in this directory with full detail; this page is the summary.
 | Capability | Ready? |
 |---|---|
 | Capture leads | ✅ Yes — live in production, verified end-to-end |
-| Deliver confirmation emails | 🟡 Opted-in preview leads: yes (workflow #1). All preview leads incl. non-consenting: built and verified on preview, awaiting production approval |
+| Deliver confirmation emails | ✅ Yes: every preview request gets exactly one transactional confirmation, with or without consent (verified in production 2026-12-02) |
 | Nurture consenting prospects | 🟡 Free Website Preview: live. Other 7 workflows built, inactive until you add exit conditions and activate |
 | Book consultations | ✅ Yes — real Google Calendar booking page, and bookings now auto-update the Brevo contact (verified with a real test booking) |
 | Manage sales opportunities | 🟡 Partial — deals now auto-create for qualified leads; pipeline stages still show Brevo's default names until renamed manually |

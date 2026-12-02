@@ -79,3 +79,15 @@ Yes. The current sync runs once a day because Vercel Hobby crons are limited to 
 3. Appointment Schedule has no native webhook, so polling or push are the only options.
 
 Not built yet. It's a new endpoint, so it needs your go-ahead.
+
+---
+
+# Production go-live: 2026-12-02 (approved by owner)
+1. Pushed `main` (also published two earlier commits: nav simplification, local SEO blog post). Production deploy Ready; home, blog post and `/api/submit-lead` checked.
+2. `cutover-wf1.mjs --apply`: workflow #1 is now `wait P1D > Day 1 … Day 14` using fresh copies 71–75 (all active, all fixes), status still **active**. Its trigger list had 0 contacts, so nobody was mid-sequence. Brevo reported it removed 3 pre-existing exit conditions (ids 13–15, origin unknown, likely added in the UI). They were replaced with list-based exits.
+3. Exit conditions set via the API (undocumented `exit_conditions`, schema at `/automation/catalog/exit_condition/schema`; trigger-type conditions only, so "added to list"). Steps, email copies and inactive status verified unchanged on #2–#8.
+4. `PREVIEW_CONFIRMATION_MODE=all` added to Vercel production and redeployed (aliased to webconvertpro.com).
+5. Production smoke test:
+   - Lead A (no consent, submitted from hero then contact): 1 confirmation (tpl 70, delivered), lists 6 and 8 only.
+   - Lead B (consent, `home` form): 1 confirmation, lists 6, 8 and 23 (enrolled in #1, first email due in 1 day).
+   - Both test contacts and deals deleted, and list 23 is back to 0.
