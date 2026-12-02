@@ -1,6 +1,6 @@
 {
   "mode": "apply",
-  "startedAt": "2026-12-02T20:55:08.831Z",
+  "startedAt": "2026-12-02T22:08:59.205Z",
   "attributes": [
     {
       "name": "PHONE",
@@ -123,8 +123,17 @@
       "reason": "already exists"
     },
     {
-      "name": "PREVIEW_CONFIRMATION_SENT",
+      "name": "CONSENT_WITHDRAWN_AT",
       "action": "created"
+    },
+    {
+      "name": "CONSENT_WITHDRAWN_REASON",
+      "action": "created"
+    },
+    {
+      "name": "PREVIEW_CONFIRMATION_SENT",
+      "action": "skipped",
+      "reason": "already exists"
     },
     {
       "name": "CONSULTATION_STATUS",
@@ -139,179 +148,8 @@
   ],
   "lists": [],
   "pipeline": [],
-  "templates": [
-    {
-      "name": "txn.preview_confirm",
-      "action": "created",
-      "id": 70
-    },
-    {
-      "name": "wf1_free_preview.confirm",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf1_free_preview.day1_followup",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf1_free_preview.day3_demo",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf1_free_preview.day5_seo",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf1_free_preview.day7_consult",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf1_free_preview.day14_final",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf2_vsl_nurture.day0_intro",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf2_vsl_nurture.day2_problems",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf2_vsl_nurture.day4_benefits",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf2_vsl_nurture.day7_objections",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf2_vsl_nurture.day10_preview_invite",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf3_general_inquiry.confirm",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf3_general_inquiry.day3_service_followup",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf3_general_inquiry.day7_consult",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf4_website_audit.confirm",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf4_website_audit.day3_opportunities",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf4_website_audit.day7_next_steps",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf4_website_audit.day10_consult",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf5_proposal_followup.day2_followup",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf5_proposal_followup.day5_questions",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf5_proposal_followup.day10_value",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf5_proposal_followup.day14_final",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf6_customer_onboarding.welcome",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf6_customer_onboarding.day1_info",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf6_customer_onboarding.day3_expectations",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf6_customer_onboarding.day7_checkin",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf6_customer_onboarding.day14_status",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf7_reviews_referrals.completion_feedback",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf7_reviews_referrals.day14_review",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf7_reviews_referrals.day30_referral",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf8_lead_reactivation.day0_reintro",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf8_lead_reactivation.day7_opportunity",
-      "action": "skipped",
-      "reason": "already exists"
-    },
-    {
-      "name": "wf8_lead_reactivation.day14_preview_invite",
-      "action": "skipped",
-      "reason": "already exists"
-    }
-  ],
+  "templates": [],
   "workflows": [],
   "errors": [],
-  "finishedAt": "2026-12-02T20:55:10.355Z"
+  "finishedAt": "2026-12-02T22:09:00.966Z"
 }

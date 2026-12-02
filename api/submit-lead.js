@@ -209,6 +209,12 @@ function buildBrevoAttributes(payload) {
   for (const [payloadKey, brevoKey] of Object.entries(BREVO_ATTRIBUTE_MAP)) {
     const value = payload[payloadKey];
     if (value === "" || value === undefined || value === null) continue;
+    // Consent is only ever WRITTEN as true. An unticked box on a later form is not a withdrawal
+    // (CASL: consent stands until withdrawn), and writing false here would overwrite a contact's
+    // earlier consent — and, via the Brevo contactUpdated webhook (api/brevo-webhook.js), pull
+    // them out of their workflow. Withdrawal happens only via unsubscribe/spam, an explicit
+    // MARKETING_CONSENT=false set in Brevo, or scripts/withdraw-consent.mjs.
+    if (payloadKey === "marketing_consent" && value !== true) continue;
     attributes[brevoKey] = value;
   }
   return attributes;

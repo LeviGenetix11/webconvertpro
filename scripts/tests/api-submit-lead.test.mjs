@@ -153,6 +153,7 @@ async function run() {
     const sent = received[0] || {};
     check("opted-in list (23) is excluded when marketing_consent is not yes", !(sent.body.listIds || []).includes(23), JSON.stringify(sent.body.listIds));
     check("segment list (8) is still included regardless of consent", (sent.body.listIds || []).includes(8));
+    check("an unticked consent box does NOT write MARKETING_CONSENT=false (would overwrite earlier consent)", !("MARKETING_CONSENT" in (sent.body.attributes || {})), JSON.stringify(sent.body.attributes));
   });
 
   await withMockBrevo((method, url, bodyObj) => {

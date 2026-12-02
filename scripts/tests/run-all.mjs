@@ -98,6 +98,16 @@ async function main() {
     console.log("  ✗ api/check-bookings.js unit checks failed:\n" + bookingsTest.stdout + bookingsTest.stderr);
   }
 
+  console.log("\napi/brevo-webhook.js + consent withdrawal (no browser, no dev server — direct handler invocation)");
+  const consentTest = spawnSync(process.execPath, ["scripts/tests/api-brevo-webhook.test.mjs"], { encoding: "utf8" });
+  const consentTestOk = consentTest.status === 0;
+  results.push({ name: "api/brevo-webhook.js unit checks", pass: consentTestOk, error: consentTestOk ? undefined : `exit ${consentTest.status}\nSTDOUT:\n${consentTest.stdout}\nSTDERR:\n${consentTest.stderr}` });
+  if (consentTestOk) {
+    (consentTest.stdout.match(/^\s*✓.*$/gm) || []).forEach((line) => console.log(line));
+  } else {
+    console.log("  ✗ api/brevo-webhook.js unit checks failed:\n" + consentTest.stdout + consentTest.stderr);
+  }
+
   console.log("\napi/calendar-webhook.js + push channel (no browser, no dev server — direct handler invocation)");
   const webhookTest = spawnSync(process.execPath, ["scripts/tests/api-calendar-webhook.test.mjs"], { encoding: "utf8" });
   const webhookTestOk = webhookTest.status === 0;
