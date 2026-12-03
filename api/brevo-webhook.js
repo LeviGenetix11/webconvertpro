@@ -29,7 +29,9 @@ function queryKey(req) {
   try { return new URL(req.url, "https://x").searchParams.get("key"); } catch (e) { return null; }
 }
 
-const WITHDRAWAL_EVENTS = new Set(["unsubscribed", "spam"]);
+// Brevo registers events in camelCase but sends them snake_case (seen live: contact_updated,
+// list_addition), so every spelling is accepted.
+const WITHDRAWAL_EVENTS = new Set(["unsubscribed", "unsubscribe", "spam", "marked_as_spam", "complaint"]);
 const RECONCILE_EVENTS = new Set(["contactUpdated", "contact_updated", "listAddition", "list_addition"]);
 
 export default async function handler(req, res) {

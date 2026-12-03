@@ -95,6 +95,18 @@ async function run() {
     await handler(req([{ event: "opened", email: "a@b.com" }, { event: "unsubscribed", email: "a@b.com" }]), res);
     check("batched body: irrelevant events ignored, withdrawal processed", state.json.outcomes[0].action === "ignored" && puts(calls).length === 1);
   });
+  await withBrevo({ listIds: [6, 23], emailBlacklisted: true, attributes: { MARKETING_CONSENT: true } }, async (calls) => {
+    const { res } = fakeRes();
+    await handler(req({ event: "contact_updated", email: "a@b.com" }), res);
+    const p = puts(calls)[0];
+    check("snake_case contact_updated on a BLOCKLISTED contact (real unsubscribe) withdraws consent", p && p.body.attributes.MARKETING_CONSENT === false && p.body.attributes.CONSENT_WITHDRAWN_REASON === "blocklisted" && p.body.unlinkListIds[0] === 23);
+  });
+  await withBrevo({ listIds: [6, 25], attributes: { MARKETING_CONSENT: true } }, async (calls) => {
+    const { res } = fakeRes();
+    await handler(req({ event: "unsubscribe", email: "a@b.com" }), res);
+    check("'unsubscribe' (singular spelling) is handled as a withdrawal", puts(calls)[0] && puts(calls)[0].body.unlinkListIds[0] === 25);
+  });
+
   await withBrevo({}, async (calls) => {
     const { res, state } = fakeRes();
     await handler(req({ event: "unsubscribed", email: "gone@b.com" }), res);
