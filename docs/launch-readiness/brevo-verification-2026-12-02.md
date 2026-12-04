@@ -91,3 +91,18 @@ Not built yet. It's a new endpoint, so it needs your go-ahead.
    - Lead A (no consent, submitted from hero then contact): 1 confirmation (tpl 70, delivered), lists 6 and 8 only.
    - Lead B (consent, `home` form): 1 confirmation, lists 6, 8 and 23 (enrolled in #1, first email due in 1 day).
    - Both test contacts and deals deleted, and list 23 is back to 0.
+
+---
+
+# Consent-withdrawal enforcement and exit hardening: 2026-12-03/04
+- **Exit conditions:** #2–#8 now mirror the owner's #1 pattern (3 conditions, the Brevo maximum): stage-list addition, removal from own trigger list, `email_unsubscribed`. Steps and email copies were verified unchanged.
+- **Unexpected activation:** #2–#8 were found `active` after this change. They were deactivated via `PUT /automation/workflows/{id}/status {"status":"inactive"}`. A repeat of the identical PUT on an inactive workflow left it inactive, so the PUT wasn't the cause. All trigger lists were empty and nothing was sent.
+- **Webhook:** Brevo webhook 2719046 (marketing: unsubscribed, spam, contactUpdated, listAddition) → `api/brevo-webhook.js` (HMAC key in URL). Brevo sends these as `contact_updated` / `list_addition` (snake_case), and both spellings are handled. Blocklisted counts as withdrawn.
+- **Backend:** `submit-lead.js` never writes `MARKETING_CONSENT=false` from an unticked box.
+- **Live production tests** (3 consenting test leads on list 23, all deleted afterwards):
+  - Consent set to false in Brevo → removed from 23 within 10 s.
+  - Withdrawn contact re-added to 23 → removed within 10 s.
+  - Signed `unsubscribed` event → withdrawn, reason `unsubscribed`.
+  - `emailBlacklisted=true` (what a real unsubscribe sets) → withdrawn, reason `blocklisted`, removed from 23 within 10 s.
+- **Consultation Leads #10:** written only by the booking sync (Appointment Schedule marker) and by `set-lead-status.mjs consultation booked`. No form maps to it.
+- **Tests:** brevo-webhook 19/19, submit-lead 63/63, calendar 17/17, bookings 4/4, browser suite passing. One visual-audit failure occurred during a network outage, and a rerun was clean.

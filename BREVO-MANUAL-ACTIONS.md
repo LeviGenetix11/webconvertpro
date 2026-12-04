@@ -1,39 +1,40 @@
 # Brevo: your remaining manual actions
 
-Only what Brevo's API can't do, or what needs your decision. Last updated 2026-12-02, after the production go-live.
+Only what Brevo's API can't do, or what needs your decision. Last updated 2026-12-04.
 
-## Done (no action needed)
-- **Production go-live (2026-12-02):** the backend confirmation is live (`PREVIEW_CONFIRMATION_MODE=all`), the form routing fix is live, and workflow #1 was rebuilt without its confirm step with fresh email copies (71–75) carrying every fix. Verified on webconvertpro.com with two test leads (each got exactly one confirmation, then both were deleted).
-- **Exit conditions** on all workflows that need them, set via the API as "contact added to list":
+## Current protections (done, verified live; no action needed)
 
-| # | Workflow | Contact exits when added to |
-|---|---|---|
-| 1 | WCP — Free Website Preview Nurture #1 | Consultation Leads, Existing Customers |
-| 2 | General Inquiry Follow-up | Consultation Leads, Existing Customers |
-| 3 | VSL Lead Nurturing | Consultation Leads, Existing Customers |
-| 4 | Website Audit Follow-up | Consultation Leads, Existing Customers |
-| 5 | Proposal Follow-up | Existing Customers |
-| 6 | Customer Onboarding | Past Customers |
-| 7 | Reviews and Referrals | none (runs to the end) |
-| 8 | Lead Reactivation | Consultation Leads, Existing Customers |
+### Exit conditions (3 per workflow, the Brevo maximum)
+| # | Workflow | Status | Exits when contact is… |
+|---|---|---|---|
+| 1 | WCP — Free Website Preview Nurture #1 | active | added to Consultation Leads / Existing Customers · removed from #23 · unsubscribed |
+| 2 | General Inquiry Follow-up | inactive | added to Consultation Leads / Existing Customers · removed from #25 · unsubscribed |
+| 3 | VSL Lead Nurturing | inactive | added to Consultation Leads / Existing Customers · removed from #24 · unsubscribed |
+| 4 | Website Audit Follow-up | inactive | added to Consultation Leads / Existing Customers · removed from #26 · unsubscribed |
+| 5 | Proposal Follow-up | inactive | added to Existing Customers · removed from Proposal Sent #18 · unsubscribed |
+| 6 | Customer Onboarding | inactive | added to Past Customers · removed from Existing Customers #19 · unsubscribed |
+| 7 | Reviews and Referrals | inactive | removed from #27 · unsubscribed |
+| 8 | Lead Reactivation | inactive | added to Consultation Leads / Existing Customers · removed from #28 · unsubscribed |
 
-How contacts reach those lists:
-- **Consultation Leads:** automatically, within seconds of a booking (Google Calendar push → `api/calendar-webhook.js`), with the daily `api/check-bookings.js` run as a backstop.
-- **Existing / Past Customers:** run `node scripts/set-lead-status.mjs <email> customer active_customer` (or `past_customer`). It sets `CUSTOMER_STATUS` and adds the list in one step. If you add the contact to the list by hand in Brevo instead, set the status field too.
+### Consent withdrawal: enforced by the backend, so no 4th exit condition is needed
+Brevo webhook 2719046 → `api/brevo-webhook.js`. Whenever consent is withdrawn, the contact gets `MARKETING_CONSENT=false` and is removed from **every** opted-in list (#15, #22–#28) within seconds. That fires each workflow's "removed from trigger list" exit. Triggers:
+- **Unsubscribe link or spam complaint.** Brevo blocklists the contact, which is caught whatever the event is named. Brevo itself also stops promotional sends to them.
+- **You set `MARKETING_CONSENT` to false** on a contact in Brevo.
+- **A withdrawn contact added to an opted-in list** by mistake: removed again.
+- **Requests by phone or email:** `node scripts/withdraw-consent.mjs <email> [reason]`.
 
-## 1. Tell Claude whether you'd added exit conditions to workflow #1
-When workflow #1 was rebuilt, Brevo reported it **removed 3 existing exit conditions (ids 13, 14, 15)**. Claude didn't create those, so they were probably added by you in Brevo's editor. They were replaced with the list-based exits above. If yours did something different (e.g. an attribute or segment rule), re-add it in the editor or tell Claude what it was.
+The website only ever writes consent as *true*. An unticked box on a later form no longer overwrites earlier consent.
 
-## 2. Delete template 42
-`wf3_general_inquiry.confirm`, id 42: an orphan copy from an API test. Verified that no workflow references it. The API refuses to delete it. Templates → id 42 → delete.
+### Consultation Leads (#10) = confirmed bookings only
+Contacts are added only by the booking sync, for Google Appointment Schedule bookings (instant via push notification, with a daily backstop), or by `set-lead-status.mjs <email> consultation booked`. No website form adds to it, so general inquiries never land there. Don't add contacts to it by hand unless they've booked.
 
-## 3. Activate workflows 2–8 when ready
-All are inactive and verified against the config, with exits set. Suggested order:
-1. **Website Audit Follow-up** (the audit form now reaches it).
-2. **General Inquiry Follow-up** (calculators).
-3. **VSL Lead Nurturing.**
+## 1. Delete template 42
+`wf3_general_inquiry.confirm`, id 42: an orphan copy. No workflow references it, and the API refuses to delete it. Templates → id 42 → delete.
 
-Proposal Follow-up and Customer Onboarding send without marketing consent, as service email to people you're working with. Confirm you're comfortable with that first. Activating sends nothing on its own: each workflow only starts for contacts added to its trigger list afterwards.
+## 2. Fix the stray typo in brevo-setup/fix-unsubscribe-tag.mjs
+Its first function line reads `wdfunction loadEnvFile(path) {` (uncommitted, breaks the script). Run `git checkout -- brevo-setup/fix-unsubscribe-tag.mjs`. Claude was blocked from doing this itself.
 
-## 4. Fix a stray typo in brevo-setup/fix-unsubscribe-tag.mjs
-Its first function line reads `wdfunction loadEnvFile(path) {`. Two stray keystrokes break the script, and the change isn't committed. Run `git checkout -- brevo-setup/fix-unsubscribe-tag.mjs` to restore it (Claude was blocked from doing this itself).
+## 3. Activating workflows 2–8 (when you decide)
+Verification is complete: triggers, emails, delays, consent gating, re-entry off, exits as above. Each one only starts for contacts added to its trigger list after activation. Suggested order: Website Audit (#4), General Inquiry (#2), VSL (#3). Proposal Follow-up (#5) and Customer Onboarding (#6) send without marketing consent, as service email to people you're working with. Confirm you're comfortable with that first.
+
+**Note:** on 2026-12-03/04, #2–#8 were found **active** although none had been activated by Claude's API calls (tested: an identical update leaves status unchanged). They were switched back to inactive immediately. Their trigger lists were all empty, so nothing was sent. If you activated them in the editor, that was undone. Re-activate whichever you want.
