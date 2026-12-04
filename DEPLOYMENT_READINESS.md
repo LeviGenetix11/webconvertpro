@@ -240,3 +240,19 @@ Full list with explanations: `.env.example`. Production must have:
    - open the review link, send to yourself, and check the report email shows the score and CTAs
 6. Submit the homepage form, the contact form and the Playbook form. Each sends the right email.
 7. Delete the test contacts, deals and notes in Brevo.
+
+## 17. Production deployment record (2026-12-04)
+- **Deployed** on owner instruction: `7f8ec5f..00d4715`.
+- **Found and fixed during smoke tests:** an unanchored `locations/` rule in `.vercelignore` excluded `src/locations/` from uploads, so `/locations/` and the city pages returned 404 in production. Rules are now root-anchored, with a regression test (`scripts/tests/deploy-ignore.test.mjs`, 3/3).
+- **Pre-deploy:** full suite 41/41. The ignore-rule test was added and run separately afterwards.
+- **Production smoke tests, all passed:**
+  - All 90 sitemap URLs return 200.
+  - Old assessment and preview URLs 308-redirect.
+  - CSP is served and the site is indexable.
+  - `/api/health` reports no problems.
+  - The instant check works, and the cloud metadata address is blocked.
+  - Unauthenticated webhook, cron and review requests get 401.
+  - The booking cron ran and renewed the push channel.
+  - A live Visibility Report lead got template 86, an owner task and an audit draft (13 findings, PageSpeed measured).
+  - A contact-form lead got template 70, and a Playbook lead got template 82.
+  - All test contacts, deals and notes were deleted.
