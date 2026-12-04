@@ -70,7 +70,8 @@ async function mockLeadSubmit(page, { status = 200, delayMs = 0, body = '{"ok":t
 }
 
 async function fillHeroForm(page, overrides = {}) {
-  const v = { business: "Test Co", trade: "Roofing", city: "Whitby", email: "test@example.com", ...overrides };
+  const v = { name: "Test Person", business: "Test Co", trade: "Roofing", city: "Whitby", email: "test@example.com", ...overrides };
+  if (v.name !== null) await page.fill("#h-name", v.name);
   if (v.business !== null) await page.fill("#h-business", v.business);
   if (v.trade !== null) await page.selectOption("#h-trade", v.trade);
   if (v.city !== null) await page.fill("#h-city", v.city);
@@ -163,6 +164,28 @@ async function main() {
     await page.click('[data-track-cta="hero_submit"]');
     await page.waitForTimeout(300);
     assert(mock.count === 0, "a request was sent despite a missing required field");
+    await page.close();
+  });
+
+  await record("missing name blocks submission (name is required)", async () => {
+    const page = await browser.newPage();
+    const mock = await mockLeadSubmit(page);
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await fillHeroForm(page, { name: null });
+    await page.click('[data-track-cta="hero_submit"]');
+    await page.waitForTimeout(300);
+    assert(mock.count === 0, "a request was sent without a name");
+    await page.close();
+  });
+
+  await record("name + email alone is enough to submit (every other field optional)", async () => {
+    const page = await browser.newPage();
+    const mock = await mockLeadSubmit(page, { status: 200 });
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await fillHeroForm(page, { business: null, trade: null, city: null });
+    await page.click('[data-track-cta="hero_submit"]');
+    await page.waitForSelector(".form-status--success", { timeout: 5000 });
+    assert(mock.count === 1, `expected exactly 1 request, got ${mock.count}`);
     await page.close();
   });
 
@@ -449,6 +472,7 @@ async function main() {
     const page = await browser.newPage();
     const mock = await mockLeadSubmit(page, { status: 200 });
     await page.goto(BASE + "/preview/", { waitUntil: "networkidle" });
+    await page.fill("#v-name", "Test Person");
     await page.fill("#v-business", "Test Co");
     await page.selectOption("#v-trade", "Roofing");
     await page.fill("#v-city", "Whitby");

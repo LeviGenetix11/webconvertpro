@@ -97,13 +97,14 @@ mobileCtaLabel: "Request my preview"
       <p class="fine full">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
       <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
     {%- endif %}
-      <div><label for="bp-business">Business name <span class="req" aria-hidden="true">*</span></label><input id="bp-business" name="business" autocomplete="organization" required aria-required="true"></div>
-      <div><label for="bp-trade">Industry <span class="req" aria-hidden="true">*</span></label><input id="bp-trade" name="trade" placeholder="e.g. roofing, HVAC, renovations" required aria-required="true"></div>
+      <div><label for="bp-business">Business name <span>(optional)</span></label><input id="bp-business" name="business" autocomplete="organization"></div>
+      <div><label for="bp-trade">Industry <span>(optional)</span></label><input id="bp-trade" name="trade" placeholder="e.g. roofing, HVAC, renovations"></div>
       <div><label for="bp-site">Existing website <span>(optional)</span></label><input id="bp-site" name="website" inputmode="url" placeholder="yourbusiness.ca"></div>
       <div><label for="bp-style">Preferred visual style <span>(optional)</span></label><input id="bp-style" name="style" placeholder="e.g. bold, modern, traditional"></div>
       <div><label for="bp-colours">Preferred colours <span>(optional)</span></label><input id="bp-colours" name="colours" placeholder="e.g. navy and orange"></div>
       <div><label for="bp-objective">Main branding goal <span>(optional)</span></label><input id="bp-objective" name="objective" placeholder="e.g. look more established"></div>
       <div class="full"><label for="bp-logo">Upload your existing logo <span>(optional, under 5MB)</span></label><input id="bp-logo" type="file" name="logo" accept="image/png,image/jpeg,image/svg+xml,.pdf,.ai,.eps"></div>
+      <div><label for="bp-name">Your name <span class="req" aria-hidden="true">*</span></label><input id="bp-name" name="name" autocomplete="name" required aria-required="true"></div>
       <div><label for="bp-email">Email <span class="req" aria-hidden="true">*</span></label><input id="bp-email" type="email" name="email" autocomplete="email" required aria-required="true"></div>
       <div><label for="bp-phone">Phone <span>(optional)</span></label><input id="bp-phone" type="tel" name="phone" autocomplete="tel"></div>
       <div class="full"><label class="consent-row"><input type="checkbox" name="marketing_consent" value="yes"> Also send me occasional practical tips for home improvement businesses. Unsubscribe any time.</label></div>

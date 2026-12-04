@@ -103,6 +103,7 @@ nav: "/tools/"
       <input type="hidden" name="scenario" id="m-scenario-field">
       {%- include "partials/lead-attribution-fields.njk" %}
       <p class="hidden"><label>Leave this empty <input name="_hp"></label></p>
+      <div class="full"><label for="m-name">Your name</label><input id="m-name" name="name" autocomplete="name" required aria-required="true"></div>
       <div class="full"><label for="m-email">Email</label><input id="m-email" type="email" name="email" autocomplete="email" required aria-required="true"></div>
       <div class="full"><label class="consent-row"><input type="checkbox" name="marketing_consent" value="yes"> Also send me occasional practical tips for home improvement businesses. Unsubscribe any time.</label></div>
       <div class="full"><button class="btn btn--primary" type="submit">Email me my results</button></div>

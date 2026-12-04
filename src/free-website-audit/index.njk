@@ -130,8 +130,8 @@ mobileCtaLabel: "Get my free audit"
       {%- include "partials/lead-attribution-fields.njk" %}
       <p class="fine full">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
       <p class="hidden"><label>Leave this empty <input name="_hp"></label></p>
-      <div class="full"><label for="wa-url">Website URL <span class="req" aria-hidden="true">*</span></label><input id="wa-url" name="website" inputmode="url" placeholder="yourbusiness.ca" required aria-required="true"></div>
-      <div><label for="wa-business">Business name <span class="req" aria-hidden="true">*</span></label><input id="wa-business" name="business" autocomplete="organization" required aria-required="true"></div>
+      <div class="full"><label for="wa-url">Website URL <span>(optional, but we need it to run the audit, so we'll ask if it's blank)</span></label><input id="wa-url" name="website" inputmode="url" placeholder="yourbusiness.ca"></div>
+      <div><label for="wa-business">Business name <span>(optional)</span></label><input id="wa-business" name="business" autocomplete="organization"></div>
       <div><label for="wa-name">Your name <span class="req" aria-hidden="true">*</span></label><input id="wa-name" name="name" autocomplete="name" required aria-required="true"></div>
       <div><label for="wa-email">Email <span class="req" aria-hidden="true">*</span></label><input id="wa-email" type="email" name="email" autocomplete="email" required aria-required="true"></div>
       <div><label for="wa-phone">Phone <span>(optional)</span></label><input id="wa-phone" type="tel" name="phone" autocomplete="tel"></div>

@@ -41,9 +41,9 @@ vsl:
         <input type="hidden" name="_redirect" value="/preview/thanks/">
         {%- include "partials/lead-attribution-fields.njk" %}
         <p class="hidden"><label>Leave this empty <input name="_hp"></label></p>
-        <div class="full"><label for="v-business">Business name <span class="req" aria-hidden="true">*</span></label><input id="v-business" name="business" autocomplete="organization" required aria-required="true"></div>
-        <div><label for="v-trade">Industry <span class="req" aria-hidden="true">*</span></label>
-          <select id="v-trade" name="trade" required aria-required="true">
+        <div class="full"><label for="v-business">Business name <span>(optional)</span></label><input id="v-business" name="business" autocomplete="organization"></div>
+        <div><label for="v-trade">Industry <span>(optional)</span></label>
+          <select id="v-trade" name="trade">
             <option value="" disabled selected>Select one</option>
             <option>General contracting</option>
             <option>Renovations</option>
@@ -57,7 +57,8 @@ vsl:
             <option>Other</option>
           </select>
         </div>
-        <div><label for="v-city">Service area <span class="req" aria-hidden="true">*</span></label><input id="v-city" name="city" placeholder="e.g. Whitby" required aria-required="true"></div>
+        <div><label for="v-city">Service area <span>(optional)</span></label><input id="v-city" name="city" placeholder="e.g. Whitby"></div>
+        <div><label for="v-name">Your name <span class="req" aria-hidden="true">*</span></label><input id="v-name" name="name" autocomplete="name" required aria-required="true"></div>
         <div><label for="v-email">Email <span class="req" aria-hidden="true">*</span></label><input id="v-email" type="email" name="email" autocomplete="email" required aria-required="true"></div>
         <div><label for="v-phone">Phone <span>(optional)</span></label><input id="v-phone" type="tel" name="phone" autocomplete="tel"></div>
         <div class="full"><label for="v-site">Current website <span>(optional — leave blank if you don't have one)</span></label><input id="v-site" name="website" inputmode="url" placeholder="yourbusiness.ca"></div>

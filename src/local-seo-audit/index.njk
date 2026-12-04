@@ -92,11 +92,12 @@ mobileCtaLabel: "Get my free report"
       {%- include "partials/lead-attribution-fields.njk" %}
       <p class="fine full">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
       <p class="hidden"><label>Leave this empty <input name="_hp"></label></p>
-      <div><label for="ls-business">Business name <span class="req" aria-hidden="true">*</span></label><input id="ls-business" name="business" autocomplete="organization" required aria-required="true"></div>
-      <div><label for="ls-city">City or service area <span class="req" aria-hidden="true">*</span></label><input id="ls-city" name="city" placeholder="e.g. Whitby" required aria-required="true"></div>
-      <div><label for="ls-trade">Business industry <span class="req" aria-hidden="true">*</span></label><input id="ls-trade" name="trade" placeholder="e.g. roofing, HVAC, renovations" required aria-required="true"></div>
+      <div><label for="ls-business">Business name <span>(optional)</span></label><input id="ls-business" name="business" autocomplete="organization"></div>
+      <div><label for="ls-city">City or service area <span>(optional)</span></label><input id="ls-city" name="city" placeholder="e.g. Whitby"></div>
+      <div><label for="ls-trade">Business industry <span>(optional)</span></label><input id="ls-trade" name="trade" placeholder="e.g. roofing, HVAC, renovations"></div>
       <div><label for="ls-site">Website URL <span>(optional)</span></label><input id="ls-site" name="website" inputmode="url" placeholder="yourbusiness.ca"></div>
       <div class="full"><label for="ls-gbp">Google Business Profile link <span>(optional, if you have one)</span></label><input id="ls-gbp" name="gbp_url" inputmode="url" placeholder="g.page/yourbusiness"></div>
+      <div><label for="ls-name">Your name <span class="req" aria-hidden="true">*</span></label><input id="ls-name" name="name" autocomplete="name" required aria-required="true"></div>
       <div><label for="ls-email">Email <span class="req" aria-hidden="true">*</span></label><input id="ls-email" type="email" name="email" autocomplete="email" required aria-required="true"></div>
       <div><label for="ls-phone">Phone <span>(optional)</span></label><input id="ls-phone" type="tel" name="phone" autocomplete="tel"></div>
       <div class="full"><label class="consent-row"><input type="checkbox" name="marketing_consent" value="yes"> Also send me occasional practical tips for home improvement businesses. Unsubscribe any time.</label></div>

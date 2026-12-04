@@ -65,11 +65,12 @@ mobileCtaLabel: "Request my comparison"
       {%- include "partials/lead-attribution-fields.njk" %}
       <p class="fine full">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
       <p class="hidden"><label>Leave this empty <input name="_hp"></label></p>
-      <div><label for="ca-business">Your business name <span class="req" aria-hidden="true">*</span></label><input id="ca-business" name="business" autocomplete="organization" required aria-required="true"></div>
-      <div><label for="ca-trade">Industry <span class="req" aria-hidden="true">*</span></label><input id="ca-trade" name="trade" placeholder="e.g. roofing, HVAC, renovations" required aria-required="true"></div>
-      <div><label for="ca-city">City or service area <span class="req" aria-hidden="true">*</span></label><input id="ca-city" name="city" placeholder="e.g. Whitby" required aria-required="true"></div>
+      <div><label for="ca-business">Your business name <span>(optional)</span></label><input id="ca-business" name="business" autocomplete="organization"></div>
+      <div><label for="ca-trade">Industry <span>(optional)</span></label><input id="ca-trade" name="trade" placeholder="e.g. roofing, HVAC, renovations"></div>
+      <div><label for="ca-city">City or service area <span>(optional)</span></label><input id="ca-city" name="city" placeholder="e.g. Whitby"></div>
       <div><label for="ca-site">Your website URL <span>(optional)</span></label><input id="ca-site" name="website" inputmode="url" placeholder="yourbusiness.ca"></div>
       <div class="full"><label for="ca-competitors">Up to three competitors <span>(optional — leave blank and we'll identify them)</span></label><textarea id="ca-competitors" name="competitors" placeholder="Competitor names or website URLs, one per line"></textarea></div>
+      <div><label for="ca-name">Your name <span class="req" aria-hidden="true">*</span></label><input id="ca-name" name="name" autocomplete="name" required aria-required="true"></div>
       <div><label for="ca-email">Email <span class="req" aria-hidden="true">*</span></label><input id="ca-email" type="email" name="email" autocomplete="email" required aria-required="true"></div>
       <div><label for="ca-phone">Phone <span>(optional)</span></label><input id="ca-phone" type="tel" name="phone" autocomplete="tel"></div>
       <div class="full"><label class="consent-row"><input type="checkbox" name="marketing_consent" value="yes"> Also send me occasional practical tips for home improvement businesses. Unsubscribe any time.</label></div>

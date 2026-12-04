@@ -79,11 +79,12 @@ mobileCtaLabel: "Check my listings"
       {%- include "partials/lead-attribution-fields.njk" %}
       <p class="fine full">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
       <p class="hidden"><label>Leave this empty <input name="_hp"></label></p>
-      <div><label for="ds-business">Business name <span class="req" aria-hidden="true">*</span></label><input id="ds-business" name="business" autocomplete="organization" required aria-required="true"></div>
-      <div><label for="ds-area">Service area or address <span class="req" aria-hidden="true">*</span></label><input id="ds-area" name="service_area" placeholder="e.g. Whitby and Durham Region" required aria-required="true"></div>
-      <div><label for="ds-phone">Phone <span class="req" aria-hidden="true">*</span></label><input id="ds-phone" type="tel" name="phone" autocomplete="tel" required aria-required="true"></div>
-      <div><label for="ds-category">Business category <span class="req" aria-hidden="true">*</span></label><input id="ds-category" name="trade" placeholder="e.g. roofing, HVAC, renovations" required aria-required="true"></div>
+      <div><label for="ds-business">Business name <span>(optional)</span></label><input id="ds-business" name="business" autocomplete="organization"></div>
+      <div><label for="ds-area">Service area or address <span>(optional)</span></label><input id="ds-area" name="service_area" placeholder="e.g. Whitby and Durham Region"></div>
+      <div><label for="ds-phone">Phone <span>(optional, but listings are matched on it, so the scan is more accurate with it)</span></label><input id="ds-phone" type="tel" name="phone" autocomplete="tel"></div>
+      <div><label for="ds-category">Business category <span>(optional)</span></label><input id="ds-category" name="trade" placeholder="e.g. roofing, HVAC, renovations"></div>
       <div class="full"><label for="ds-site">Website URL <span>(optional)</span></label><input id="ds-site" name="website" inputmode="url" placeholder="yourbusiness.ca"></div>
+      <div class="full"><label for="ds-name">Your name <span class="req" aria-hidden="true">*</span></label><input id="ds-name" name="name" autocomplete="name" required aria-required="true"></div>
       <div class="full"><label for="ds-email">Email <span class="req" aria-hidden="true">*</span></label><input id="ds-email" type="email" name="email" autocomplete="email" required aria-required="true"></div>
       <div class="full"><label class="consent-row"><input type="checkbox" name="marketing_consent" value="yes"> Also send me occasional practical tips for home improvement businesses. Unsubscribe any time.</label></div>
       <div class="full"><button class="btn btn--primary" type="submit">Check my business listings</button></div>
