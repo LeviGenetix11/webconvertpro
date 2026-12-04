@@ -33,7 +33,7 @@ const BASE = `http://localhost:${server.address().port}`;
 // upgrade-insecure-requests would rewrite http://localhost subresources to https; strip it for the local server only.
 globalHeaders["Content-Security-Policy"] = globalHeaders["Content-Security-Policy"].replace(/;\s*upgrade-insecure-requests/, "");
 
-const pages = ["/", "/locations/", "/about/", "/free-visibility-report/", "/visibility-report-methodology/", "/tools/website-opportunity-calculator/", "/tools/missed-call-calculator/", "/local-seo/", "/services/", "/blog/", "/blog/local-seo-for-small-business/", "/roofing/", "/contact/", "/branding/"];
+const pages = ["/", "/locations/", "/locations/pickering/", "/locations/greater-toronto-area/", "/about/", "/free-visibility-report/", "/visibility-report-methodology/", "/tools/website-opportunity-calculator/", "/tools/missed-call-calculator/", "/local-seo/", "/services/", "/blog/", "/blog/local-seo-for-small-business/", "/roofing/", "/contact/", "/branding/"];
 const browser = await chromium.launch();
 try {
   const context = await browser.newContext();

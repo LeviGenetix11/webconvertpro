@@ -30,7 +30,7 @@
       </div>
       <div>
         <h2>Areas we serve</h2>
-        <ul><li><a href="/locations/">All service areas</a></li>{% for a in site.areas %}<li><a href="/locations/#{{ a | lower | replace(' ', '-') }}">{{ a }}</a></li>{% endfor %}</ul>
+        <ul><li><a href="/locations/">All service areas</a></li>{% for a in site.areas %}{% set link = "/locations/#" + (a | lower | replace(" ", "-")) %}{% for cp in cityPages %}{% if cp.name == a %}{% set link = "/locations/" + cp.slug + "/" %}{% endif %}{% endfor %}<li><a href="{{ link }}">{{ a }}</a></li>{% endfor %}<li><a href="/locations/greater-toronto-area/">Greater Toronto Area</a></li></ul>
       </div>
       <div>
         <h2>Company</h2>

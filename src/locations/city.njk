@@ -1,0 +1,94 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: cityPages
+  size: 1
+  alias: c
+  addAllPagesToCollections: true
+permalink: "/locations/{{ c.slug }}/"
+eleventyComputed:
+  title: "Digital Marketing & SEO for Contractors in {{ c.inName or c.name }} | WebConvertPro"
+  description: "Local SEO, Google Business Profile, websites and content that help {{ c.name }} customers find your home improvement business. Free Visibility Report."
+---
+{#- One page per entry in _data/cityPages.js. Copy lives in the data file, so each city has its
+    own intro, context, searches, communities and FAQs. Service-area business: no LocalBusiness
+    entity or address per city. The Service's areaServed names the city. -#}
+{%- set sharedFaq = [
+  { q: "Can you guarantee my business will rank first in " + c.name + "?", a: "No, and nobody honestly can. Rankings depend on your competition, location, relevance and the condition of your website and profile. We focus on what you control and report plainly on what changes." }
+] %}
+{%- set allFaq = c.faq.concat(sharedFaq) %}
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/"}, {"@type": "ListItem", "position": 2, "name": "Locations", "item": "{{ site.url }}/locations/"}, {"@type": "ListItem", "position": 3, "name": {{ c.name | dump | safe }}, "item": "{{ site.url }}/locations/{{ c.slug }}/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": {{ ("Digital marketing and local SEO for contractors in " + c.name) | dump | safe }}, "serviceType": "Digital marketing and local SEO for home improvement businesses", "provider": {"@id": "{{ site.url }}/#business"}, "areaServed": {"@type": "{{ 'City' if c.kind == 'city' else 'AdministrativeArea' }}", "name": {{ (c.name + ", Ontario") | dump | safe }}}, "audience": {"@type": "BusinessAudience", "audienceType": "Contractors and home improvement businesses"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{% for f in allFaq %}{"@type": "Question", "name": {{ f.q | dump | safe }}, "acceptedAnswer": {"@type": "Answer", "text": {{ f.a | dump | safe }}}}{% if not loop.last %}, {% endif %}{% endfor %}]}</script>
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/locations/">Locations</a> / {{ c.name }}</nav>
+    <span class="eyebrow">{% if c.home %}Our home base{% elif c.kind == "region" %}Service area{% else %}{{ c.region }}{% endif %}</span>
+    <h1>Digital Marketing &amp; SEO for Contractors in {{ c.inName or c.name }}</h1>
+    <p class="lede">Helping {{ c.name }} businesses get found, build trust and generate more opportunities. {{ c.intro }}</p>
+    <div class="btn-row"><a class="btn btn--primary" href="#visibility-report" data-track-cta="city_{{ c.slug }}_report">Get My Free Visibility Report</a><a class="btn btn--ghost" href="/services/">Explore Our Services</a></div>
+    <p class="hero-trust-note">Personalized recommendations. No commitment.{% if not c.home %} Based in Ajax, working with {{ c.name }} businesses.{% endif %}</p>
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="local-h">
+  <div class="wrap split">
+    <div><h2 id="local-h">Getting found in {{ c.name }}</h2></div>
+    <div>
+      {% for para in c.context %}<p>{{ para }}</p>{% endfor %}
+      {% if c.extraLink %}<p><a href="{{ c.extraLink.href }}">{{ c.extraLink.label }}</a></p>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="search-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="search-h">What {{ c.name }} customers search for</h2>
+      <p class="lede">Illustrations of how homeowners search here, not measured search volumes.</p>
+    </div>
+    <ul class="search-examples">{% for s in c.searches %}<li><span aria-hidden="true">⌕</span> {{ s }}</li>{% endfor %}</ul>
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="help-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="help-h">How we help {{ c.name }} contractors grow</h2></div>
+    <div class="areas">{% for s in serviceList.items %}<a href="{{ s.href }}"><span>{{ s.title }}</span></a>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="areas-in-h">
+  <div class="wrap related-cols">
+    <div>
+      <h2 id="areas-in-h" style="font-size:1.4rem">{% if c.kind == "region" %}Areas we cover{% else %}Communities we cover in and around {{ c.name }}{% endif %}</h2>
+      <div class="areas">{% for a in c.communities %}<span>{{ a }}</span>{% endfor %}</div>
+    </div>
+    <div>
+      <h2 style="font-size:1.4rem">Trades we work with in {{ c.name }}</h2>
+      <div class="areas">{% for t in trades %}<a href="/{{ t.slug }}/"><span>{{ t.name }}</span></a>{% endfor %}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="city-faq-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="city-faq-h">Questions from {{ c.name }} business owners</h2></div>
+    <div class="faq">{% for f in allFaq %}<details><summary>{{ f.q }}</summary><div><p>{{ f.a }}</p></div></details>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="nearby-h">
+  <div class="wrap">
+    <h2 id="nearby-h" style="font-size:1.4rem">Nearby service areas</h2>
+    <div class="areas">
+      {%- for p in cityPages %}{% if p.slug in c.nearby %}<a href="/locations/{{ p.slug }}/"><span>{{ p.name }}</span></a>{% endif %}{% endfor %}
+      <a href="/locations/"><span>All service areas</span></a>
+    </div>
+  </div>
+</section>
+
+{%- set ctaHeading = "See how visible your business is in " + c.name %}
+{%- set ctaSub = "We'll review how your business shows up when " + c.name + " customers search, compare you with the competitors they see first, and send personalised recommendations within two business days." %}
+{% include "partials/assessment-cta.njk" %}

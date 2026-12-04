@@ -63,7 +63,7 @@ Original condition (now met): `LEAD_EMAILS_MODE=on` set in Vercel Production bef
 | Bot protection | ⚠️ Partial | Honeypots + rate limits. No CAPTCHA/Turnstile (P1). |
 | Error monitoring | ⚠️ Partial | Structured JSON logs (no PII) + `/api/health`. Vercel Hobby keeps logs ~1 h. No Sentry (P2). |
 | Navigation: Locations top-level, mega menus | ⏸️ Deferred by owner | "Keep the nav as is for now" (2026-12-04). Locations is reachable from Services → Service areas and the footer. |
-| City location pages | ✅ Decision: keep as before | Owner 2026-12-04: keep the `/locations/` region → town layout (Durham Region: Ajax, Pickering, …). No individual city pages. Existing `/web-design/<city>/` stubs stay `noindex`. |
+| City location pages | ✅ Built 2026-12-04 (owner request) | 13 pages at `/locations/<slug>/`: Ajax, Pickering, Whitby, Oshawa, Scarborough, Toronto, Markham, Vaughan, Richmond Hill, Mississauga, Brampton, plus Durham Region and Greater Toronto Area hubs. Data in `src/_data/cityPages.js`, template `src/locations/city.njk`. Each page has its own local copy (average text overlap between pages 22%). No fake addresses and no per-city LocalBusiness: Service schema with `areaServed`. The `/locations/` region → town layout is kept, with town pills linking to the pages. All 13 are in the sitemap. The remaining 21 towns stay as plain pills until they get genuinely local copy. The `/web-design/<city>/` stubs stay `noindex`. |
 | Terms page | ⚠️ Temporary | `/terms/` added at the owner's request (interim terms built only from facts already on the site), linked in the footer. Must be replaced by lawyer-reviewed terms. |
 
 ## 3. Completed fixes in this audit

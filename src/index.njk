@@ -309,7 +309,8 @@ transparentHeader: true
       <h2 id="areas-h">Helping home improvement businesses across the GTA and Durham Region</h2>
       <p class="lede">We're based in Ajax and work with contractors throughout the Greater Toronto Area, mostly remotely and by phone, with in-person meetings where it makes sense:</p>
     </div>
-    <div class="areas"><span>Durham Region</span><span>Toronto</span><span>York Region</span><span>Peel Region</span><span>Halton Region</span><span>Ajax</span><span>Pickering</span><span>Whitby</span><span>Oshawa</span><span>Scarborough</span><span>Markham</span><span>Vaughan</span><span>Richmond Hill</span><span>Mississauga</span><span>Brampton</span><span>Oakville</span></div>
+    {#- Areas with their own page link to it (_data/cityPages.js); the rest stay plain. -#}
+    <div class="areas">{% for a in ["Durham Region", "Toronto", "York Region", "Peel Region", "Halton Region", "Ajax", "Pickering", "Whitby", "Oshawa", "Scarborough", "Markham", "Vaughan", "Richmond Hill", "Mississauga", "Brampton", "Oakville"] %}{% set link = "" %}{% for cp in cityPages %}{% if cp.name == a %}{% set link = "/locations/" + cp.slug + "/" %}{% endif %}{% endfor %}{% if link %}<a href="{{ link }}"><span>{{ a }}</span></a>{% else %}<span>{{ a }}</span>{% endif %}{% endfor %}</div>
     <p style="margin-top:18px"><a href="/locations/">See all the areas we serve</a></p>
   </div>
 </section>

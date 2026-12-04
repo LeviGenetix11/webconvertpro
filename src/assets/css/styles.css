@@ -909,3 +909,8 @@ body.ba-lock { overflow: hidden; }
 .method-table ul { margin: 0; padding-left: 18px; }
 .qc-row .btn { width: auto; flex: 0 0 auto; } .qc-row input { flex: 1 1 260px; }
 @media (max-width: 560px) { .qc-row .btn { width: 100%; } .qc-row input { flex-basis: auto; } }
+/* City pages: example searches shown as search-bar chips */
+.search-examples { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.search-examples li { background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: 12px 20px; font-weight: 600; box-shadow: 0 6px 18px -14px rgba(16,29,53,.35); }
+.search-examples li span { color: var(--cobalt); margin-right: 6px; }
+.region-card h3 a { color: inherit; text-decoration: none; } .region-card h3 a:hover, .region-card h3 a:focus-visible { text-decoration: underline; }
