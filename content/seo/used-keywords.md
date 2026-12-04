@@ -202,5 +202,6 @@ After `/blog` or `/service` publishes a page, append a new `###` section here in
 
 ### digital marketing / SEO for contractors in <city> (location pages)
 - **Pages:** `/locations/<slug>/` for Ajax, Pickering, Whitby, Oshawa, Scarborough, Toronto, Markham, Vaughan, Richmond Hill, Mississauga, Brampton, plus region hubs `/locations/durham-region/` and `/locations/greater-toronto-area/` (added 2026-12-04 at the owner's request).
+- **Update:** all remaining towns on `/locations/` plus York, Peel and Halton Region hubs were added the same day at the owner's request (37 location pages; average overlap 25%).
 - **Type:** Location pages, generated from `src/_data/cityPages.js` by `src/locations/city.njk`. Each has its own intro, context, example searches, communities and FAQs (measured 2026-12-04: average 5-word-shingle overlap between pages 22%).
 - **Note:** unverified themes. Distinct from `/web-design-ajax/` ("web design ajax"), which `/locations/ajax/` links to. Don't add `/locations/<city>/` pages without genuinely local copy (see the rules at the top of `cityPages.js`).
