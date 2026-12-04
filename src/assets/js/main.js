@@ -73,6 +73,7 @@
 //   form_start            { form_id }            — first focus in a lead form
 //   form_submit           { form_id }            — CONFIRMED success only (Formspree returned ok)
 //   form_error            { form_id, reason }    — reason: "validation" | "server" | "network"
+//   assessment_requested   { form_id }            — the free online visibility assessment form succeeded (primary offer)
 //   preview_requested      { form_id }            — any "free preview" form succeeded
 //   audit_requested        { form_id }            — the free website audit form succeeded
 //   resource_download       { form_id }            — a lead-magnet/report/tool request succeeded
@@ -113,7 +114,7 @@
 
   // These are the events that represent a real business conversion (not just UI interaction) —
   // the only ones that also fire a Google Ads conversion, when an Ads ID/label is configured.
-  var ADS_CONVERSION_EVENTS = { preview_requested: 1, audit_requested: 1, resource_download: 1, appointment_booked: 1 };
+  var ADS_CONVERSION_EVENTS = { assessment_requested: 1, preview_requested: 1, audit_requested: 1, resource_download: 1, appointment_booked: 1 };
   var firedOnce = {};
   function track(name, extra) {
     var payload = {};
@@ -146,6 +147,7 @@
   // these named resource magnets — see docs/analytics-setup.md for the full taxonomy writeup.
   var RESOURCE_FORMS = { growth_playbook: 1, directory_scan: 1, local_seo_audit: 1, competitor_analysis: 1, growth_assessment: 1, branding_preview: 1, calculator: 1 };
   function conversionEventFor(formId) {
+    if (formId === "visibility_assessment") return "assessment_requested";
     if (formId === "website_audit") return "audit_requested";
     if (RESOURCE_FORMS[formId]) return "resource_download";
     return "preview_requested";
@@ -155,6 +157,7 @@
   // Personalised work is checked by a person first, so these never claim it's already in the inbox.
   var CONFIRM = "You'll get a confirmation email in the next few minutes";
   var SUCCESS_NOTE = {
+    visibility_assessment: CONFIRM + ", and your personalised recommendations within two business days.",
     hero: CONFIRM + ", and your homepage preview within one business day.",
     preview: CONFIRM + ", and your homepage preview within one business day.",
     website_audit: CONFIRM + ", and your website audit within one business day.",
@@ -449,4 +452,31 @@
     });
   }, { threshold: .15 });
   targets.forEach(function (el) { el.classList.add('reveal-ready'); io.observe(el); });
+})();
+
+// Conditional form fields — progressive enhancement. A wrapper with data-show-when="field=value"
+// (e.g. data-show-when="has_website=yes") is shown only while that field has that value. Without
+// JS every field stays visible, so the form still works. Hidden fields are disabled so they aren't
+// submitted half-filled, and re-enabled when shown again.
+(function () {
+  var wrappers = document.querySelectorAll('[data-show-when]');
+  if (!wrappers.length) return;
+  wrappers.forEach(function (w) {
+    var parts = w.getAttribute('data-show-when').split('=');
+    var form = w.closest('form');
+    if (!form || parts.length !== 2) return;
+    function current() {
+      var checked = form.querySelector('[name="' + parts[0] + '"]:checked');
+      if (checked) return checked.value;
+      var field = form.querySelector('select[name="' + parts[0] + '"]');
+      return field ? field.value : '';
+    }
+    function sync() {
+      var show = current() === parts[1];
+      w.hidden = !show;
+      w.querySelectorAll('input, select, textarea').forEach(function (f) { f.disabled = !show; });
+    }
+    form.querySelectorAll('[name="' + parts[0] + '"]').forEach(function (f) { f.addEventListener('change', sync); });
+    sync();
+  });
 })();

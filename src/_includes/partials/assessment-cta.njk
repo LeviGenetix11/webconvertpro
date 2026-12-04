@@ -1,0 +1,16 @@
+{#- Assessment form section for service/industry/hub pages. Optional: ctaHeading, ctaSub, vaIdPrefix. -#}
+<section class="section section--ink" id="visibility-assessment" aria-labelledby="assess-cta-h">
+  <div class="wrap lead">
+    <div class="lead-copy">
+      <span class="eyebrow" style="color:var(--green)">Free, personalised, no commitment</span>
+      <h2 id="assess-cta-h">{{ ctaHeading or "Find out how easily customers can find you" }}</h2>
+      <p class="lede">{{ ctaSub or "Tell us about your business. A real person reviews your website, Google Business Profile and local search visibility and sends you personalised recommendations within two business days." }}</p>
+      <ul>
+        <li>Useful whether or not you have a website</li>
+        <li>Only your name and email are required</li>
+        <li>We never promise rankings we can't control</li>
+      </ul>
+    </div>
+    {% include "partials/visibility-form.njk" %}
+  </div>
+</section>

@@ -4,7 +4,7 @@ Strategic rules. For the pre-publish checklist, see `content/seo/seo-checklist.m
 
 ## The two tactics that actually move the needle
 1. **Blog posts for topical authority.** Informational keywords (how much, how to, what to put on...) build trust signals and pass link equity to service pages. They rarely convert directly — that's not their job.
-2. **Service pages for money keywords.** Commercial-intent keywords (someone searching to hire, not to learn) go on dedicated landing pages built to convert, not just rank. `/web-design/`, `/starter/`, `/google-business-profile/`, `/social-media/` are the core set; city-specific variants are the "zipper" expansion below.
+2. **Service pages for money keywords.** Commercial-intent keywords (someone searching to hire, not to learn) go on dedicated landing pages built to convert, not just rank. `/web-design/`, `/starter/`, `/local-seo/`, `/google-business-profile/`, `/content-marketing/`, `/website-optimization/`, `/business-directory-listings/`, `/branding/` and `/social-media/` are the core set (since the 2026-12-04 repositioning the homepage targets "digital marketing for contractors", not web design); city-specific variants are the "zipper" expansion below.
 
 Blog posts raise domain-wide trust. Service pages cash it in. Both need to exist; neither replaces the other.
 

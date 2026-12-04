@@ -1,12 +1,19 @@
 {
   "name": "WebConvertPro",
   "url": "https://webconvertpro.com",
-  "tagline": "Websites That Work As Hard As You Do",
+  "tagline": "Get Found. Get Trusted. Get More Business.",
+  "positioning": "Digital Growth for Home Improvement Businesses",
   "email": "levi@webconvertpro.com",
   "phone": "+14166052901",
   "phoneDisplay": "(416) 605-2901",
   "calendarUrl": "https://calendar.app.google/qYg6icqLKNFo5WUJ9",
   "previewLimitNote": "",
+  "homeVideo": { "src": "", "poster": "", "captions": "", "_comment": "Homepage video slot. Leave src empty to show the founder intro (labelled as such). When the new repositioning video is ready, put its /assets/video/... path (and poster/captions) here." },
+  "social": [
+    { "label": "Facebook", "href": "https://www.facebook.com/profile.php?id=61597095414354" },
+    { "label": "Instagram", "href": "https://www.instagram.com/webconvertpro/" },
+    { "label": "TikTok", "href": "https://www.tiktok.com/@webconvertpro" }
+  ],
   "city": "Ajax",
   "region": "ON",
   "areas": ["Durham Region", "Toronto", "York Region", "Peel Region", "Halton Region"],

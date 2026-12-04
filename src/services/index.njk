@@ -1,27 +1,47 @@
 ---
 layout: layouts/base.njk
-title: "Website Design, Local SEO, Branding & Social Media Services | WebConvertPro"
-description: "All WebConvertPro services for GTA home services businesses: websites from $799, GBP management, social content, and professional branding from $199."
+title: "Digital Marketing Services for Contractors | WebConvertPro"
+description: "Websites, local SEO, Google Business Profile, content, branding, website optimization and directory listings for home improvement businesses in the GTA."
 permalink: "/services/"
 nav: "/services/"
 ---
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "{{ site.url }}/services/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Service", "name": "Starter", "url": "{{ site.url }}/starter/", "provider": {"@id": "{{ site.url }}/#business"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Service", "name": "Growth (custom website)", "url": "{{ site.url }}/web-design/", "provider": {"@id": "{{ site.url }}/#business"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Service", "name": "Growth Partner", "url": "{{ site.url }}/#pricing", "provider": {"@id": "{{ site.url }}/#business"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Service", "name": "Local SEO support and Google Business Profile management", "url": "{{ site.url }}/google-business-profile/", "provider": {"@id": "{{ site.url }}/#business"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Service", "name": "Organic content creation", "url": "{{ site.url }}/social-media/", "provider": {"@id": "{{ site.url }}/#business"}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "Service", "name": "Professional branding", "url": "{{ site.url }}/branding/", "provider": {"@id": "{{ site.url }}/#business"}}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "WebConvertPro services", "itemListElement": [{% for sv in serviceList.items %}{"@type": "ListItem", "position": {{ loop.index }}, "item": {"@type": "Service", "name": {{ sv.title | dump | safe }}, "description": {{ sv.text | dump | safe }}, "url": "{{ site.url }}{{ sv.href }}", "provider": {"@id": "{{ site.url }}/#business"}}}{% if not loop.last %}, {% endif %}{% endfor %}]}</script>
 
 <section class="page-hero">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Services</nav>
-    <h1>Everything your business needs to win local searches</h1>
-    <p class="lede">One website that's built to convert, a Google Business Profile that gets found, and social content that keeps you top of mind. Start with the website, add the rest whenever you're ready.</p>
-    <div class="btn-row"><a class="btn btn--primary" href="/contact/">Get my free preview</a><a class="btn btn--ghost" href="#pricing">See pricing</a></div>
+    <h1>Digital growth services for home improvement businesses</h1>
+    <p class="lede">Get discovered by more local customers, look as credible online as the work you do, and turn more visitors into enquiries. Pick the services your business actually needs. You don't need a new website to work with us.</p>
+    <div class="btn-row"><a class="btn btn--primary" href="#visibility-assessment" data-track-cta="services_hero_assessment">Get My Free Visibility Assessment</a><a class="btn btn--ghost" href="#pricing">See pricing</a></div>
+    <p class="hero-trust-note">Personalized recommendations. No commitment.</p>
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="all-services-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="all-services-h">Services that work together</h2>
+      <p class="lede">Each service strengthens the others: being found, being trusted and being quick to contact. Start with one, add more when it makes sense.</p>
+    </div>
+    <div class="service-grid">
+      {%- for sv in serviceList.items %}
+      <a class="service-card" href="{{ sv.href }}">
+        <span class="bento-icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">{{ sv.icon | safe }}</svg></span>
+        <h3>{{ sv.title }}</h3>
+        <p>{{ sv.text }}</p>
+        <span class="more">{{ sv.link }}</span>
+      </a>
+      {%- endfor %}
+    </div>
   </div>
 </section>
 
 <section class="section" aria-labelledby="websites">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="websites">Step 1: a website that books jobs</h2>
+      <h2 id="websites">Website packages</h2>
       <p class="lede">Three tiers, each starting at a quoted price. Every project starts with a free preview — you see it before you pay.</p>
     </div>
     <div class="addons">
@@ -74,7 +94,7 @@ nav: "/services/"
 <section class="section section--mist" aria-labelledby="growth">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="growth">Step 2: add-ons for Starter clients</h2>
+      <h2 id="growth">Add-ons for Starter clients</h2>
       <p class="lede">Growth and Growth Partner already include this work. For Starter clients who want it piece by piece, these are available separately.</p>
     </div>
     {# TODO(Levi): confirm exactly how the Local SEO support add-on differs in scope from the local SEO/listings management already bundled into Growth's $349/mo. #}
@@ -131,7 +151,10 @@ nav: "/services/"
       <div class="row"><h3>A website, but barely any calls from Google Maps</h3><p>Starter clients can add <a href="/google-business-profile/">Local SEO support</a> on its own to show up in the map pack.</p></div>
       <div class="row"><h3>No time to post on social media</h3><p>Starter clients can add <a href="/social-media/">Organic content creation</a> on its own to keep Instagram and Facebook active.</p></div>
       <div class="row"><h3>A logo and brand that don't match your work</h3><p><a href="/branding/">Branding</a> is available standalone, or alongside any website package, starting at $199.</p></div>
-      <div class="row"><h3>Not sure which fits</h3><p><a href="/contact/">Tell us where you're starting</a> and we'll suggest the tier that makes sense.</p></div>
+      <div class="row"><h3>A website, but few visitors or calls</h3><p><a href="/website-optimization/">Website optimization</a> and <a href="/local-seo/">local SEO</a> improve the site you already have, without starting over.</p></div>
+      <div class="row"><h3>Different details on different directories</h3><p><a href="/business-directory-listings/">Directory listings</a> work puts one correct version of your business everywhere customers look.</p></div>
+      <div class="row"><h3>Customers keep asking the same questions</h3><p><a href="/content-marketing/">Content and blog marketing</a> answers them on your website, where Google can find them too.</p></div>
+      <div class="row"><h3>Not sure which fits</h3><p><a href="#visibility-assessment">Get a free visibility assessment</a> and we'll recommend what makes sense for your business, even if that's nothing new.</p></div>
     </div>
   </div>
 </section>
@@ -151,4 +174,6 @@ nav: "/services/"
   </div>
 </section>
 
-{% set formHeading = "See your new website before you pay" %}{% set formSub = "Send us your business name and what you do. We build a working first draft of your new homepage with your logo, services and service area, then walk you through it on a 15-minute call. If you don't like it, you don't pay anything." %}{% set formSource = "services" %}{% set formDefault = "not-sure" %}{% set formBullets = ["Your draft is ready within one business day", "Built for your trade and your city, not a stock demo", "No payment details needed to see it", "Ask about any service, we'll recommend what fits"] %}{% include "partials/lead-form.njk" %}
+{%- set ctaHeading = "Not sure where to start? Get a free assessment" %}
+{%- set ctaSub = "Tell us about your business. A real person reviews your website, Google Business Profile and local search visibility and recommends the services that would actually help, within two business days." %}
+{% include "partials/assessment-cta.njk" %}

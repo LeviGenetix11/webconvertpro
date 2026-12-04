@@ -1,0 +1,62 @@
+---
+layout: layouts/base.njk
+title: "Digital Marketing for Home Improvement Industries | WebConvertPro"
+description: "Websites, local SEO and Google Business Profile work for roofing, renovation, landscaping, plumbing, HVAC, electrical and painting businesses."
+permalink: "/industries/"
+industryNotes:
+  roofing: "Urgent storm-damage searches, insurance questions and trust signals that have to be visible in seconds."
+  renovations: "Long decision cycles where a strong project portfolio and clear process win the quote."
+  landscaping: "Seasonal demand, photo-led projects and service areas that shift between design and maintenance work."
+  general-contractors: "Several services under one roof, and the credibility to be trusted with larger projects."
+  painting: "Lots of local competitors, so reviews, before-and-after photos and fast quoting decide who gets the call."
+  plumbing: "Emergency calls at all hours, where visibility on Maps and a tap-to-call button matter most."
+  hvac: "Seasonal spikes, maintenance plans and searches that change from furnace to air conditioning through the year."
+  electrical: "Licensing and safety questions up front, plus a mix of residential, renovation and emergency work."
+---
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/"}, {"@type": "ListItem", "position": 2, "name": "Industries", "item": "{{ site.url }}/industries/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Home improvement industries WebConvertPro works with", "itemListElement": [{% for t in trades %}{"@type": "ListItem", "position": {{ loop.index }}, "name": {{ t.name | dump | safe }}, "url": "{{ site.url }}/{{ t.slug }}/"}{% if not loop.last %}, {% endif %}{% endfor %}]}</script>
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Industries</nav>
+    <h1>Digital growth for home improvement businesses, trade by trade</h1>
+    <p class="lede">We only work with home improvement businesses. Every trade wins customers a little differently: what homeowners search for, what makes them trust you and what makes them call. So we don't treat a roofer like a painter.</p>
+    <div class="btn-row"><a class="btn btn--primary" href="#visibility-assessment" data-track-cta="industries_hero_assessment">Get My Free Visibility Assessment</a><a class="btn btn--ghost" href="/services/">Explore Our Services</a></div>
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="trades-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="trades-h">The trades we work with</h2></div>
+    <div class="service-grid">
+      {%- for t in trades %}
+      <a class="service-card" href="/{{ t.slug }}/">
+        <h3>{{ t.name }}</h3>
+        <p>{{ industryNotes[t.slug] }}</p>
+        <span class="more">Digital marketing for {{ t.name | lower }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+    <p class="lede" style="margin-top:28px">We also work with flooring companies, cleaning companies and other home improvement businesses. Dedicated pages for those trades are on the way. In the meantime, the assessment below works for any trade.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="common-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="common-h">What every trade has in common</h2>
+      <p class="lede">Whatever you do, homeowners go through the same three steps before they call. We work on whichever step is holding you back.</p>
+    </div>
+    <ol class="steps framework">
+      <li><span class="when">Find</span><h3>Get discovered</h3><p>Showing up in Google Search and Maps when someone nearby searches for your service. <a href="/local-seo/">Local SEO</a> and your <a href="/google-business-profile/">Google Business Profile</a>.</p></li>
+      <li><span class="when">Check</span><h3>Build credibility</h3><p>Looking established when they compare you with competitors. <a href="/web-design/">Your website</a>, reviews and <a href="/branding/">branding</a>.</p></li>
+      <li><span class="when">Contact</span><h3>Convert interest</h3><p>Making the next step obvious: tap-to-call, short quote forms and clear service pages. <a href="/website-optimization/">Website optimization</a>.</p></li>
+      <li><span class="when">Repeat</span><h3>Keep growing</h3><p>Steady improvements, new <a href="/content-marketing/">content</a> and accurate <a href="/business-directory-listings/">listings</a> so visibility builds over time.</p></li>
+    </ol>
+  </div>
+</section>
+
+{%- set ctaHeading = "See how your business shows up for your trade" %}
+{%- set ctaSub = "Tell us your trade and area. We'll review how customers find businesses like yours, how you compare with the competitors they see first, and send personalised recommendations within two business days." %}
+{% include "partials/assessment-cta.njk" %}

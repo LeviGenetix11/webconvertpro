@@ -50,7 +50,7 @@ const BREVO_LIST_IDS = {
   "Proposal Sent": 18, "Existing Customers": 19, "Past Customers": 20, "Inactive Leads": 21,
   "Marketing Opt-In Contacts": 22, "Free Website Preview Leads (Opted In)": 23, "VSL Campaign Leads (Opted In)": 24,
   "Website Design Leads (Opted In)": 25, "Website Audit Leads (Opted In)": 26, "Past Customers (Opted In)": 27,
-  "Inactive Leads (Opted In)": 28,
+  "Inactive Leads (Opted In)": 28, "Visibility Assessment Leads": 31,
 };
 // Keys are NORMALIZED form types (see normalizeFormType): lowercase, hyphens -> underscores. The
 // forms send their hidden `source`/`offer` value (e.g. "website-audit", "missed-call-calculator"),
@@ -64,6 +64,9 @@ const BREVO_FORM_TYPE_TO_LIST = {
   calculator: "Website Design Leads", missed_call_calculator: "Website Design Leads",
   site_plan: "Website Design Leads",
   gbp: "Local SEO Leads", social: "Digital Marketing Leads", branding: "Branding Leads",
+  // Primary site-wide offer since 2026-12-04. No opted-in nurture list yet: consenting leads are
+  // flagged MARKETING_CONSENT=true for a future assessment workflow, but not enrolled anywhere.
+  visibility_assessment: "Visibility Assessment Leads",
 };
 const BREVO_FORM_TYPE_TO_OPTED_IN_LIST = {
   hero: "Free Website Preview Leads (Opted In)", preview: "VSL Campaign Leads (Opted In)",
@@ -137,7 +140,8 @@ function clean(value, maxLen) {
 const DETAIL_FIELDS = [
   ["concern", "Main concern"], ["gbp_url", "Google Business Profile"], ["competitors", "Competitors"],
   ["requested_sections", "Requested sections"], ["style", "Style"], ["colours", "Colours"],
-  ["objective", "Objective"], ["message", "Message"], ["scenario", "Calculator inputs"],
+  ["objective", "Objective"], ["goal", "Main goal"], ["has_website", "Has a website"], ["has_gbp", "Has a Google Business Profile"],
+  ["message", "Message"], ["scenario", "Calculator inputs"],
 ];
 function buildDetails(body) {
   const lines = [];
@@ -312,11 +316,11 @@ async function syncToBrevo(payload) {
     // can change `result`: the lead is already saved, so a failure here never loses it.
     result.confirmation = (await sendLeadEmail(kind, payload, apiKey, contact)).reason;
     if (leadEmailsOn() && MANUAL_FULFILMENT_KINDS.has(kind) && result.confirmation !== "duplicate") {
-      if (kind === "website_audit" && payload.existing_website) {
+      if ((kind === "website_audit" || kind === "visibility_assessment") && payload.existing_website) {
         // Automated first-pass audit -> draft stored on the contact -> owner reviews and approves
         // before anything reaches the prospect (lib/site-audit.js, api/review.js). Runs after the
         // response via waitUntil so the visitor isn't kept waiting on page fetches.
-        result.task = startAuditDraft(payload, apiKey, contact);
+        result.task = startAuditDraft(payload, apiKey, contact, kind);
       } else {
         result.task = (await sendOwnerTask(kind, payload, apiKey)).reason;
       }

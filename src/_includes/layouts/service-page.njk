@@ -1,0 +1,68 @@
+---
+layout: layouts/base.njk
+---
+{#- Shared layout for the 2026-12-04 service pages. All copy lives in each page's front matter, so
+    every page stays unique. Expected front matter: title, description, permalink, serviceKey,
+    crumb, serviceName, h1, lede, painHeading, pains[{h3,p}], includesHeading, includesLede,
+    includes[{h3,p}], approachHeading, approach[{when,h3,p}], honestHeading, honest (html),
+    pricingHeading, pricing (html), faq[{q,a}], ctaHeading, ctaSub. Optional: extraLink {href,label}. -#}
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": {{ serviceName | dump | safe }}, "serviceType": {{ serviceName | dump | safe }}, "description": {{ description | dump | safe }}, "provider": {"@id": "{{ site.url }}/#business"}, "areaServed": [{"@type": "AdministrativeArea", "name": "Greater Toronto Area"}, {"@type": "AdministrativeArea", "name": "Durham Region"}], "audience": {"@type": "BusinessAudience", "audienceType": "Home improvement businesses and contractors"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "{{ site.url }}/services/"}, {"@type": "ListItem", "position": 3, "name": {{ crumb | dump | safe }}, "item": "{{ site.url }}{{ permalink }}"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{% for f in faq %}{"@type": "Question", "name": {{ f.q | dump | safe }}, "acceptedAnswer": {"@type": "Answer", "text": {{ f.a | dump | safe }}}}{% if not loop.last %}, {% endif %}{% endfor %}]}</script>
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/services/">Services</a> / {{ crumb }}</nav>
+    <h1>{{ h1 }}</h1>
+    <p class="lede">{{ lede }}</p>
+    <div class="btn-row"><a class="btn btn--primary" href="#visibility-assessment" data-track-cta="{{ serviceKey }}_hero_assessment">Get My Free Visibility Assessment</a><a class="btn btn--ghost" href="#included">See what's included</a></div>
+    <p class="hero-trust-note">Personalized recommendations. No commitment.</p>
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="pain-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="pain-h">{{ painHeading }}</h2></div>
+    <div class="rows">{% for p in pains %}<div class="row"><h3>{{ p.h3 }}</h3><p>{{ p.p }}</p></div>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="section" id="included" aria-labelledby="inc-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="inc-h">{{ includesHeading }}</h2>{% if includesLede %}<p class="lede">{{ includesLede }}</p>{% endif %}</div>
+    <div class="rows">{% for i in includes %}<div class="row"><h3>{{ i.h3 }}</h3><p>{{ i.p }}</p></div>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="approach-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="approach-h">{{ approachHeading }}</h2></div>
+    <ol class="steps">{% for a in approach %}<li><span class="when">{{ a.when }}</span><h3>{{ a.h3 }}</h3><p>{{ a.p }}</p></li>{% endfor %}</ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="honest-h">
+  <div class="wrap split">
+    <div><h2 id="honest-h">{{ honestHeading }}</h2></div>
+    <div>{{ honest | safe }}</div>
+  </div>
+</section>
+
+<section class="section section--mist" id="pricing" aria-labelledby="price-h">
+  <div class="wrap split">
+    <div><h2 id="price-h">{{ pricingHeading or "Pricing" }}</h2></div>
+    <div>{{ pricing | safe }}{% if extraLink %}<p><a href="{{ extraLink.href }}">{{ extraLink.label }}</a></p>{% endif %}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="faq-h">{{ crumb }} questions</h2></div>
+    <div class="faq">{% for f in faq %}<details><summary>{{ f.q }}</summary><div><p>{{ f.a }}</p></div></details>{% endfor %}</div>
+  </div>
+</section>
+
+{%- set currentService = serviceKey %}
+{% include "partials/related-links.njk" %}
+
+{% include "partials/assessment-cta.njk" %}

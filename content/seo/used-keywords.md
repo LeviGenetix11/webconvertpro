@@ -4,10 +4,11 @@ Every primary keyword that already has a page. The `/blog` and `/service` skills
 
 ## Active primaries
 
-### web design for home services businesses GTA
+### digital marketing for contractors
 - **Page:** `/`
 - **Type:** Home page
-- **Secondaries:** website design services, small business web design
+- **Secondaries:** SEO for contractors, digital marketing for home improvement businesses, local business visibility
+- **Note:** changed 2026-12-04 from "web design for home services businesses GTA" for the repositioning (`content/brand/brand.md`). Unverified theme from the owner brief, not Semrush-checked. Web design terms now live on `/web-design/`.
 - **Note:** renamed from "web design for service businesses GTA" on 2026-11-22 — the site's niche was clarified to home services (home improvement) specifically, not service businesses generally.
 
 ### fast website for small business
@@ -23,7 +24,7 @@ Every primary keyword that already has a page. The `/blog` and `/service` skills
 ### google business profile management
 - **Page:** `/google-business-profile/`
 - **Type:** Service page
-- **Secondaries:** local SEO services, google maps ranking
+- **Secondaries:** google maps ranking, google business profile optimization ("local SEO services" moved to `/local-seo/` on 2026-12-04)
 
 ### social media content for small business
 - **Page:** `/social-media/`
@@ -166,3 +167,35 @@ Every primary keyword that already has a page. The `/blog` and `/service` skills
 
 ## How to add an entry
 After `/blog` or `/service` publishes a page, append a new `###` section here in the same format: primary keyword, page URL, type, and the secondary cluster used. Do this before reporting the task done — an un-logged keyword will get reused by the next run.
+
+### local seo for contractors
+- **Page:** `/local-seo/` (added 2026-12-04)
+- **Type:** Service page
+- **Secondaries:** local SEO services, local SEO for home improvement businesses, SEO for contractors
+- **Note:** unverified theme. Distinct from `/google-business-profile/` (the listing itself) and the informational blog posts on local SEO cost and timelines.
+
+### content marketing for contractors
+- **Page:** `/content-marketing/` (added 2026-12-04)
+- **Type:** Service page
+- **Secondaries:** blog marketing for contractors, contractor website content
+- **Note:** unverified theme.
+
+### contractor website optimization
+- **Page:** `/website-optimization/` (added 2026-12-04)
+- **Type:** Service page
+- **Secondaries:** website optimization for small business, improve existing website
+- **Note:** unverified theme. Redesign terms stay on `/web-design/#redesign`.
+
+### business directory listings for contractors
+- **Page:** `/business-directory-listings/` (added 2026-12-04)
+- **Type:** Service page
+- **Secondaries:** local citations, NAP consistency
+- **Note:** unverified theme. The free `/directory-scan/` tool targets the scan, not the service.
+
+### free online visibility assessment
+- **Page:** `/free-visibility-assessment/` (added 2026-12-04)
+- **Type:** Lead page (primary offer)
+
+### home improvement industries (hub)
+- **Page:** `/industries/` (added 2026-12-04)
+- **Type:** Industry index / hub page

@@ -318,9 +318,9 @@ async function main() {
     const names = events.map((e) => e.name);
     assert(names.includes("form_start"), `form_start missing; got: ${names.join(", ")}`);
     assert(names.filter((n) => n === "form_submit").length === 1, `expected exactly 1 form_submit, got ${names.filter((n) => n === "form_submit").length}`);
-    assert(names.filter((n) => n === "preview_requested").length === 1, "expected exactly 1 preview_requested (hero form's semantic conversion event)");
+    assert(names.filter((n) => n === "assessment_requested").length === 1, "expected exactly 1 assessment_requested (homepage form = visibility assessment since 2026-12-04)");
     const formIds = events.filter((e) => e.name === "form_submit").map((e) => e.params.form_id);
-    assert(formIds[0] === "hero", `form_submit's form_id should be "hero", got "${formIds[0]}"`);
+    assert(formIds[0] === "visibility_assessment", `form_submit's form_id should be "visibility_assessment", got "${formIds[0]}"`);
     await page.close();
   });
 
@@ -335,7 +335,7 @@ async function main() {
     const events = await page.evaluate(() => window.__events);
     const names = events.map((e) => e.name);
     assert(!names.includes("form_submit"), "form_submit fired despite a server error");
-    assert(!names.includes("preview_requested"), "preview_requested fired despite a server error");
+    assert(!names.includes("assessment_requested"), "assessment_requested fired despite a server error");
     const errorEvent = events.find((e) => e.name === "form_error");
     assert(errorEvent && errorEvent.params.reason === "server", `expected form_error reason "server", got: ${JSON.stringify(errorEvent)}`);
     await page.close();

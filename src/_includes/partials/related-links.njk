@@ -1,0 +1,26 @@
+{#- Related services + industries + areas block for service pages. Set `currentService` (a key from
+    _data/serviceList.json) before including. All links point at pages that exist. -#}
+<section class="section" aria-labelledby="related-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="related-h">Works best alongside</h2></div>
+    <div class="service-grid">
+      {%- for s in serviceList.items %}{% if s.key != currentService and loop.index0 < 9 %}
+      <a class="service-card" href="{{ s.href }}">
+        <span class="bento-icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">{{ s.icon | safe }}</svg></span>
+        <h3>{{ s.title }}</h3>
+        <span class="more">{{ s.link }}</span>
+      </a>
+      {%- endif %}{% endfor %}
+    </div>
+    <div class="related-cols">
+      <div>
+        <h3>Industries we work with</h3>
+        <div class="areas">{% for t in trades %}<a href="/{{ t.slug }}/"><span>{{ t.name }}</span></a>{% endfor %}<a href="/industries/"><span>All industries</span></a></div>
+      </div>
+      <div>
+        <h3>Areas we serve</h3>
+        <div class="areas">{% for a in site.areas %}<a href="/locations/#{{ a | lower | replace(' ', '-') }}"><span>{{ a }}</span></a>{% endfor %}<a href="/locations/"><span>All service areas</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>

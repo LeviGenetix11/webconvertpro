@@ -437,6 +437,17 @@
       ],
       "text": "Hi {{ params.FIRSTNAME | default : \"there\" }},\n\nThanks for asking us to build a free preview of your new website. We build your new homepage first, and you see it before you pay anything.\n\nYour working draft will be ready within one business day. We'll email you the link the moment it's up, built around your business name, your trade and the city you serve.\n\nNo action needed from you right now. If you have a question in the meantime, reply to this email."
     },
+    "visibility_confirm": {
+      "_kind": "confirmation (primary site-wide offer since 2026-12-04; reviewed by a person, then sent)",
+      "subject": "Got your visibility assessment request",
+      "preheader": "Your recommendations will be with you within two business days.",
+      "bodyHtml": [
+        "Hi {{ params.FIRSTNAME | default : \"there\" }},",
+        "Thanks for asking us to review how easily customers can find and trust your business online. We'll look at your website (if you have one), your Google Business Profile, how you show up in local searches compared with nearby competitors, and how consistent your business information is.",
+        "Your personalised recommendations will be in your inbox within two business days. A person reviews everything before it's sent, so nothing in it is guessed, and you don't need a new website to act on it.",
+        "If there's anything you'd like us to look at in particular, reply to this email and tell us."
+      ]
+    },
     "audit_confirm": {
       "_kind": "confirmation (deliverable reviewed by a person, then sent)",
       "subject": "Got your website audit request",

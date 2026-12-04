@@ -8,7 +8,12 @@
 | `/` | web design for home services businesses GTA | website design services, small business web design |
 | `/starter/` | fast website for small business | quick small business website, website live in 24 hours |
 | `/web-design/` | small business web design | custom website design, website redesign services |
-| `/google-business-profile/` | google business profile management | local SEO services, google maps ranking |
+| `/google-business-profile/` | google business profile management | google maps ranking, google business profile optimization |
+| `/local-seo/` | local seo for contractors | local SEO services, SEO for contractors (unverified, added 2026-12-04) |
+| `/content-marketing/` | content marketing for contractors | blog marketing for contractors (unverified) |
+| `/website-optimization/` | contractor website optimization | improve existing website (unverified) |
+| `/business-directory-listings/` | business directory listings for contractors | local citations, NAP consistency (unverified) |
+| `/` | digital marketing for contractors | digital marketing for home improvement businesses, local business visibility (unverified, changed 2026-12-04) |
 | `/social-media/` | social media content for small business | organic content creation, social media for contractors |
 | `/branding/` | logo design toronto | brand identity design, business branding services, construction company logo design |
 | `/blog/how-much-does-a-business-website-cost-ontario/` | how much does a business website cost | website cost Ontario, small business website price |

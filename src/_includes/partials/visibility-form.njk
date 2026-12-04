@@ -1,0 +1,49 @@
+{#- Free Online Visibility Assessment form (primary site-wide offer). Used on /free-visibility-assessment/
+    and the homepage. Posts to /api/submit-lead (form type "visibility_assessment"): confirmation email,
+    owner task, automated website audit draft when a URL is given, deal in Brevo. Only name + email are
+    required. Set vaIdPrefix before including if the partial appears twice on one page. -#}
+{%- set p = vaIdPrefix or "va" %}
+<form class="form" data-lead-form="visibility_assessment" name="visibility-assessment" method="POST" action="/api/submit-lead">
+  <input type="hidden" name="source" value="visibility-assessment">
+  <input type="hidden" name="_redirect" value="/thank-you/">
+  {%- include "partials/lead-attribution-fields.njk" %}
+  <p class="fine full">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
+  <p class="hidden"><label>Leave this empty <input name="_hp"></label></p>
+  <div><label for="{{ p }}-name">Full name <span class="req" aria-hidden="true">*</span></label><input id="{{ p }}-name" name="name" autocomplete="name" required aria-required="true"></div>
+  <div><label for="{{ p }}-email">Email <span class="req" aria-hidden="true">*</span></label><input id="{{ p }}-email" type="email" name="email" autocomplete="email" required aria-required="true"></div>
+  <div><label for="{{ p }}-business">Business name <span>(optional)</span></label><input id="{{ p }}-business" name="business" autocomplete="organization"></div>
+  <div><label for="{{ p }}-phone">Phone <span>(optional)</span></label><input id="{{ p }}-phone" type="tel" name="phone" autocomplete="tel"></div>
+  <div><label for="{{ p }}-trade">Industry <span>(optional)</span></label>
+    <select id="{{ p }}-trade" name="trade">
+      <option value="">Select one</option>
+      {%- for t in ["Roofing", "Renovations", "General contracting", "Landscaping", "Painting", "Flooring", "Plumbing", "HVAC", "Electrical", "Cleaning", "Other home improvement"] %}
+      <option>{{ t }}</option>
+      {%- endfor %}
+    </select>
+  </div>
+  <div><label for="{{ p }}-city">Main service area <span>(optional)</span></label><input id="{{ p }}-city" name="city" placeholder="e.g. Pickering"></div>
+  <fieldset class="full choice-group">
+    <legend>Do you have a website? <span>(optional)</span></legend>
+    <label class="choice"><input type="radio" name="has_website" value="yes"> Yes</label>
+    <label class="choice"><input type="radio" name="has_website" value="no"> Not yet</label>
+  </fieldset>
+  <div class="full" data-show-when="has_website=yes"><label for="{{ p }}-site">Website address <span>(optional, but it lets us review it properly)</span></label><input id="{{ p }}-site" name="website" inputmode="url" placeholder="yourbusiness.ca"></div>
+  <fieldset class="full choice-group">
+    <legend>Do you have a Google Business Profile? <span>(optional)</span></legend>
+    <label class="choice"><input type="radio" name="has_gbp" value="yes"> Yes</label>
+    <label class="choice"><input type="radio" name="has_gbp" value="no"> No</label>
+    <label class="choice"><input type="radio" name="has_gbp" value="not sure"> Not sure</label>
+  </fieldset>
+  <div class="full"><label for="{{ p }}-goal">What's your main goal? <span>(optional)</span></label>
+    <select id="{{ p }}-goal" name="goal">
+      <option value="">Select one</option>
+      {%- for g in ["Get more customers", "Improve Google rankings", "Increase website traffic", "Improve Google Maps visibility", "Build a new website", "Redesign an existing website", "Improve branding", "Generate more quote requests", "Not sure — I need recommendations"] %}
+      <option>{{ g }}</option>
+      {%- endfor %}
+    </select>
+  </div>
+  <div class="full"><label for="{{ p }}-msg">Anything else we should know? <span>(optional)</span></label><textarea id="{{ p }}-msg" name="message" rows="3" maxlength="2000" placeholder="e.g. we're busy in summer but quiet in winter"></textarea></div>
+  <div class="full"><label class="consent-row"><input type="checkbox" name="marketing_consent" value="yes"> Also send me occasional practical tips for home improvement businesses. Unsubscribe any time.</label></div>
+  <div class="full"><button class="btn btn--primary" type="submit" data-track-cta="{{ vaSubmitTrack or 'va_submit' }}">Send my assessment request</button></div>
+  <p class="fine full">We use your details only to prepare your assessment and contact you about it. See our <a href="/privacy/">privacy policy</a>.</p>
+</form>

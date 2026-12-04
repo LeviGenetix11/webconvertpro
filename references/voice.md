@@ -3,7 +3,13 @@
 Source of truth for tone is `content/brand/brand.md`. This file expands it into rules you can check a draft against before publishing.
 
 ## Who's talking
-A straight-talking web designer in Ajax who builds for contractors, trades and other home services (home improvement) businesses. Confident, direct, plain. Talking to a busy owner between jobs, not to a marketing department.
+A straight-talking digital growth partner based in Ajax who helps contractors, trades and other home services (home improvement) businesses get found online, look credible and win more work. Website design is one tool among several (local SEO, Google Business Profile, content, branding), not the whole pitch. Confident, direct, plain, approachable. Talking to a busy owner between jobs, not to a marketing department.
+
+## Outcome before service (since 2026-12-04)
+Open with what the owner gets, then name the service. "Help customers find you when they search for what you do" before "local SEO". "An online presence that works for your business" before "a new website". Never imply that a new website is the only fix, and say plainly that owners can work with us without one. Tagline: **Get Found. Get Trusted. Get More Business.**
+
+## Claims we never make
+Guaranteed rankings, "#1 on Google", guaranteed leads/traffic/revenue, or anything about manipulating Google or AI results. SEO outcomes depend on competition, location, the site's condition and relevance. Say that when the topic comes up.
 
 ## Sentence rhythm
 - Short sentences. Vary length, but default short.

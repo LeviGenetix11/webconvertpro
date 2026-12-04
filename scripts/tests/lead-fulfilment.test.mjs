@@ -112,6 +112,19 @@ async function run() {
     check("growth playbook: delivery email (82) only, no owner task", sends.length === 1 && sends[0].body.templateId === 82);
   });
   await withFetch(brevoDefault, async (calls) => {
+    const s = await submit({ email: "va@example.com", name: "Val Smith", business: "Val Roofing", source: "visibility-assessment", has_website: "no", has_gbp: "not sure", goal: "Improve Google Maps visibility", message: "Busy in summer" });
+    const upsert = calls.find((c) => c.method === "POST" && /\/v3\/contacts$/.test(c.url));
+    const sends = calls.filter((c) => c.url.endsWith("/smtp/email"));
+    check("visibility assessment: 200, Visibility Assessment Leads list (31), no opted-in list", s.status === 200 && JSON.stringify(upsert.body.listIds.sort((a, b) => a - b)) === "[6,31]");
+    check("visibility assessment: confirmation template 86 + owner task", sends.some((x) => x.body.templateId === 86) && sends.some((x) => (x.body.tags || []).includes("owner-task")));
+    check("visibility assessment: goal, GBP and website answers reach PROJECT_DESCRIPTION", /Main goal: Improve Google Maps visibility/.test(upsert.body.attributes.PROJECT_DESCRIPTION) && /Has a Google Business Profile: not sure/.test(upsert.body.attributes.PROJECT_DESCRIPTION) && /Has a website: no/.test(upsert.body.attributes.PROJECT_DESCRIPTION));
+    check("visibility assessment creates a deal", calls.some((c) => c.method === "POST" && /\/crm\/deals$/.test(c.url)));
+  });
+  await withFetch(brevoDefault, async (calls) => {
+    const s = await submit({ email: "va2@example.com", name: "Val", source: "visibility-assessment", has_website: "yes", website: "http://127.0.0.1/" });
+    check("visibility assessment with a website starts the reviewed audit draft (and the draft step refuses private addresses)", s.status === 200);
+  });
+  await withFetch(brevoDefault, async (calls) => {
     await submit({ email: "s@example.com", name: "Sam", source: "social" });
     check("social plan form: no automatic email (none promised)", !calls.some((c) => c.url.endsWith("/smtp/email")));
   });

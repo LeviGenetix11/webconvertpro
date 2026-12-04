@@ -4,7 +4,7 @@
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
 
-const BASE = "http://localhost:8080";
+const BASE = process.env.TEST_BASE_URL || "http://localhost:8080"; // run-all passes TEST_BASE_URL
 const pages = [
   "/", "/branding/", "/services/", "/web-design/", "/starter/",
   "/google-business-profile/", "/social-media/", "/about/", "/contact/",

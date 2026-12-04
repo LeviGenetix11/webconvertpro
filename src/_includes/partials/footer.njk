@@ -1,37 +1,52 @@
+{#- Footer. Services come from _data/serviceList.json and industries from _data/trades.json, so new
+    pages appear here automatically. No Terms page exists yet (legal copy, needs owner approval). -#}
 <footer class="site-footer">
   <div class="wrap">
-    <div class="grid">
-      <div>
+    <div class="grid footer-grid">
+      <div class="footer-brand">
         <a class="logo" href="/"><img src="/assets/img/logo-light.png" alt="{{ site.name }}" width="475" height="146"></a>
-        <p>Websites that work as hard as you do. Built in {{ site.city }}, Ontario for home services businesses across the GTA.</p>
+        <p class="footer-tagline">{{ site.tagline }}</p>
+        <p>{{ site.positioning }}. We help contractors and home improvement businesses get found online, build trust and win more work. Based in {{ site.city }}, Ontario, serving the GTA and Durham Region.</p>
+        <ul class="footer-social">{% for s in site.social %}<li><a href="{{ s.href }}" rel="noopener">{{ s.label }}</a></li>{% endfor %}</ul>
       </div>
       <div>
         <h2>Services</h2>
         <ul>
           <li><a href="/services/">All services</a></li>
-          <li><a href="/starter/">Starter</a></li>
-          <li><a href="/web-design/">Custom website design</a></li>
-          <li><a href="/web-design/#redesign">Website redesign</a></li>
-          <li><a href="/google-business-profile/">Local SEO and Google Business Profile</a></li>
-          <li><a href="/social-media/">Organic content creation</a></li>
-          <li><a href="/branding/">Branding</a></li>
-          <li><a href="/blog/">Blog</a></li>
-          <li><a href="/about/">About</a></li>
+          {%- for s in serviceList.items %}
+          <li><a href="{{ s.href }}">{{ s.title }}</a></li>
+          {%- endfor %}
+          <li><a href="/starter/">Starter website</a></li>
         </ul>
       </div>
       <div>
-        <h2>Service area</h2>
+        <h2>Industries</h2>
+        <ul>
+          <li><a href="/industries/">All industries</a></li>
+          {%- for t in trades %}
+          <li><a href="/{{ t.slug }}/">{{ t.name }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div>
+        <h2>Areas we serve</h2>
         <ul><li><a href="/locations/">All service areas</a></li>{% for a in site.areas %}<li><a href="/locations/#{{ a | lower | replace(' ', '-') }}">{{ a }}</a></li>{% endfor %}</ul>
       </div>
       <div>
-        <h2>Contact</h2>
+        <h2>Company</h2>
         <ul>
+          <li><a href="/free-visibility-assessment/">Free visibility assessment</a></li>
+          <li><a href="/preview/">Free website preview</a></li>
+          <li><a href="/#portfolio">Portfolio</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/resources/">Free resources</a></li>
+          <li><a href="/contact/">Contact</a></li>
           <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
           {%- if site.phone %}
           <li><a href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a></li>
           {%- endif %}
-          <li><a href="/contact/">Get my free preview</a></li>
-          <li><a href="/#pricing">Pricing</a></li>
         </ul>
       </div>
     </div>

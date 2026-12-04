@@ -52,14 +52,17 @@ Organic content creation is included in Growth Partner's bundle, so it's now fra
 - Growth and Growth Partner: the $1,499 setup fee is 50% to start, 50% after approval and before launch. The monthly fee ($349 or $699) starts at launch, billed monthly after.
 - Upgrade Starter to Growth or Growth Partner within 90 days of launch: pay the difference. `// TODO(Levi): confirm the 90-day upgrade-and-pay-the-difference policy explicitly covers upgrading all the way to Growth Partner, not just to Growth.`
 
-## The hook
-**"We build your new website first. You see it before you pay."** Every sales conversation starts with the free preview.
+## The hooks (updated 2026-12-04)
+1. **Free Online Visibility Assessment** is now the primary, site-wide offer: a personalised review of how easily customers can find and trust the business online, with recommendations within two business days. Free, no commitment. It works for every prospect, with or without a website.
+2. **"We build your new website first. You see it before you pay."** is still the hook for anyone who needs a website. It's the secondary offer site-wide and the main one on website-specific pages.
+
+**Services without a fixed public price** (Content & Blog Marketing, Website Optimization, standalone Business Directory Listings) are quoted after the free assessment. Never invent a price for them. Directory listings management and local SEO are included in Growth and Growth Partner. Local SEO support is also available to Starter clients, starting at $299/month.
 
 ## Booking CTA
 Primary CTAs on the homepage (and the header, sticky mobile CTA, pricing plans, and thank-you-page appointment block sitewide) point at a Google Calendar booking link (`site.calendarUrl` in `src/_data/site.json`) instead of the `/contact/` lead form, when that field is set — label becomes "Book a free audit." **Configured as of 2026-11-29** — `site.calendarUrl` holds the real Google Calendar/Meet booking link. Pages that don't use this pattern still link to `/contact/` as before.
 
 ## Where prices appear on the site
-`src/index.njk` (pricing section via `src/_includes/partials/pricing-plans.njk`, path-split section, "included" rows and FAQs), `src/web-design-ajax/index.njk` (same partial), `src/services/index.njk`, `src/starter/index.njk`, `src/web-design/index.njk`, `src/google-business-profile/index.njk`, `src/social-media/index.njk`, `src/_includes/partials/lead-form.njk` (dropdown), the blog posts on website costs and conversion rate, `references/style.md`, `references/voice.md`, `content/ads/meta-ads.md`, `content/ads/google-ads.md`, `content/outreach/call-script.md`, `content/social/30-day-calendar.md`.
+`src/index.njk` (pricing section via `src/_includes/partials/pricing-plans.njk`, path-split section, "included" rows and FAQs), `src/web-design-ajax/index.njk` (same partial), `src/services/index.njk`, `src/starter/index.njk`, `src/web-design/index.njk`, `src/google-business-profile/index.njk`, `src/social-media/index.njk`, `src/local-seo/index.njk`, `src/business-directory-listings/index.njk`, `src/content-marketing/index.njk` ($399/mo social mention), `src/_data/homeFaq.json` (Growth/Growth Partner monthly prices), `src/_includes/partials/lead-form.njk` (dropdown), the blog posts on website costs and conversion rate, `references/style.md`, `references/voice.md`, `content/ads/meta-ads.md`, `content/ads/google-ads.md`, `content/outreach/call-script.md`, `content/social/30-day-calendar.md`.
 
 **Form dropdown values changed 2026-11-21:** the `?service=` query param and the form's `<select>` values are now `starter` / `growth` / `growth-partner` / `redesign` / `not-sure` (previously `website-in-a-day` / `custom` / `redesign` / `gbp` / `social` / `not-sure`). Every CTA link using the old values was repointed. The `gbp` and `social` options were dropped entirely (not renamed) — `google-business-profile/` and `social-media/`'s own CTAs now pre-select `not-sure` instead, flagged with a TODO on each page in case you want a dedicated option back.
 
