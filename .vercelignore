@@ -13,9 +13,9 @@
 /lead\ magnets/
 
 # Side projects that live in this folder but aren't this site (same exclusions as .gitignore).
-SEO_brief/
-SEO-local/
-locations/
+/SEO_brief/
+/SEO-local/
+/locations/
 
 # Planning material / lead-magnet drafts — never meant to be deployed.
 content/
