@@ -4,7 +4,16 @@ Audit date: 2026-12-04. Covers everything on `main` that isn't yet in production
 
 ## Final launch status: **READY WITH KNOWN LIMITATIONS**
 
-This holds on one condition: **`LEAD_EMAILS_MODE=on` must be set in Vercel Production before the push** (see "Launch blocker"). Lead capture, emails, the instant check, security controls and the build are verified. The limitations below are features the brief describes that **do not exist yet**. They're hidden, not exposed half-built.
+**Update 2026-12-04 (owner decisions):** the P0 blocker is resolved.
+- `LEAD_EMAILS_MODE=on` is set in Vercel Production (verified via `vercel env ls`).
+- `PAGESPEED_API_KEY` is set in Production + Preview. Verified with a live PageSpeed call, and a full audit of webconvertpro.com now reaches 100% score coverage.
+- Turnaround times are confirmed by the owner.
+- City pages stay as they are: the region → town layout on `/locations/`, no individual city pages.
+- A temporary `/terms/` page is added.
+
+**Before relying on the legal pages:** review the privacy policy and replace the temporary terms with lawyer-reviewed ones. Deployment still needs the owner's explicit go-ahead.
+
+Original condition (now met): `LEAD_EMAILS_MODE=on` set in Vercel Production before the push. Lead capture, emails, the instant check, security controls and the build are verified. The limitations below are features the brief describes that **do not exist yet**. They're hidden, not exposed half-built.
 
 ---
 
@@ -54,8 +63,8 @@ This holds on one condition: **`LEAD_EMAILS_MODE=on` must be set in Vercel Produ
 | Bot protection | ⚠️ Partial | Honeypots + rate limits. No CAPTCHA/Turnstile (P1). |
 | Error monitoring | ⚠️ Partial | Structured JSON logs (no PII) + `/api/health`. Vercel Hobby keeps logs ~1 h. No Sentry (P2). |
 | Navigation: Locations top-level, mega menus | ⏸️ Deferred by owner | "Keep the nav as is for now" (2026-12-04). Locations is reachable from Services → Service areas and the footer. |
-| City location pages | ⏸️ Not built | Only confirmed, differentiated pages should be published (owner to list cities). Existing city stubs are `noindex`. |
-| Terms and Conditions page | ❌ Not created | Legal copy: owner/lawyer must draft. Not linked anywhere. |
+| City location pages | ✅ Decision: keep as before | Owner 2026-12-04: keep the `/locations/` region → town layout (Durham Region: Ajax, Pickering, …). No individual city pages. Existing `/web-design/<city>/` stubs stay `noindex`. |
+| Terms page | ⚠️ Temporary | `/terms/` added at the owner's request (interim terms built only from facts already on the site), linked in the footer. Must be replaced by lawyer-reviewed terms. |
 
 ## 3. Completed fixes in this audit
 1. **Crawler SSRF hardening** (`lib/safe-fetch.js`, new):
@@ -136,8 +145,8 @@ Full list with explanations: `.env.example`. Production must have:
 |---|---|
 | `BREVO_API_KEY`, `CRON_SECRET`, `GOOGLE_CLIENT_ID/SECRET/REFRESH_TOKEN` | ✅ set |
 | `PREVIEW_CONFIRMATION_MODE=all` | ✅ set |
-| **`LEAD_EMAILS_MODE=on`** | ❌ **not set: launch blocker** |
-| `PAGESPEED_API_KEY` | optional, recommended (free) |
+| **`LEAD_EMAILS_MODE=on`** | ✅ set by owner 2026-12-04 |
+| `PAGESPEED_API_KEY` | ✅ set (Production + Preview) 2026-12-04. **Restrict the key in Google Cloud Console to the PageSpeed Insights API** (it was shared in chat). |
 | `GA4_MEASUREMENT_ID` etc. | optional (build-time) |
 | `QUICK_CHECK_MODE`, `PAGESPEED_MODE`, `OWNER_EMAIL`, `BOOKING_URL` | optional (defaults fine) |
 
@@ -184,21 +193,20 @@ Full list with explanations: `.env.example`. Production must have:
 
 ## 12. Legal and business items needing your verification
 1. **Privacy policy:** rewritten to match the system. **Have it reviewed** (retention wording, cross-border disclosure, PIPEDA/CASL specifics). Technical controls exist, but that doesn't make the site legally compliant.
-2. **Terms and Conditions:** none exists, and none is linked. Draft one with a lawyer if you want one.
-3. **Turnaround promises:** Visibility Report "within two business days"; directory scan, branding and growth assessment timeframes were set by Claude. Please confirm.
+2. **Terms:** `/terms/` is a TEMPORARY page (owner request). Replace it with lawyer-reviewed terms.
+3. **Turnaround promises:** ✅ confirmed by the owner 2026-12-04.
 4. **Quebec (Law 25):** if you target Quebec businesses, the cookie banner pattern (opt-in) is in place, but disclosures and a privacy officer designation need review.
 
 ## 13. Remaining issues, prioritised
-- **P0, launch blocker:**
-  - Set `LEAD_EMAILS_MODE=on` in Vercel Production (Claude is blocked from changing production env vars), then approve the push.
+- **P0, launch blocker:** none remaining. `LEAD_EMAILS_MODE` is set. Deploy needs the owner's explicit go-ahead.
 - **P1, before or soon after launch:**
   - Move to Vercel Pro (terms + log retention).
   - Legal review of the privacy page.
   - Run Lighthouse/axe on the preview.
-  - Add `PAGESPEED_API_KEY`.
+  - Restrict the PageSpeed API key to the PageSpeed Insights API in Google Cloud Console.
   - Add Turnstile to forms if spam appears.
-  - Confirm turnaround times.
-  - Decide on the nav (Locations top-level) and city pages.
+  - Decide on the nav (Locations top-level) when ready.
+  - Replace the temporary terms.
 - **P2:**
   - Google Places (automated GBP/competitor sections, behind a feature flag and a spend cap).
   - PDF export of the reviewed report.
@@ -211,7 +219,7 @@ Full list with explanations: `.env.example`. Production must have:
 - **P3:** report dashboard, historical tracking, flooring/home-improvement trade pages.
 
 ## 14. Deployment instructions
-1. In Vercel → Settings → Environment Variables (Production), add `LEAD_EMAILS_MODE` = `on`. Optionally add `PAGESPEED_API_KEY`.
+1. ✅ Done: `LEAD_EMAILS_MODE=on` and `PAGESPEED_API_KEY` are set in Vercel Production.
 2. Approve, then `git push origin main`. Vercel builds and deploys production automatically (about 1 minute).
 3. Run the smoke tests below.
 
