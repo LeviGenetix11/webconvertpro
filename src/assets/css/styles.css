@@ -796,3 +796,13 @@ body.ba-lock { overflow: hidden; }
 .coverage-map .leaflet-popup-content { font-family: var(--body); font-size: .92rem; }
 .coverage-map .leaflet-popup-content a { color: var(--cobalt); font-weight: 600; }
 .coverage-map-note { font-size: .82rem; color: var(--ink-soft); margin: var(--space-2) 4px 0; }
+
+/* Cookie consent banner (partials/consent-banner.njk, assets/js/consent.js). Only rendered when a
+   tracking ID is configured. Sits above the sticky mobile CTA. */
+.consent-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 60; max-width: 640px; margin: 0 auto; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 12px 40px rgba(16,29,53,.18); padding: 18px 20px; display: grid; gap: 12px; }
+.consent-banner[hidden] { display: none; }
+.consent-banner p { margin: 0; font-size: .95rem; }
+.consent-banner__actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+.consent-banner__actions .btn { padding: 10px 18px; }
+.has-sticky-cta .consent-banner { bottom: 88px; }
+.consent-reopen { text-align: center; font-size: .85rem; margin: 0; padding: 0 0 18px; }

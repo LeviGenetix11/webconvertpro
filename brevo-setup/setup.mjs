@@ -209,10 +209,10 @@ async function provisionTemplates() {
       const created = await brevo("POST", "/smtp/templates", {
         templateName, subject: email.subject,
         sender: { name: crmConfig.senderName, email: crmConfig.senderEmail },
-        htmlContent: wrapTransactionalHtml(email.bodyHtml.map((p) => `<p>${p}</p>`).join("\n"), { preheader: email.preheader }),
+        htmlContent: wrapTransactionalHtml(email.bodyHtml.map((p) => `<p>${p}</p>`).join("\n") + (email.cta ? ctaButton(email.cta.label, email.cta.href) : ""), { preheader: email.preheader }),
         isActive: true,
       });
-      logLine("created", `${templateName} (id ${created.id}) — update PREVIEW_CONFIRMATION_TEMPLATE_ID in api/submit-lead.js if it changed`);
+      logLine("created", `${templateName} (id ${created.id}) — add its id to LEAD_EMAIL_TEMPLATES in lib/lead-emails.js`);
       report.templates.push({ name: templateName, action: "created", id: created.id });
       idMap[templateName] = created.id;
     } catch (e) {

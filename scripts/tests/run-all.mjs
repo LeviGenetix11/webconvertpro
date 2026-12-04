@@ -99,6 +99,18 @@ async function main() {
     console.log("  ✗ api/check-bookings.js unit checks failed:\n" + bookingsTest.stdout + bookingsTest.stderr);
   }
 
+  for (const [label, file] of [
+    ["lead emails, audit drafts and review flow (lib/lead-emails.js, lib/site-audit.js, api/review.js)", "scripts/tests/lead-fulfilment.test.mjs"],
+    ["consent-gated tracking (builds with fake IDs into a temp folder)", "scripts/tests/consent.test.mjs"],
+  ]) {
+    console.log(`\n${label}`);
+    const t = spawnSync(process.execPath, [file], { encoding: "utf8" });
+    const ok = t.status === 0;
+    results.push({ name: `${file} checks`, pass: ok, error: ok ? undefined : `exit ${t.status}\nSTDOUT:\n${t.stdout}\nSTDERR:\n${t.stderr}` });
+    if (ok) (t.stdout.match(/^\s*✓.*$/gm) || []).forEach((line) => console.log(line));
+    else console.log(`  ✗ ${file} failed:\n` + t.stdout + t.stderr);
+  }
+
   console.log("\napi/brevo-webhook.js + consent withdrawal (no browser, no dev server — direct handler invocation)");
   const consentTest = spawnSync(process.execPath, ["scripts/tests/api-brevo-webhook.test.mjs"], { encoding: "utf8" });
   const consentTestOk = consentTest.status === 0;

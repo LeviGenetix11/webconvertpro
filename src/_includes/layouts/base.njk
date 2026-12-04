@@ -27,16 +27,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/styles.css?v={{ buildTime }}">
-{%- if site.analyticsId or site.googleAdsId %}
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analyticsId or site.googleAdsId }}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());{% if site.analyticsId %}gtag('config','{{ site.analyticsId }}');{% endif %}{% if site.googleAdsId %}gtag('config','{{ site.googleAdsId }}');{% endif %}</script>
-{%- endif %}
-{%- if site.metaPixelId %}
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','{{ site.metaPixelId }}');fbq('track','PageView');</script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id={{ site.metaPixelId }}&ev=PageView&noscript=1" alt=""></noscript>
-{%- endif %}
-{%- if site.tiktokPixelId %}
-<script>!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var a=document.createElement("script");a.type="text/javascript",a.async=!0,a.src=i+"?sdkid="+e+"&lib="+t;var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(a,s)};ttq.load('{{ site.tiktokPixelId }}');ttq.page()}(window,document,'ttq');</script>
+{%- if tracking.any %}
+{#- Consent-gated: only a gtag() queue + consent defaults here. No tracking script loads until the
+    visitor accepts (assets/js/consent.js). IDs come from Vercel env vars via _data/tracking.js. -#}
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});window.WCP_TRACKING={ga4:{{ tracking.ga4 | dump | safe }},ads:{{ tracking.ads | dump | safe }},meta:{{ tracking.meta | dump | safe }},tiktok:{{ tracking.tiktok | dump | safe }}};</script>
+<script src="/assets/js/consent.js?v={{ buildTime }}" defer></script>
 {%- endif %}
 </head>
 <body{% if not hideStickyCta %} class="has-sticky-cta"{% endif %}>
@@ -45,8 +40,9 @@
 {{ content | safe }}
 </main>
 {% include "partials/footer.njk" %}
+{%- if tracking.any %}{% include "partials/consent-banner.njk" %}{% endif %}
 {% if not hideStickyCta %}{% include "partials/sticky-cta.njk" %}{% endif %}
-<script>window.WCP_CALENDAR_URL = {{ site.calendarUrl | dump | safe }}; window.WCP_PHONE_DISPLAY = {{ site.phoneDisplay | dump | safe }}; window.WCP_GOOGLE_ADS_ID = {{ site.googleAdsId | dump | safe }}; window.WCP_GOOGLE_ADS_CONVERSION_LABEL = {{ site.googleAdsConversionLabel | dump | safe }};</script>
+<script>window.WCP_CALENDAR_URL = {{ site.calendarUrl | dump | safe }}; window.WCP_PHONE_DISPLAY = {{ site.phoneDisplay | dump | safe }}; window.WCP_GOOGLE_ADS_ID = {{ tracking.ads | dump | safe }}; window.WCP_GOOGLE_ADS_CONVERSION_LABEL = {{ tracking.adsLabel | dump | safe }};</script>
 <script src="/assets/js/main.js?v={{ buildTime }}" defer></script>
 </body>
 </html>

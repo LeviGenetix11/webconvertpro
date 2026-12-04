@@ -436,6 +436,118 @@
         "No action needed from you right now. If you have a question in the meantime, reply to this email."
       ],
       "text": "Hi {{ params.FIRSTNAME | default : \"there\" }},\n\nThanks for asking us to build a free preview of your new website. We build your new homepage first, and you see it before you pay anything.\n\nYour working draft will be ready within one business day. We'll email you the link the moment it's up, built around your business name, your trade and the city you serve.\n\nNo action needed from you right now. If you have a question in the meantime, reply to this email."
+    },
+    "audit_confirm": {
+      "_kind": "confirmation (deliverable reviewed by a person, then sent)",
+      "subject": "Got your website audit request",
+      "preheader": "Your audit will be with you within one business day.",
+      "bodyHtml": [
+        "Hi {{ params.FIRSTNAME | default : \"there\" }},",
+        "Thanks for asking us to review your website. We look at it the way a homeowner on a phone would: how quickly it loads, how easy it is to call you, and what Google can read about your business.",
+        "Your audit will be in your inbox within one business day. A person checks every finding before it's sent, so nothing in it is guessed.",
+        "If you didn't include your website address, reply to this email with it and we'll get started."
+      ]
+    },
+    "local_seo_confirm": {
+      "_kind": "confirmation",
+      "subject": "Got your local visibility check request",
+      "preheader": "Your scorecard will be with you within one business day.",
+      "bodyHtml": [
+        "Hi {{ params.FIRSTNAME | default : \"there\" }},",
+        "Thanks for asking us to check how easily local customers can find your business. We'll look at your Google Business Profile and how you show up for searches in the area you serve.",
+        "Your local visibility scorecard will be in your inbox within one business day.",
+        "If you have a link to your Google Business Profile and didn't include it, reply to this email with it. It makes the check more accurate."
+      ]
+    },
+    "directory_scan_confirm": {
+      "_kind": "confirmation",
+      "subject": "Got your directory scan request",
+      "preheader": "Your results will be with you within two business days.",
+      "bodyHtml": [
+        "Hi {{ params.FIRSTNAME | default : \"there\" }},",
+        "Thanks for asking us to check your business listings. We'll look at how your name, address and phone number appear across the directories homeowners and Google use, and flag anything missing or inconsistent.",
+        "Your directory scan results will be in your inbox within two business days.",
+        "If your listings use a phone number you didn't include, reply to this email with it. Listings are matched on it."
+      ]
+    },
+    "competitor_confirm": {
+      "_kind": "confirmation",
+      "subject": "Got your competitor analysis request",
+      "preheader": "Your comparison will be with you within one business day.",
+      "bodyHtml": [
+        "Hi {{ params.FIRSTNAME | default : \"there\" }},",
+        "Thanks for asking us to compare your business with the competitors homeowners see next to you. We use only what's publicly visible, and we don't guess at anyone's numbers.",
+        "Your competitor comparison will be in your inbox within one business day.",
+        "If there's a competitor you'd especially like us to include, reply to this email with their name."
+      ]
+    },
+    "branding_confirm": {
+      "_kind": "confirmation",
+      "subject": "Got your brand preview request",
+      "preheader": "Your brand preview will be with you within two business days.",
+      "bodyHtml": [
+        "Hi {{ params.FIRSTNAME | default : \"there\" }},",
+        "Thanks for asking us to put together a brand preview for your business. It's a direction worth exploring, not a finished logo ready to print.",
+        "Your brand preview will be in your inbox within two business days.",
+        "Have a current logo you'd like us to factor in? Reply to this email with it attached."
+      ]
+    },
+    "growth_assessment_confirm": {
+      "_kind": "confirmation",
+      "subject": "Got your digital growth assessment request",
+      "preheader": "Your assessment will be with you within three business days.",
+      "bodyHtml": [
+        "Hi {{ params.FIRSTNAME | default : \"there\" }},",
+        "Thanks for asking us to put together a digital growth assessment for your business. We review your website, local visibility and online presence and turn it into a short list of what to fix first.",
+        "Your assessment will be in your inbox within three business days.",
+        "If there's a part of your business you'd especially like us to look at, reply to this email and tell us."
+      ]
+    },
+    "playbook_delivery": {
+      "_kind": "deliverable (sent immediately)",
+      "subject": "Your copy of The Contractor's Digital Growth Playbook",
+      "preheader": "Your download link is inside.",
+      "bodyHtml": [
+        "Hi {{ params.FIRSTNAME | default : \"there\" }},",
+        "Here's your copy of The Contractor's Digital Growth Playbook: website, local SEO, branding, social and a 30-day action plan, written for home improvement businesses.",
+        "The link works any time, so feel free to keep this email."
+      ],
+      "cta": { "label": "Download the Playbook (PDF)", "href": "https://webconvertpro.com/assets/downloads/contractor-growth-playbook.pdf" }
+    },
+    "calculator_results": {
+      "_kind": "deliverable (sent immediately; numbers recomputed by the server from the visitor's own inputs)",
+      "subject": "Your website opportunity results",
+      "preheader": "The numbers you entered, and what they work out to.",
+      "bodyHtml": [
+        "Hi {{ params.FIRSTNAME | default : \"there\" }},",
+        "Here are the results from the Website Opportunity Calculator, based on the numbers you entered:",
+        "Monthly website visitors: <strong>{{ params.VISITORS }}</strong><br>Current conversion rate: <strong>{{ params.CURRENT_RATE }}</strong><br>Target conversion rate: <strong>{{ params.TARGET_RATE }}</strong><br>Your closing rate: <strong>{{ params.CLOSE_RATE }}</strong><br>Average job value: <strong>{{ params.JOB_VALUE }}</strong>",
+        "Difference at your target rate: <strong>{{ params.MONTHLY_DIFF }} a month</strong>, or <strong>{{ params.ANNUAL_DIFF }} a year</strong>.",
+        "<small>This is a hypothetical scenario based on the numbers you entered, not a forecast or a guarantee. Your real conversion rate depends on your market, competition, pricing and how well your website is built.</small>"
+      ]
+    },
+    "missed_call_results": {
+      "_kind": "deliverable (sent immediately; numbers recomputed by the server from the visitor's own inputs)",
+      "subject": "Your missed call calculator results",
+      "preheader": "The numbers you entered, and what they work out to.",
+      "bodyHtml": [
+        "Hi {{ params.FIRSTNAME | default : \"there\" }},",
+        "Here are the results from the Missed Call Calculator, based on the numbers you entered:",
+        "Calls a month: <strong>{{ params.CALLS }}</strong><br>Calls missed: <strong>{{ params.MISSED_PCT }}</strong><br>Genuine job enquiries: <strong>{{ params.GENUINE_PCT }}</strong><br>Your closing rate: <strong>{{ params.CLOSE_PCT }}</strong><br>Average job value: <strong>{{ params.JOB_VALUE }}</strong>",
+        "Work you may be missing: <strong>{{ params.MONTHLY }} a month</strong>, or <strong>{{ params.ANNUAL }} a year</strong>.",
+        "<small>This is a hypothetical scenario based on the numbers you entered, not a forecast, an audit of your actual calls, or a guarantee of recovered revenue.</small>"
+      ]
+    },
+    "consultation_prep": {
+      "_kind": "confirmation (Google Calendar already sends the booking confirmation and invite; this only adds what to expect)",
+      "subject": "What to expect on your WebConvertPro call",
+      "preheader": "Your call is booked for {{ params.WHEN }}.",
+      "bodyHtml": [
+        "Hi {{ params.FIRSTNAME | default : \"there\" }},",
+        "Your call is booked for <strong>{{ params.WHEN }}</strong> (Toronto time). The calendar invite from Google has the details and the link to reschedule if you need to.",
+        "On the call we'll walk through your homepage preview if you've asked for one, answer your questions, and tell you plainly what we'd recommend and what it costs. No hard sell.",
+        "If there's anything you'd like us to look at beforehand, reply to this email."
+      ]
     }
   }
 }

@@ -38,7 +38,12 @@ posting to Slack) without touching `api/submit-lead.js` again.
   **Integration tests**: `scripts/tests/run-all.mjs` mocks `/api/submit-lead` the same way it used
   to mock Formspree — no real lead or email is ever sent by the test suite.
 
-## Known exception: `branding-preview` still uses Formspree
+## ~~Known exception: `branding-preview` still uses Formspree~~ (resolved 2026-12-04)
+
+Resolved by removing the upload rather than parsing multipart: the site's form script always
+submitted JSON, so the logo file was silently dropped anyway (and Formspree's free plan doesn't
+accept uploads). `branding-preview` now POSTs to `/api/submit-lead` like every other form; the
+confirmation email asks the prospect to reply with their logo attached. History below.
 
 `src/branding-preview/index.njk` is the one form with a file upload (`enctype="multipart/form-data"`).
 `api/submit-lead.js` only accepts JSON bodies (deliberately — see "Why JSON, not multipart" below),

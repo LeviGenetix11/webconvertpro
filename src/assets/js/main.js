@@ -150,19 +150,27 @@
     if (RESOURCE_FORMS[formId]) return "resource_download";
     return "preview_requested";
   }
+  // Each note says exactly what happens next. Confirmation and delivery emails are sent by
+  // api/submit-lead.js (lib/lead-emails.js); timeframes match the promise on each form's page.
+  // Personalised work is checked by a person first, so these never claim it's already in the inbox.
+  var CONFIRM = "You'll get a confirmation email in the next few minutes";
   var SUCCESS_NOTE = {
-    hero: "We'll have your homepage preview ready within one business day.",
-    preview: "We'll have your homepage preview ready within one business day.",
-    website_audit: "Your audit will be in your inbox shortly.",
-    local_seo_audit: "Your local visibility report will be in your inbox shortly.",
-    directory_scan: "Your directory scan results will be in your inbox shortly.",
-    branding_preview: "Your brand preview will be in your inbox shortly.",
-    growth_playbook: "Check your inbox — your download link is on its way.",
-    growth_assessment: "Your digital growth assessment will be in your inbox shortly.",
-    competitor_analysis: "Your competitor comparison will be in your inbox shortly.",
-    calculator: "Your results summary will be in your inbox shortly.",
+    hero: CONFIRM + ", and your homepage preview within one business day.",
+    preview: CONFIRM + ", and your homepage preview within one business day.",
+    website_audit: CONFIRM + ", and your website audit within one business day.",
+    local_seo_audit: CONFIRM + ", and your local visibility scorecard within one business day.",
+    gbp: CONFIRM + ", and your Google Business Profile review within one business day.",
+    directory_scan: CONFIRM + ", and your directory scan results within two business days.",
+    branding_preview: CONFIRM + ", and your brand preview within two business days. Want us to factor in your current logo? Reply to that email with it attached.",
+    growth_assessment: CONFIRM + ", and your digital growth assessment within three business days.",
+    competitor_analysis: CONFIRM + ", and your competitor comparison within one business day.",
+    growth_playbook: 'Your download link is on its way to your inbox. You can also <a href="/assets/downloads/contractor-growth-playbook.pdf" data-track-cta="growth_playbook_download">download the Playbook now</a>.',
+    calculator: "Your results are on their way to your inbox.",
+    missed_call_calculator: "Your results are on their way to your inbox.",
+    social: "We'll email your sample month of post ideas within one business day.",
+    branding: "We'll reply within one business day to confirm scope and next steps.",
   };
-  function successNoteFor(formId) { return SUCCESS_NOTE[formId] || "We'll have your free preview ready within one business day."; }
+  function successNoteFor(formId) { return SUCCESS_NOTE[formId] || CONFIRM + ", and your homepage preview within one business day."; }
 
   function buildStatusEl(form) {
     var el = form.querySelector(".form-status");

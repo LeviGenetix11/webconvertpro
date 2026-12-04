@@ -29,8 +29,11 @@ async function brevo(method, path, body) {
   return text ? JSON.parse(text) : {};
 }
 
-const existing = await brevo("GET", "/smtp/templates?limit=200");
-const idByName = new Map((existing.templates || []).map((t) => [t.name, t.id]));
+const existing = await brevo("GET", "/smtp/templates?limit=500");
+// Lowest id per name: workflow-owned copies share the source template's name with a higher id and
+// can't be edited via the API (404), so the original is always the one to update.
+const idByName = new Map();
+for (const t of existing.templates || []) if (!idByName.has(t.name) || t.id < idByName.get(t.name)) idByName.set(t.name, t.id);
 
 let updated = 0, skipped = 0;
 for (const [wfKey, wf] of Object.entries(config.workflows)) {

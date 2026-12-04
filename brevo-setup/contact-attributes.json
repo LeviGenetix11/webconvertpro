@@ -25,6 +25,8 @@
     { "name": "LAST_CONTACT_DATE", "category": "normal", "type": "text", "label": "ISO 8601 timestamp of last manual outreach (set manually, not by the API integration)" },
     { "name": "CUSTOMER_STATUS", "category": "normal", "type": "text", "label": "prospect / active_customer / past_customer" },
     { "name": "PREVIEW_STATUS", "category": "normal", "type": "text", "label": "requested / in_progress / delivered (api/submit-lead.js sets 'requested' if empty; scripts/set-lead-status.mjs for the rest)" },
+    { "name": "LEAD_EMAILS_SENT", "category": "normal", "type": "text", "label": "JSON {kind: ISO} of automatic lead emails sent (dedup guard, lib/lead-emails.js)" },
+    { "name": "CONSULTATION_PREP_SENT", "category": "normal", "type": "text", "label": "Google Calendar event id the 'what to expect' email was sent for (lib/booking-sync.js)" },
     { "name": "CONSENT_WITHDRAWN_AT", "category": "normal", "type": "text", "label": "ISO timestamp when marketing consent was withdrawn (lib/consent.js)" },
     { "name": "CONSENT_WITHDRAWN_REASON", "category": "normal", "type": "text", "label": "unsubscribed / spam / manual / free text (lib/consent.js)" },
     { "name": "PREVIEW_CONFIRMATION_SENT", "category": "normal", "type": "text", "label": "ISO timestamp of the last transactional preview confirmation (dedup guard, api/submit-lead.js)" },

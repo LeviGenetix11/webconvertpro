@@ -78,32 +78,21 @@ mobileCtaLabel: "Request my preview"
       <ul>
         <li>Concepts are clearly labelled illustrative, not a finished deliverable</li>
         <li>No payment details, no obligation</li>
-        <li>Upload your current logo if you'd like it factored in</li>
+        <li>Have a current logo? Reply to our confirmation email with it attached</li>
       </ul>
     </div>
-    {%- if site.formspreeId %}
-    <form class="form" data-lead-form="branding_preview" name="branding-preview" method="POST" action="https://formspree.io/f/{{ site.formspreeId }}" enctype="multipart/form-data">
-      <input type="hidden" name="_next" value="{{ site.url }}/branding-preview/thanks/">
-      <input type="hidden" name="_subject" value="New lead: branding preview">
+    <form class="form" data-lead-form="branding_preview" name="branding-preview" method="POST" action="/api/submit-lead">
       <input type="hidden" name="offer" value="branding-preview">
+      <input type="hidden" name="_redirect" value="/branding-preview/thanks/">
       {%- include "partials/lead-attribution-fields.njk" %}
       <p class="fine full">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
-      <p class="hidden"><label>Leave this empty <input name="_gotcha"></label></p>
-    {%- else %}
-    <form class="form" data-lead-form="branding_preview" name="branding-preview" method="POST" action="/branding-preview/thanks/" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data">
-      <input type="hidden" name="form-name" value="branding-preview">
-      <input type="hidden" name="offer" value="branding-preview">
-      {%- include "partials/lead-attribution-fields.njk" %}
-      <p class="fine full">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
-      <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
-    {%- endif %}
+      <p class="hidden"><label>Leave this empty <input name="_hp"></label></p>
       <div><label for="bp-business">Business name <span>(optional)</span></label><input id="bp-business" name="business" autocomplete="organization"></div>
       <div><label for="bp-trade">Industry <span>(optional)</span></label><input id="bp-trade" name="trade" placeholder="e.g. roofing, HVAC, renovations"></div>
       <div><label for="bp-site">Existing website <span>(optional)</span></label><input id="bp-site" name="website" inputmode="url" placeholder="yourbusiness.ca"></div>
       <div><label for="bp-style">Preferred visual style <span>(optional)</span></label><input id="bp-style" name="style" placeholder="e.g. bold, modern, traditional"></div>
       <div><label for="bp-colours">Preferred colours <span>(optional)</span></label><input id="bp-colours" name="colours" placeholder="e.g. navy and orange"></div>
       <div><label for="bp-objective">Main branding goal <span>(optional)</span></label><input id="bp-objective" name="objective" placeholder="e.g. look more established"></div>
-      <div class="full"><label for="bp-logo">Upload your existing logo <span>(optional, under 5MB)</span></label><input id="bp-logo" type="file" name="logo" accept="image/png,image/jpeg,image/svg+xml,.pdf,.ai,.eps"></div>
       <div><label for="bp-name">Your name <span class="req" aria-hidden="true">*</span></label><input id="bp-name" name="name" autocomplete="name" required aria-required="true"></div>
       <div><label for="bp-email">Email <span class="req" aria-hidden="true">*</span></label><input id="bp-email" type="email" name="email" autocomplete="email" required aria-required="true"></div>
       <div><label for="bp-phone">Phone <span>(optional)</span></label><input id="bp-phone" type="tel" name="phone" autocomplete="tel"></div>
@@ -120,7 +109,7 @@ mobileCtaLabel: "Request my preview"
     <div class="faq">
       <details><summary>Is the preview a finished logo I can start using?</summary><div><p>No. It's a direction — concepts clearly marked as illustrative, meant to show a direction worth exploring further, not a final deliverable ready to print.</p></div></details>
       <details><summary>Do I need an existing logo to request this?</summary><div><p>No. It helps us understand your starting point, but plenty of businesses start from nothing.</p></div></details>
-      <details><summary>What if the file upload doesn't work?</summary><div><p>Submit the form without it and reply to our confirmation email with your logo attached instead.</p></div></details>
+      <details><summary>How do I send you my current logo?</summary><div><p>Reply to the confirmation email we send you with your logo attached. Any common file type works: PNG, JPG, SVG, PDF, AI or EPS.</p></div></details>
     </div>
   </div>
 </section>

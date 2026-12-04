@@ -16,6 +16,10 @@
 // real abuse protection is Vercel's own platform-level mitigation, not this code. Documented
 // plainly in MAKE-BREVO-SETUP.md rather than oversold here.
 
+import { normalizeFormType, isPreviewPageForm, isPreviewRequest, isDealWorthy, leadEmailKind } from "../lib/form-types.js";
+import { sendLeadEmail, sendOwnerTask, kindEnabled, leadEmailsOn, MANUAL_FULFILMENT_KINDS } from "../lib/lead-emails.js";
+import { startAuditDraft } from "../lib/site-audit.js";
+
 const ALLOWED_ORIGINS = [
   "https://webconvertpro.com",
   "https://www.webconvertpro.com",
@@ -67,35 +71,8 @@ const BREVO_FORM_TYPE_TO_OPTED_IN_LIST = {
   missed_call_calculator: "Website Design Leads (Opted In)",
   site_plan: "Website Design Leads (Opted In)",
 };
-// Every form whose offer is "we build your homepage first, you see it before you pay": the hero
-// form, the shared lead-form partial on contact/home/services/starter/web-design/locations, and
-// every web-design-<city> landing page (the /service skill's naming). These all get the Free
-// Website Preview lists (so the preview nurture applies) and the transactional confirmation.
-// `preview` (the VSL page) is also a preview request, but keeps its own VSL lists/nurture.
-const PREVIEW_PAGE_FORM_TYPES = new Set(["hero", "contact", "home", "services", "starter", "custom", "locations"]);
-function isPreviewPageForm(formType) {
-  return PREVIEW_PAGE_FORM_TYPES.has(formType) || /^web_design_[a-z0-9_]+$/.test(formType);
-}
-function isPreviewRequest(formType) {
-  return isPreviewPageForm(formType) || formType === "preview";
-}
-// Deal-worthy = an actual "build my site" request, not a pure lead-magnet/tool download — per
-// "don't create a deal for every newsletter subscriber or unqualified visitor." New deals are left
-// to land in Brevo's default pipeline/first stage automatically (confirmed live 2026-12-02 — the
-// API rejects an explicit pipeline/deal_stage attribute on create, "Invalid attribute: pipeline
-// passed" — and there's only one pipeline anyway, see pipeline-config.json).
-function isDealWorthy(formType) {
-  return isPreviewRequest(formType) || formType === "site_plan";
-}
+// Preview/deal/lead-email rules live in lib/form-types.js and lib/lead-emails.js.
 const DEAL_TIMEOUT_MS = 5000;
-
-// Transactional preview confirmation (service message, sent regardless of marketing consent).
-// PREVIEW_CONFIRMATION_MODE: "all" = every preview request; "non_consent" = only when consent is
-// false (use while a workflow still sends its own confirmation to consenting leads); anything else
-// or unset = off. Defaults OFF so deploying this code changes nothing until the env var is set.
-const PREVIEW_CONFIRMATION_TEMPLATE_ID = 70; // brevo-setup/email-templates.json -> transactional.preview_confirm
-const CONFIRMATION_DEDUP_MS = 7 * 24 * 60 * 60_000; // one confirmation per contact per 7 days
-const CONFIRMATION_TIMEOUT_MS = 5000;
 
 // Module-scope state — see the file-level comment above re: its real guarantees.
 const rateLimitHits = new Map(); // ip -> number[] (timestamps)
@@ -154,8 +131,23 @@ function clean(value, maxLen) {
   return stripped.slice(0, maxLen || 300);
 }
 
-function normalizeFormType(value) {
-  return String(value || "").trim().toLowerCase().replace(/[\s-]+/g, "_");
+// Form-specific fields that fulfilment needs but that have no Brevo attribute of their own. Before
+// 2026-12-04 these were silently dropped (competitor names, GBP link, audit concern, branding
+// brief, requested sections, calculator inputs). Now folded into PROJECT_DESCRIPTION, labelled.
+const DETAIL_FIELDS = [
+  ["concern", "Main concern"], ["gbp_url", "Google Business Profile"], ["competitors", "Competitors"],
+  ["requested_sections", "Requested sections"], ["style", "Style"], ["colours", "Colours"],
+  ["objective", "Objective"], ["message", "Message"], ["scenario", "Calculator inputs"],
+];
+function buildDetails(body) {
+  const lines = [];
+  const own = clean(body.project_description, 2000);
+  if (own) lines.push(own);
+  for (const [key, label] of DETAIL_FIELDS) {
+    const v = clean(body[key], 600);
+    if (v) lines.push(`${label}: ${v}`);
+  }
+  return lines.join("\n").slice(0, 2000);
 }
 
 function buildPayload(body, req) {
@@ -175,7 +167,8 @@ function buildPayload(body, req) {
     business_location: clean(body.city || body.service_area, 120),
     existing_website: clean(body.website, 200),
     services_of_interest: clean(body.service, 120),
-    project_description: clean(body.project_description, 2000),
+    project_description: buildDetails(body),
+    scenario: clean(body.scenario, 400), // calculator inputs; lib/lead-emails.js re-parses the numbers only
     budget: clean(body.budget, 80),
     message: clean(body.message, 2000),
     landing_page_url: clean(body.landing_page, 300),
@@ -260,51 +253,6 @@ async function fetchContact(email, apiKey) {
   }
 }
 
-function confirmationMode() {
-  const mode = (process.env.PREVIEW_CONFIRMATION_MODE || "").trim().toLowerCase();
-  return mode === "all" || mode === "non_consent" ? mode : "off";
-}
-
-// Transactional confirmation for preview requests. Best-effort and never fatal: the lead is already
-// saved in Brevo before this runs, so a send failure can't lose it.
-// Dedup: PREVIEW_CONFIRMATION_SENT (ISO timestamp) on the contact. It is written BEFORE sending, so a
-// near-simultaneous double submit sees the mark and skips. If the send then fails, the mark is
-// cleared so a genuine retry still gets its confirmation. Contacts submitting again within 7 days
-// (double clicks, re-submits from another page) get no second email.
-async function maybeSendPreviewConfirmation(payload, apiKey, contact) {
-  const mode = confirmationMode();
-  if (mode === "off" || !isPreviewRequest(payload.form_type)) return { sent: false, reason: "not_applicable" };
-  if (mode === "non_consent" && payload.marketing_consent) return { sent: false, reason: "workflow_handles_consenting" };
-  if (!contact) return { sent: false, reason: "contact_unreadable" };
-  const attrs = contact.attributes || {};
-  const last = Date.parse(attrs.PREVIEW_CONFIRMATION_SENT || "");
-  if (!Number.isNaN(last) && Date.now() - last < CONFIRMATION_DEDUP_MS) return { sent: false, reason: "duplicate" };
-
-  const headers = brevoHeaders(apiKey);
-  const contactUrl = `https://api.brevo.com/v3/contacts/${encodeURIComponent(payload.email)}`;
-  const mark = { PREVIEW_CONFIRMATION_SENT: new Date().toISOString() };
-  if (!attrs.PREVIEW_STATUS) mark.PREVIEW_STATUS = "requested"; // never overwrite in_progress/delivered
-  try {
-    const markRes = await fetchWithTimeout(contactUrl, { method: "PUT", headers, body: JSON.stringify({ attributes: mark }) }, CONFIRMATION_TIMEOUT_MS);
-    if (!markRes.ok) return { sent: false, reason: "mark_failed" };
-    const sendRes = await fetchWithTimeout("https://api.brevo.com/v3/smtp/email", {
-      method: "POST", headers,
-      body: JSON.stringify({
-        templateId: PREVIEW_CONFIRMATION_TEMPLATE_ID,
-        to: [{ email: payload.email, ...(payload.full_name ? { name: payload.full_name } : {}) }],
-        params: { FIRSTNAME: payload.first_name || "" },
-        tags: ["preview-confirmation"],
-      }),
-    }, CONFIRMATION_TIMEOUT_MS);
-    if (sendRes.ok) return { sent: true, reason: "sent" };
-    await fetchWithTimeout(contactUrl, { method: "PUT", headers, body: JSON.stringify({ attributes: { PREVIEW_CONFIRMATION_SENT: "" } }) }, CONFIRMATION_TIMEOUT_MS).catch(() => {});
-    return { sent: false, reason: "send_failed_" + sendRes.status };
-  } catch (err) {
-    await fetchWithTimeout(contactUrl, { method: "PUT", headers, body: JSON.stringify({ attributes: { PREVIEW_CONFIRMATION_SENT: "" } }) }, CONFIRMATION_TIMEOUT_MS).catch(() => {});
-    return { sent: false, reason: "send_error" };
-  }
-}
-
 async function maybeCreateDeal(payload, apiKey, contact) {
   if (!isDealWorthy(payload.form_type)) return;
   const headers = brevoHeaders(apiKey);
@@ -357,10 +305,22 @@ async function syncToBrevo(payload) {
   });
 
   if (result.ok) {
-    const needsContact = isDealWorthy(payload.form_type) || (confirmationMode() !== "off" && isPreviewRequest(payload.form_type));
+    const kind = leadEmailKind(payload.form_type);
+    const needsContact = isDealWorthy(payload.form_type) || kindEnabled(kind);
     const contact = needsContact ? await fetchContact(payload.email, apiKey) : null;
-    // Confirmation first (time-sensitive), then the deal. Neither can change `result`.
-    result.confirmation = (await maybeSendPreviewConfirmation(payload, apiKey, contact)).reason;
+    // Prospect email first (time-sensitive), then the owner's task, then the deal. None of these
+    // can change `result`: the lead is already saved, so a failure here never loses it.
+    result.confirmation = (await sendLeadEmail(kind, payload, apiKey, contact)).reason;
+    if (leadEmailsOn() && MANUAL_FULFILMENT_KINDS.has(kind) && result.confirmation !== "duplicate") {
+      if (kind === "website_audit" && payload.existing_website) {
+        // Automated first-pass audit -> draft stored on the contact -> owner reviews and approves
+        // before anything reaches the prospect (lib/site-audit.js, api/review.js). Runs after the
+        // response via waitUntil so the visitor isn't kept waiting on page fetches.
+        result.task = startAuditDraft(payload, apiKey, contact);
+      } else {
+        result.task = (await sendOwnerTask(kind, payload, apiKey)).reason;
+      }
+    }
     await maybeCreateDeal(payload, apiKey, contact);
   }
   return result;
@@ -459,6 +419,7 @@ export default async function handler(req, res) {
     status: result.status,
     reason: result.reason,
     confirmation: result.confirmation,
+    task: result.task,
   }));
 
   const responseStatus = result.ok ? 200 : (result.status >= 400 && result.status < 600 ? result.status : 502);
