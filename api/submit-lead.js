@@ -141,7 +141,7 @@ const DETAIL_FIELDS = [
   ["concern", "Main concern"], ["gbp_url", "Google Business Profile"], ["competitors", "Competitors"],
   ["requested_sections", "Requested sections"], ["style", "Style"], ["colours", "Colours"],
   ["objective", "Objective"], ["goal", "Main goal"], ["has_website", "Has a website"], ["has_gbp", "Has a Google Business Profile"],
-  ["message", "Message"], ["scenario", "Calculator inputs"],
+  ["message", "Message"], ["scenario", "Calculator inputs"], ["preliminary_score", "Instant check result"],
 ];
 function buildDetails(body) {
   const lines = [];
@@ -316,13 +316,14 @@ async function syncToBrevo(payload) {
     // can change `result`: the lead is already saved, so a failure here never loses it.
     result.confirmation = (await sendLeadEmail(kind, payload, apiKey, contact)).reason;
     if (leadEmailsOn() && MANUAL_FULFILMENT_KINDS.has(kind) && result.confirmation !== "duplicate") {
+      // The owner task goes out FIRST and synchronously, so the owner always hears about the request
+      // even if the background audit below times out or fails.
+      result.task = (await sendOwnerTask(kind, payload, apiKey)).reason;
       if ((kind === "website_audit" || kind === "visibility_assessment") && payload.existing_website) {
-        // Automated first-pass audit -> draft stored on the contact -> owner reviews and approves
-        // before anything reaches the prospect (lib/site-audit.js, api/review.js). Runs after the
-        // response via waitUntil so the visitor isn't kept waiting on page fetches.
-        result.task = startAuditDraft(payload, apiKey, contact, kind);
-      } else {
-        result.task = (await sendOwnerTask(kind, payload, apiKey)).reason;
+        // Automated first-pass audit -> draft note in Brevo -> separate "draft ready" email with a
+        // signed review link (lib/site-audit.js, api/review.js). Runs after the response (waitUntil),
+        // bounded by maxDuration in vercel.json.
+        result.audit = startAuditDraft(payload, apiKey, contact, kind);
       }
     }
     await maybeCreateDeal(payload, apiKey, contact);
@@ -424,6 +425,7 @@ export default async function handler(req, res) {
     reason: result.reason,
     confirmation: result.confirmation,
     task: result.task,
+    audit: result.audit,
   }));
 
   const responseStatus = result.ok ? 200 : (result.status >= 400 && result.status < 600 ? result.status : 502);

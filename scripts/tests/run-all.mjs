@@ -102,6 +102,9 @@ async function main() {
   for (const [label, file] of [
     ["lead emails, audit drafts and review flow (lib/lead-emails.js, lib/site-audit.js, api/review.js)", "scripts/tests/lead-fulfilment.test.mjs"],
     ["consent-gated tracking (builds with fake IDs into a temp folder)", "scripts/tests/consent.test.mjs"],
+    ["crawler security (SSRF), scoring engine and instant-check endpoint", "scripts/tests/security-ssrf.test.mjs"],
+    ["Content-Security-Policy in a real browser (temp build, vercel.json headers)", "scripts/tests/csp.test.mjs"],
+    ["instant check UI on /free-visibility-report/ (mocked API)", "scripts/tests/quick-check-ui.test.mjs"],
   ]) {
     console.log(`\n${label}`);
     const t = spawnSync(process.execPath, [file], { encoding: "utf8" });

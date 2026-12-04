@@ -1,0 +1,168 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><!-- Shared style block for all WebConvertPro lead-magnet PDFs. Copy this <style> into each document's <head> so the whole library reads as one coherent system. Keep it in sync if you add a new component class here. -->
+<style>
+  :root {
+    --ink: #101D35; --ink-deep: #080F1E; --ink-soft: #64748B;
+    --paper: #F7F9FC; --mist: #EEF1F6; --line: #E2E8F0;
+    --cobalt: #1769D2; --green: #65B83F; --mint: #DCF3E3; --mint-ink: #1B6E34;
+    --display: "Plus Jakarta Sans", Arial, sans-serif;
+    --body: "Inter", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--body); color: var(--ink); font-size: 11.5pt; line-height: 1.5; }
+  h1, h2, h3, h4 { font-family: var(--display); color: var(--ink); margin: 0 0 10px; }
+  p { margin: 0 0 10px; }
+  .page { min-height: 11in; padding: 48px 56px; page-break-after: always; position: relative; }
+  .page:last-child { page-break-after: auto; }
+  .eyebrow { display: block; font-size: 9.5pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-bottom: 10px; }
+  .footer-row { position: absolute; bottom: 24px; left: 56px; right: 56px; display: flex; justify-content: space-between; font-size: 8.5pt; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: 8px; }
+
+  .cover { background: linear-gradient(160deg, var(--ink-deep) 0%, var(--ink) 65%); color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .brand { font-family: var(--display); font-weight: 800; font-size: 14pt; }
+  .cover .brand span { color: var(--green); }
+  .cover h1 { color: #fff; font-size: 32pt; line-height: 1.14; margin: 160px 0 16px; max-width: 9.5in; }
+  .cover .sub { color: #C3CCDD; font-size: 13pt; max-width: 7in; margin-bottom: 0; }
+  .cover .trades { color: #8A97B2; font-size: 10pt; margin-top: 40px; }
+  .cover .kicker { color: var(--green); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 9.5pt; margin-bottom: 8px; }
+
+  .toc ol { margin: 0; padding-left: 22px; }
+  .toc li { margin-bottom: 7px; font-size: 10.8pt; }
+  .toc .part-label { font-family: var(--display); font-weight: 700; color: var(--cobalt); margin: 18px 0 6px; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+  .how-to-use { background: var(--mist); border-radius: 12px; padding: 18px 20px; margin-bottom: 20px; font-size: 10.5pt; }
+  .honesty-note { border-left: 3px solid var(--green); padding-left: 14px; font-size: 10pt; color: var(--ink-soft); }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 10pt; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--mist); font-family: var(--display); font-weight: 700; }
+  td.center, th.center { text-align: center; }
+
+  .pillars, .cards-2, .cards-4 { display: grid; gap: 10px; margin: 12px 0; }
+  .pillars { grid-template-columns: 1fr 1fr; }
+  .cards-2 { grid-template-columns: 1fr 1fr; }
+  .cards-4 { grid-template-columns: 1fr 1fr; }
+  .card { background: var(--mist); border-radius: 10px; padding: 12px 14px; font-size: 10pt; }
+  .card strong { display: block; font-family: var(--display); margin-bottom: 4px; color: var(--ink); }
+
+  .numlist { counter-reset: n; list-style: none; padding: 0; margin: 10px 0; }
+  .numlist li { counter-increment: n; position: relative; padding: 6px 0 6px 30px; border-bottom: 1px solid var(--line); font-size: 10.5pt; }
+  .numlist li::before { content: counter(n); position: absolute; left: 0; top: 6px; width: 20px; height: 20px; border-radius: 50%; background: var(--cobalt); color: #fff; font-size: 9pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+  .checklist { list-style: none; padding: 0; margin: 10px 0; columns: 2; column-gap: 24px; }
+  .checklist li { font-size: 10pt; margin-bottom: 8px; padding-left: 20px; position: relative; break-inside: avoid; }
+  .checklist li::before { content: "\2610"; position: absolute; left: 0; color: var(--cobalt); }
+  .checklist.single { columns: 1; }
+
+  .callout { background: var(--mint); border-radius: 10px; padding: 12px 16px; font-size: 10pt; color: var(--mint-ink); margin: 10px 0; }
+  .stat-cite { font-size: 8.5pt; color: var(--ink-soft); }
+  .week { border-left: 3px solid var(--cobalt); padding-left: 14px; margin-bottom: 14px; }
+  .week h4 { font-size: 11.5pt; margin-bottom: 4px; }
+
+  /* Worksheet / fill-in-blank fields, for printable workbooks */
+  .wfield { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; font-size: 10.5pt; }
+  .wfield .label { min-width: 230px; font-weight: 600; }
+  .wfield .line { flex: 1; border-bottom: 1px solid var(--ink-soft); min-height: 1.2em; }
+  .wbox { border: 1.5px dashed var(--line); border-radius: 10px; padding: 14px 16px; min-height: 70px; margin-bottom: 12px; font-size: 10pt; color: var(--ink-soft); }
+  .wbox .wlabel { font-weight: 700; color: var(--ink); display: block; margin-bottom: 6px; font-size: 10pt; }
+
+  /* Completion tracker bar */
+  .tracker { display: flex; gap: 4px; margin: 10px 0 16px; }
+  .tracker span { flex: 1; height: 10px; border-radius: 4px; background: var(--line); }
+
+  /* Scoring badge */
+  .score-badge { display: inline-block; background: var(--cobalt); color: #fff; font-family: var(--display); font-weight: 700; border-radius: 8px; padding: 4px 10px; font-size: 10pt; }
+  .sample-tag { display: inline-block; background: var(--mint); color: var(--mint-ink); font-size: 8.5pt; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 6px; padding: 3px 9px; margin-left: 8px; }
+</style>
+</head><body><div class="page cover">
+  <div class="brand">Web<span>Convert</span>Pro</div>
+  <div>
+    <span class="kicker">Printable checklist</span>
+    <h1>Google Business Profile Optimization Checklist</h1>
+    <p class="sub">A practical, printable checklist for getting your profile complete, accurate and working for your home improvement business.</p>
+    <p class="trades">Roofing &middot; Landscaping &middot; Renovations &middot; HVAC &middot; Plumbing &middot; Electrical &middot; Painting &middot; Decks &amp; fencing</p>
+  </div>
+</div>
+
+<div class="page">
+  <span class="eyebrow">Before you start</span>
+  <h2>Why this checklist matters</h2>
+  <p>For most local searches, your Google Business Profile is seen before your website. An incomplete, unclaimed or inconsistent profile is one of the single biggest gaps a local business can have &mdash; and one of the easiest to fix yourself, in an afternoon.</p>
+  <p class="honesty-note">This checklist reflects Google's own published guidance for Business Profiles at the time of writing. Google changes its features and requirements over time &mdash; always confirm against Google Business Profile Help (support.google.com/business) for the current rules. Completing this checklist does not guarantee a specific ranking; local results also depend on your location, your competitors and the exact words someone searches.</p>
+  <div class="tracker"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="fine" style="font-size:9.5pt;color:var(--ink-soft)">Tip: shade in one box above for every ten checklist items you complete, so you can see your progress at a glance.</p>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 2</span></div>
+</div>
+
+<div class="page">
+  <span class="eyebrow">Section 1 of 4</span>
+  <h2>Essential setup</h2>
+  <ul class="checklist single">
+    <li>Business is claimed and verified through Google's official verification process</li>
+    <li>Business name matches your real-world signage and legal name exactly &mdash; no keyword-stuffing added</li>
+    <li>Primary business category accurately reflects your main service (e.g. "Roofing contractor," not just "Contractor")</li>
+    <li>Relevant additional categories added for secondary services you genuinely offer</li>
+    <li>Service area set correctly &mdash; a precise address if customers visit you, or a defined service area if you work at their location</li>
+    <li>Phone number matches the number on your website and other listings exactly</li>
+    <li>Website URL is correct, live and points to your current site</li>
+    <li>Business hours are accurate, including holiday hours</li>
+  </ul>
+  <div class="callout">Quick check: search your own business name on Google right now. Does everything that appears match what you'd tell a customer over the phone?</div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 3</span></div>
+</div>
+
+<div class="page">
+  <span class="eyebrow">Section 2 of 4</span>
+  <h2>Profile optimization</h2>
+  <ul class="checklist single">
+    <li>Every service you offer is listed individually, not summarized in one line</li>
+    <li>Business description clearly states what you do, where you work, and what makes you a safe choice</li>
+    <li>At least 10&ndash;15 real photos uploaded: finished projects, your team, your vehicle, your storefront if you have one</li>
+    <li>Photos are organized and recent &mdash; not a one-time batch from years ago</li>
+    <li>Logo and cover image uploaded and current</li>
+    <li>Products or service highlights used, if relevant to your trade</li>
+    <li>Questions &amp; Answers section monitored and answered, including questions you ask and answer yourself about common concerns</li>
+  </ul>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 4</span></div>
+</div>
+
+<div class="page">
+  <span class="eyebrow">Section 3 of 4</span>
+  <h2>Trust and credibility</h2>
+  <ul class="checklist single">
+    <li>A simple review-request habit exists &mdash; asking every satisfied customer, not waiting for it to happen on its own</li>
+    <li>Every review gets a response, good or bad &mdash; a thoughtful reply to a critical review often reassures more than a pile of five-star ones</li>
+    <li>No incentivized, purchased or fake reviews &mdash; this breaks Google's policies and risks the profile being suspended entirely</li>
+    <li>Licensing or insurance information is reflected in the business description where relevant to your trade</li>
+    <li>Recent project photos are genuinely yours, not stock images</li>
+  </ul>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 5</span></div>
+</div>
+
+<div class="page">
+  <span class="eyebrow">Section 4 of 4</span>
+  <h2>Ongoing management</h2>
+  <ul class="checklist single">
+    <li>Hours and information re-checked after any season, holiday or business change</li>
+    <li>New project photos uploaded on a regular schedule, not just once</li>
+    <li>Business information checked for consistency against your website and other directories at least quarterly</li>
+    <li>Posts used occasionally for offers, updates or finished projects, if you have time to keep them current</li>
+  </ul>
+  <h3 style="margin-top:20px">Monthly maintenance checklist</h3>
+  <ul class="checklist single">
+    <li>Respond to every new review</li>
+    <li>Upload at least 2&ndash;3 new project photos</li>
+    <li>Confirm hours are still accurate</li>
+    <li>Check for and answer any new questions</li>
+  </ul>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 6</span></div>
+</div>
+
+<div class="page">
+  <span class="eyebrow">Next steps</span>
+  <h2>Want a second set of eyes on your profile?</h2>
+  <p>This checklist covers what you can fix yourself. If you'd like a free, honestly reviewed look at your Google Business Profile, local website signals and review presence &mdash; with specific recommendations for your business &mdash; request your free local visibility report.</p>
+  <div class="callout"><strong style="display:block;font-family:var(--display);margin-bottom:4px">Get your free local visibility report</strong>webconvertpro.com/local-seo-audit</div>
+  <p style="font-size:9.5pt;color:var(--ink-soft);margin-top:24px">&copy; WebConvertPro. This checklist is general educational information based on Google's published guidance at the time of writing, not a guarantee of search ranking, enquiry volume or revenue for any specific business.</p>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 7</span></div>
+</div>
+</body></html>

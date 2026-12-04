@@ -123,6 +123,8 @@ async function run() {
   await withFetch(brevoDefault, async (calls) => {
     const s = await submit({ email: "va2@example.com", name: "Val", source: "visibility-assessment", has_website: "yes", website: "http://127.0.0.1/" });
     check("visibility assessment with a website starts the reviewed audit draft (and the draft step refuses private addresses)", s.status === 200);
+    const ownerBeforeResponse = calls.filter((c) => c.url.endsWith("/smtp/email") && (c.body.tags || []).includes("owner-task"));
+    check("the owner task is sent BEFORE the response, even when a background audit also runs (no lost requests if it times out)", ownerBeforeResponse.length >= 1 && /^New /.test(ownerBeforeResponse[0].body.subject));
   });
   await withFetch(brevoDefault, async (calls) => {
     await submit({ email: "s@example.com", name: "Sam", source: "social" });

@@ -1,0 +1,127 @@
+---
+layout: layouts/base.njk
+title: "Free Online Visibility Report for Contractors | WebConvertPro"
+description: "Find out how easily customers can find and trust your business online. A person reviews your website, Google profile and local visibility. Free."
+permalink: "/free-visibility-report/"
+---
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Free Online Visibility Report", "serviceType": "Online visibility report", "description": "A free, personalised review of a home improvement business's website, Google Business Profile, local search visibility and online consistency, with recommendations sent within two business days.", "provider": {"@id": "{{ site.url }}/#business"}, "areaServed": [{"@type": "AdministrativeArea", "name": "Greater Toronto Area"}, {"@type": "AdministrativeArea", "name": "Durham Region"}], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/"}, {"@type": "ListItem", "position": 2, "name": "Free Visibility Report", "item": "{{ site.url }}/free-visibility-report/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does the free Visibility Report include?", "acceptedAnswer": {"@type": "Answer", "text": "We review your website if you have one, your Google Business Profile, how you show up in local searches compared with nearby competitors, how consistent your business information is online, and where content or search improvements would help most. You get a short list of personalised recommendations."}}, {"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There's no cost and no commitment. If you'd like help acting on the recommendations, we'll talk about that separately, and only if you ask."}}, {"@type": "Question", "name": "Do I need a website to get a report?", "acceptedAnswer": {"@type": "Answer", "text": "No. If you don't have a website yet, we focus on your Google Business Profile, directory listings and how customers in your area currently find businesses like yours."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "The form takes about two minutes. Your recommendations arrive by email within two business days."}}, {"@type": "Question", "name": "Will you tell me I need a new website?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you genuinely do. Many businesses get more from improving their Google Business Profile, local SEO or existing website than from starting over, and the report will say so."}}, {"@type": "Question", "name": "Can you guarantee first-page Google rankings?", "acceptedAnswer": {"@type": "Answer", "text": "No, and nobody honestly can. Rankings depend on competition, location, relevance and the condition of your website and profile. The report shows what's in your control and what to fix first."}}]}</script>
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Free Visibility Report</nav>
+    <span class="eyebrow">Free, personalised, no commitment</span>
+    <h1>How easily can customers find your business online?</h1>
+    <p class="lede">Get a free Online Visibility Report. A real person reviews your website, Google Business Profile and local search presence, compares you with the competitors customers see first, and sends you clear recommendations within two business days.</p>
+    <div class="btn-row"><a class="btn btn--primary" href="#instant-check" data-track-cta="va_hero">Check My Website Now</a><a class="btn btn--ghost" href="#visibility-report" data-track-cta="va_hero_full">Get My Free Visibility Report</a></div>
+    <p class="hero-trust-note">Personalized recommendations. No commitment. You don't need a website to request one.</p>
+  </div>
+</section>
+
+<section class="section" id="instant-check" aria-labelledby="qc-h">
+  <div class="wrap narrow-media">
+    <div class="section-head" style="margin-left:auto;margin-right:auto;text-align:center">
+      <span class="eyebrow">Step 1 · Instant, no email needed</span>
+      <h2 id="qc-h">Check your website right now</h2>
+      <p class="lede" style="margin:0 auto">Enter your website and we'll run a set of automated checks straight away: security, mobile setup, what Google can read and how quickly customers can contact you. Then request the full report, which a person reviews.</p>
+    </div>
+    <form class="form quick-check" data-quick-check novalidate>
+      <p class="hidden"><label>Leave this empty <input name="_hp" tabindex="-1" autocomplete="off"></label></p>
+      <div class="full qc-row">
+        <label for="qc-url" class="visually-hidden">Your website address</label>
+        <input id="qc-url" name="url" inputmode="url" autocomplete="url" placeholder="yourbusiness.ca" aria-describedby="qc-help">
+        <button class="btn btn--primary" type="submit" data-track-cta="qc_run">Run my free check</button>
+      </div>
+      <p class="fine full" id="qc-help">Takes about 10 seconds. We only look at your public homepage. Don't have a website? <a href="#visibility-report" data-qc-nosite>Skip to the full report</a>, where we'll focus on your Google profile and listings.</p>
+      <div class="full qc-status" role="status" aria-live="polite" hidden></div>
+    </form>
+    <div class="qc-results" data-qc-results hidden aria-labelledby="qc-results-h">
+      <h3 id="qc-results-h" class="visually-hidden">Your instant check results</h3>
+      <div class="qc-score">
+        <div class="qc-score-num"><strong data-qc-score></strong><span>/100</span></div>
+        <div>
+          <p class="qc-score-label">Website basics score for <span data-qc-url></span></p>
+          <p class="fine" data-qc-coverage></p>
+        </div>
+      </div>
+      <ul class="qc-cats" data-qc-cats></ul>
+      <ul class="qc-findings" data-qc-findings></ul>
+      <p class="fine">Preliminary, automated results. The score is ours, not Google's, and it doesn't cover your Google Business Profile, reviews or competitors yet. That's what the full report adds. <a href="/visibility-report-methodology/">How the score works</a>.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="#visibility-report" data-qc-full data-track-cta="qc_full_report">Get My Full Visibility Report</a>
+        {% if site.calendarUrl %}<a class="btn btn--ghost" href="{{ site.calendarUrl }}" data-track-cta="qc_consultation">Book a Free Strategy Consultation</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--mist" id="whats-included" aria-labelledby="included-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="included-h">What we look at</h2>
+      <p class="lede">Every report is put together by a person, using what's publicly visible about your business. We don't guess at numbers we can't see, and we never promise rankings.</p>
+    </div>
+    <div class="rows">
+      <div class="row"><h3>Your website</h3><p>If you have one: how it works on a phone, how quickly someone can call or request a quote, and what Google can read about your services and service area.</p></div>
+      <div class="row"><h3>Local search visibility</h3><p>How you show up when someone nearby searches for what you do, and which businesses appear ahead of you.</p></div>
+      <div class="row"><h3>Your Google Business Profile</h3><p>Categories, services, service areas, photos, reviews and the details that decide whether you appear on Google Maps.</p></div>
+      <div class="row"><h3>Competitor visibility</h3><p>A side-by-side look at the competitors customers see first, based only on what's publicly visible.</p></div>
+      <div class="row"><h3>Consistency and credibility</h3><p>Whether your name, phone number and branding match across your website, profile and directories, so customers trust what they find.</p></div>
+      <div class="row"><h3>Your next steps</h3><p>A short, prioritised list of what to fix first, including content and search improvements. Whether you need a new website or not, it'll say so honestly.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="how-h">How it works</h2></div>
+    <ol class="steps">
+      <li><span class="when">2 minutes</span><h3>Tell us about your business</h3><p>Your name, email and whatever else you'd like to share: trade, area, website, goals.</p></li>
+      <li><span class="when">Same day</span><h3>We confirm by email</h3><p>You'll get a confirmation within minutes, so you know your request arrived.</p></li>
+      <li><span class="when">Within 2 business days</span><h3>Your recommendations arrive</h3><p>A personalised review of where you stand and what to improve first.</p></li>
+      <li><span class="when">Only if you want</span><h3>Talk it through</h3><p>Book a free call if you'd like help acting on it. No pressure either way.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--ink" id="visibility-report" aria-labelledby="va-form-h">
+  <div class="wrap lead">
+    <div class="lead-copy">
+      <h2 id="va-form-h">Request your free visibility report</h2>
+      <p class="lede">Only your name and email are required. The more you tell us, the more specific your recommendations can be.</p>
+      <ul>
+        <li>Reviewed by a person, not just a tool</li>
+        <li>Recommendations within two business days</li>
+        <li>Useful whether or not you have a website</li>
+        <li>No cost, no commitment</li>
+      </ul>
+    </div>
+    {% include "partials/visibility-form.njk" %}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="va-faq-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="va-faq-h">Questions about the report</h2></div>
+    <div class="faq">
+      <details><summary>What does the free Visibility Report include?</summary><div><p>We review your website if you have one, your Google Business Profile, how you show up in local searches compared with nearby competitors, how consistent your business information is online, and where content or search improvements would help most. You get a short list of personalised recommendations.</p></div></details>
+      <details><summary>Is it really free?</summary><div><p>Yes. There's no cost and no commitment. If you'd like help acting on the recommendations, we'll talk about that separately, and only if you ask.</p></div></details>
+      <details><summary>Do I need a website to get a report?</summary><div><p>No. If you don't have a website yet, we focus on your Google Business Profile, directory listings and how customers in your area currently find businesses like yours.</p></div></details>
+      <details><summary>How long does it take?</summary><div><p>The form takes about two minutes. Your recommendations arrive by email within two business days.</p></div></details>
+      <details><summary>Will you tell me I need a new website?</summary><div><p>Only if you genuinely do. Many businesses get more from improving their Google Business Profile, local SEO or existing website than from starting over, and the report will say so.</p></div></details>
+      <details><summary>Can you guarantee first-page Google rankings?</summary><div><p>No, and nobody honestly can. Rankings depend on competition, location, relevance and the condition of your website and profile. The report shows what's in your control and what to fix first.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="va-preview-h">
+  <div class="wrap" style="text-align:center">
+    <div class="section-head" style="margin-left:auto;margin-right:auto">
+      <h2 id="va-preview-h">Already know you need a new website?</h2>
+      <p class="lede" style="margin:0 auto">Skip ahead: we'll build your new homepage first, and you see it before you pay.</p>
+    </div>
+    <div class="btn-row" style="justify-content:center"><a class="btn btn--ghost" href="/preview/" data-track-cta="va_to_preview">Request a Free Website Preview</a></div>
+  </div>
+</section>

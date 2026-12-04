@@ -1,0 +1,21 @@
+{
+  "_comment": "Verified client case studies ONLY. Each item generates /case-studies/<slug>/ via src/case-studies/case-study.njk. Empty = no pages, no links, nothing published. Never add a fictional client, invented quote or unverified number: outcomes must come from the client's own data (GA4, Search Console, call tracking, Brevo) and the client must have approved publication. Concept work stays labelled as concepts in the homepage portfolio.",
+  "_example_shape": {
+    "slug": "acme-roofing-whitby",
+    "verified": true,
+    "clientApproved": "2027-01-15",
+    "client": "Acme Roofing",
+    "trade": "Roofing",
+    "area": "Whitby",
+    "summary": "One sentence on what changed.",
+    "challenge": "What the business was struggling with, in their words.",
+    "strategy": "What we decided to do and why.",
+    "services": ["Local SEO", "Website optimization"],
+    "work": ["Rebuilt service pages", "Fixed directory listings"],
+    "outcomes": [{ "label": "Calls from Google Business Profile", "value": "+40% (Sep vs Jun)", "source": "Google Business Profile insights" }],
+    "quote": { "text": "Exact words, approved by the client.", "name": "Jane Doe", "role": "Owner" },
+    "image": "/assets/img/case-studies/acme.jpg",
+    "imageAlt": "Description of the image"
+  },
+  "items": []
+}

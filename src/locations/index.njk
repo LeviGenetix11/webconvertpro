@@ -15,7 +15,7 @@ nav: "/locations/"
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Service Areas</nav>
     <h1>Digital growth for home improvement businesses across the GTA and Durham Region</h1>
     <p class="lede">Based in {{ site.city }}, {{ site.region }}. We help contractors get found, build trust and win more work with websites, local SEO, Google Business Profile optimization and content. We work with contractors, renovators, roofers, plumbers, electricians, HVAC, landscapers, painters and cleaners throughout Durham, Toronto, York, Peel and Halton Region.</p>
-    <div class="btn-row"><a class="btn btn--primary" href="/free-visibility-assessment/" data-track-cta="locations_hero_assessment">Get My Free Visibility Assessment</a><a class="btn btn--ghost" href="/services/">Explore Our Services</a></div>
+    <div class="btn-row"><a class="btn btn--primary" href="/free-visibility-report/" data-track-cta="locations_hero_assessment">Get My Free Visibility Report</a><a class="btn btn--ghost" href="/services/">Explore Our Services</a></div>
   </div>
 </section>
 
@@ -133,8 +133,8 @@ nav: "/locations/"
 
 {% set formHeading = "Tell us your city and what you do" %}{% set formSub = "Send us your business name, trade and main city. We build a working first draft of your new homepage within one business day, written for your actual service area, free to see before you pay." %}{% set formSource = "locations" %}{% set formDefault = "not-sure" %}{% set formBullets = ["Written for your city, not a generic template", "Your draft is ready within one business day", "No payment details needed to see it", "One business per trade per city, so your competitor can't get the same site"] %}{% include "partials/lead-form.njk" %}
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 (function () {
   if (typeof L === "undefined") return;

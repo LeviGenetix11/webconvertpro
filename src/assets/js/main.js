@@ -73,7 +73,7 @@
 //   form_start            { form_id }            — first focus in a lead form
 //   form_submit           { form_id }            — CONFIRMED success only (Formspree returned ok)
 //   form_error            { form_id, reason }    — reason: "validation" | "server" | "network"
-//   assessment_requested   { form_id }            — the free online visibility assessment form succeeded (primary offer)
+//   assessment_requested   { form_id }            — the free Online Visibility Report form succeeded (primary offer)
 //   preview_requested      { form_id }            — any "free preview" form succeeded
 //   audit_requested        { form_id }            — the free website audit form succeeded
 //   resource_download       { form_id }            — a lead-magnet/report/tool request succeeded
@@ -478,5 +478,80 @@
     }
     form.querySelectorAll('[name="' + parts[0] + '"]').forEach(function (f) { f.addEventListener('change', sync); });
     sync();
+  });
+})();
+
+// Instant website check (/free-visibility-report/). Progressive enhancement: without JS the full
+// report form below still works. Calls /api/quick-check (fact-only, no contact details), renders
+// the score, categories and findings with text labels (not colour alone), keeps the result in
+// sessionStorage so a reload or a failed submission never loses it, and prefills the report form.
+(function () {
+  var form = document.querySelector('[data-quick-check]');
+  if (!form) return;
+  var input = form.querySelector('input[name="url"]');
+  var btn = form.querySelector('button[type="submit"]');
+  var status = form.querySelector('.qc-status');
+  var box = document.querySelector('[data-qc-results]');
+  var KEY = 'wcp_quick_check';
+  var LABEL = { good: 'Working', improve: 'Worth fixing', info: 'For reference' };
+  var ICON = { good: '✓', improve: '!', info: 'i' };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function track(name, extra) { if (window.wcpTrack) window.wcpTrack(name, extra || {}); }
+  function setStatus(kind, html) { status.hidden = !html; status.className = 'full qc-status qc-status--' + kind; status.innerHTML = html || ''; }
+  function reportForm() { return document.querySelector('form[data-lead-form="visibility_assessment"]'); }
+  function prefill(data) {
+    var f = reportForm(); if (!f) return;
+    var yes = f.querySelector('input[name="has_website"][value="yes"]');
+    if (data && yes) { yes.checked = true; yes.dispatchEvent(new Event('change', { bubbles: true })); }
+    var site = f.querySelector('input[name="website"]'); if (site && data) site.value = data.url;
+    var ps = f.querySelector('input[name="preliminary_score"]'); if (ps && data && data.score) ps.value = (data.score.score == null ? 'not scored' : data.score.score + '/100') + ' (' + data.score.coverage.checksAssessed + ' automated checks)';
+  }
+  function render(data) {
+    box.querySelector('[data-qc-score]').textContent = data.score.score == null ? '–' : data.score.score;
+    box.querySelector('[data-qc-url]').textContent = data.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    var c = data.score.coverage;
+    box.querySelector('[data-qc-coverage]').textContent = 'Based on ' + c.checksAssessed + ' automated checks across ' + c.categoriesAssessed + ' of ' + c.categoriesTotal + ' categories. Anything not checked is left out of the score, not counted against you.';
+    box.querySelector('[data-qc-cats]').innerHTML = data.score.categories.map(function (k) {
+      var txt = k.score == null ? 'Checked in your full report' : k.passed + ' of ' + k.assessed + ' checks passed';
+      return '<li><span class="qc-cat-name">' + esc(k.name) + '</span><span class="qc-bar" aria-hidden="true"><i style="width:' + (k.score || 0) + '%"></i></span><span class="qc-cat-val">' + esc(txt) + '</span></li>';
+    }).join('');
+    box.querySelector('[data-qc-findings]').innerHTML = data.findings.map(function (f) {
+      return '<li class="qc-f qc-f--' + esc(f.status) + '"><span class="qc-icon" aria-hidden="true">' + (ICON[f.status] || 'i') + '</span><div><strong>' + esc(f.label) + '</strong> <span class="qc-tag">' + (LABEL[f.status] || '') + '</span><br>' + esc(f.detail) + '</div></li>';
+    }).join('');
+    box.hidden = false;
+    prefill(data);
+  }
+  try { var saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (saved && saved.ok) { input.value = saved.url; render(saved); } } catch (e) {}
+
+  var busy = false;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var url = (input.value || '').trim();
+    if (!url) { setStatus('error', 'Enter your website address, like yourbusiness.ca.'); input.focus(); return; }
+    busy = true; btn.disabled = true; btn.dataset.label = btn.dataset.label || btn.textContent; btn.textContent = 'Checking…';
+    setStatus('loading', 'Checking your homepage. This usually takes about 10 seconds…');
+    track('report_check_started');
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 30000);
+    fetch('/api/quick-check', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ url: url, _hp: form.querySelector('[name="_hp"]').value }), signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (data) {
+        if (!data || !data.ok) { setStatus('error', esc((data && data.message) || 'Something went wrong running the check.') + ' <button type="button" class="linklike" data-qc-retry>Try again</button>'); track('report_check_failed', { reason: (data && data.error) || 'unknown' }); return; }
+        setStatus('', '');
+        try { sessionStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+        render(data);
+        track('report_check_completed');
+        box.querySelector('[data-qc-score]').closest('.qc-score').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      })
+      .catch(function () { setStatus('error', 'We couldn\'t reach our checker. Check your connection. <button type="button" class="linklike" data-qc-retry>Try again</button>'); track('report_check_failed', { reason: 'network' }); })
+      .then(function () { clearTimeout(timer); busy = false; btn.disabled = false; btn.textContent = btn.dataset.label; });
+  });
+  status.addEventListener('click', function (e) { if (e.target.closest('[data-qc-retry]')) form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit')); });
+  document.querySelectorAll('[data-qc-nosite]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var f = reportForm(); if (!f) return;
+      var no = f.querySelector('input[name="has_website"][value="no"]'); if (no) { no.checked = true; no.dispatchEvent(new Event('change', { bubbles: true })); }
+    });
   });
 })();

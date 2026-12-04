@@ -439,13 +439,13 @@
     },
     "visibility_confirm": {
       "_kind": "confirmation (primary site-wide offer since 2026-12-04; reviewed by a person, then sent)",
-      "subject": "Got your visibility assessment request",
+      "subject": "Got your Visibility Report request",
       "preheader": "Your recommendations will be with you within two business days.",
       "bodyHtml": [
         "Hi {{ params.FIRSTNAME | default : \"there\" }},",
         "Thanks for asking us to review how easily customers can find and trust your business online. We'll look at your website (if you have one), your Google Business Profile, how you show up in local searches compared with nearby competitors, and how consistent your business information is.",
         "Your personalised recommendations will be in your inbox within two business days. A person reviews everything before it's sent, so nothing in it is guessed, and you don't need a new website to act on it.",
-        "If there's anything you'd like us to look at in particular, reply to this email and tell us."
+        "If there's anything you'd like us to look at in particular, reply to this email and tell us. You can also see <a href=\"https://webconvertpro.com/visibility-report-methodology/\">exactly how we put your report together</a>."
       ]
     },
     "audit_confirm": {

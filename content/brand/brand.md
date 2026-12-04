@@ -29,7 +29,7 @@ Core value proposition: *WebConvertPro helps contractors and home improvement bu
 **You don't need a new website to work with us.** Say so wherever it's relevant.
 
 ## The two offers
-1. **Free Online Visibility Assessment** (primary, site-wide). A person reviews the business's website, local search visibility, Google Business Profile, competitor visibility, usability, consistency and content opportunities, and sends personalised recommendations within two business days. `/free-visibility-assessment/`.
+1. **Free Online Visibility Report** (primary, site-wide). A person reviews the business's website, local search visibility, Google Business Profile, competitor visibility, usability, consistency and content opportunities, and sends personalised recommendations within two business days. `/free-visibility-report/`.
 2. **Free Website Preview** (secondary, for owners who need a first website, have an outdated one, or are considering a redesign). "We build your new homepage first. You see it before you pay." `/preview/` (`/free-website-preview/` redirects there).
 
 ## Who we serve

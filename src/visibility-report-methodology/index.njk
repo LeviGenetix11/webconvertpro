@@ -1,0 +1,69 @@
+---
+layout: layouts/base.njk
+title: "How the Visibility Report Works: Methodology | WebConvertPro"
+description: "What the WebConvertPro Visibility Report checks, how the website basics score is calculated, which data sources we use, and the limits of any automated review."
+permalink: "/visibility-report-methodology/"
+---
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/"}, {"@type": "ListItem", "position": 2, "name": "Free Visibility Report", "item": "{{ site.url }}/free-visibility-report/"}, {"@type": "ListItem", "position": 3, "name": "Methodology", "item": "{{ site.url }}/visibility-report-methodology/"}]}</script>
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/free-visibility-report/">Free Visibility Report</a> / Methodology</nav>
+    <h1>How the Visibility Report works</h1>
+    <p class="lede">What we check, how the score is calculated, where the information comes from, and what an automated review can't tell you. If a number appears in your report, this page explains it.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose">
+    <h2>Two parts: automated checks, then a person</h2>
+    <p><strong>The instant check</strong> on the report page fetches your public homepage once and runs a set of factual checks on it. It needs no contact details, and we don't store the result.</p>
+    <p><strong>The full Visibility Report</strong> starts from the same automated checks, adds Google PageSpeed measurements when they're available, and then a person reviews your Google Business Profile, how you show up in local searches next to the businesses customers see first, and how consistent your details are across directories. That person also removes anything the automation got wrong before the report is sent to you.</p>
+
+    <h2>What the website basics score means</h2>
+    <p>The score is <strong>the share of automated website checks your homepage passed</strong>, weighted by category, out of 100. It measures a few website foundations that affect whether customers can find and contact you. It is <strong>not</strong> a Google ranking, not an official Google metric, and not a measure of your whole online visibility: your Google Business Profile, reviews and competitors are covered by the human review, not by the score.</p>
+
+    <h2>Categories and weights</h2>
+    <div class="table-wrap">
+      <table class="method-table">
+        <thead><tr><th scope="col">Category</th><th scope="col">Weight</th><th scope="col">Checks</th></tr></thead>
+        <tbody>
+          {%- for c in scoring %}
+          <tr><th scope="row">{{ c.name }}</th><td>{{ c.weight }}%</td><td><ul>{% for ch in c.checks %}<li>{{ ch }}</li>{% endfor %}</ul></td></tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p>Within a category, each check counts equally: passed checks divided by checks assessed. Category scores are then combined using the weights above.</p>
+
+    <h2>How missing information is handled</h2>
+    <p>Anything we couldn't check is <strong>left out of the score, never counted against you</strong>. If Google PageSpeed wasn't measured, for example, the speed category is skipped and the other categories' weights are scaled up to fill 100%. Every report shows its coverage: how many checks were assessed and in how many categories. If nothing could be assessed, there's no score at all rather than a misleading one.</p>
+    <p>Some findings are for reference only (like the size of your homepage code). They're shown but never scored.</p>
+
+    <h2>Data sources</h2>
+    <ul>
+      <li><strong>Your public homepage</strong>, fetched once by our checker, which identifies itself as <code>WebConvertPro-Audit/1.0</code>. We read the HTML as text and never run its scripts.</li>
+      <li><strong>Your robots.txt file.</strong> If it asks automated tools not to visit your homepage, we respect that and review it by hand instead.</li>
+      <li><strong>Google PageSpeed Insights</strong>, Google's own lab test of mobile performance, SEO and accessibility, when it's available for your report. Lab results vary slightly from run to run.</li>
+      <li><strong>Publicly visible information</strong> for the human review: your Google Business Profile, local search results and directory listings, as any customer would see them.</li>
+    </ul>
+
+    <h2>Verified observations versus judgement</h2>
+    <p>Automated findings are direct observations, such as "the page has no meta description" or "there are 3 images without alt text". Recommendations and priorities are a person's judgement about what's likely to help most. We label which is which, and we never present an estimate as a measurement.</p>
+
+    <h2>What we never do</h2>
+    <ul>
+      <li>Invent rankings, traffic figures, review counts, competitor numbers or conversion rates.</li>
+      <li>Guarantee a ranking, traffic increase or number of leads. Results depend on your competition, location, relevance, the state of your website and profile, and factors Google doesn't publish.</li>
+      <li>Fetch private or internal network addresses, follow unsafe redirects, or run code from your website.</li>
+    </ul>
+
+    <h2>Limitations</h2>
+    <p>Automated checks look at your homepage only, at one moment in time, from our server. A site that blocks automated visitors, is temporarily down, or behaves differently for different visitors may produce incomplete results. The report will say so when that happens. Your score can change as you improve your site, and it can also change if Google changes how PageSpeed measures pages.</p>
+
+    <h2>Questions or corrections</h2>
+    <p>If something in your report looks wrong, reply to the report email or write to <a href="mailto:{{ site.email }}">{{ site.email }}</a> and a person will look at it.</p>
+    <div class="btn-row" style="margin-top:28px"><a class="btn btn--primary" href="/free-visibility-report/" data-track-cta="methodology_report">Get My Free Visibility Report</a></div>
+  </div>
+</section>

@@ -1,0 +1,34 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: caseStudies.items
+  size: 1
+  alias: cs
+  addAllPagesToCollections: true
+permalink: "{% if cs.verified %}/case-studies/{{ cs.slug }}/{% else %}false{% endif %}"
+eleventyComputed:
+  title: "{{ cs.client }} case study: {{ cs.trade }} in {{ cs.area }} | WebConvertPro"
+  description: "{{ cs.summary }}"
+---
+{#- Renders one VERIFIED case study per item in _data/caseStudies.json. Items without
+    verified: true never get a page. See that file's _comment for the rules. -#}
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": {{ (cs.client + ": " + cs.summary) | dump | safe }}, "author": {"@id": "{{ site.url }}/#business"}, "publisher": {"@id": "{{ site.url }}/#business"}, "about": {{ cs.services | dump | safe }}}</script>
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#portfolio">Our work</a> / {{ cs.client }}</nav>
+    <span class="eyebrow">Verified client result · {{ cs.trade }} · {{ cs.area }}</span>
+    <h1>{{ cs.client }}: {{ cs.summary }}</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap prose">
+    {% if cs.image %}<img src="{{ cs.image }}" alt="{{ cs.imageAlt }}" loading="lazy" style="border-radius:var(--radius-lg)">{% endif %}
+    <h2>The challenge</h2><p>{{ cs.challenge }}</p>
+    <h2>The strategy</h2><p>{{ cs.strategy }}</p>
+    <h2>What we did</h2><ul>{% for w in cs.work %}<li>{{ w }}</li>{% endfor %}</ul>
+    <p><strong>Services:</strong> {{ cs.services | join(", ") }}</p>
+    {% if cs.outcomes.length %}<h2>Results</h2><ul>{% for o in cs.outcomes %}<li><strong>{{ o.label }}:</strong> {{ o.value }} <span class="fine">(source: {{ o.source }})</span></li>{% endfor %}</ul>{% endif %}
+    {% if cs.quote %}<blockquote><p>&ldquo;{{ cs.quote.text }}&rdquo;</p><footer>{{ cs.quote.name }}, {{ cs.quote.role }}</footer></blockquote>{% endif %}
+    <div class="btn-row"><a class="btn btn--primary" href="/free-visibility-report/">Get My Free Visibility Report</a></div>
+  </div>
+</section>

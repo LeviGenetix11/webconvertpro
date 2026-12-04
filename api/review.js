@@ -6,9 +6,14 @@
 //      that pre-open URLs in email can't trigger a send.
 // POST (the "Send" button, same signed params) emails the approved findings to the prospect and
 //      stamps the Brevo note "[SENT ...]" so it can't be sent twice.
-import { verifyReviewToken, parseNote, findingsHtml } from "../lib/site-audit.js";
+import { verifyReviewToken, parseNote, findingsHtml, scoreFindings } from "../lib/site-audit.js";
 import { esc } from "../lib/lead-emails.js";
 import { wrapTransactionalHtml, FROM } from "../lib/email-brand.js";
+
+const SITE = "https://webconvertpro.com";
+// Booking link for "Discuss My Visibility Report". BOOKING_URL env overrides; default is the Google
+// Appointment Schedule already used site-wide (site.json calendarUrl).
+const BOOKING_URL = process.env.BOOKING_URL || "https://calendar.app.google/qYg6icqLKNFo5WUJ9";
 
 const H = (apiKey) => ({ "api-key": apiKey, accept: "application/json", "content-type": "application/json" });
 
@@ -24,12 +29,25 @@ export function reportEmailHtml(data, findings, personalNote) {
   const name = /^[\p{L}][\p{L}\p{M} .'’-]{0,29}$/u.test(data.firstName || "") ? data.firstName : "there";
   const good = findings.filter((f) => f.status === "good"), fix = findings.filter((f) => f.status === "improve"), info = findings.filter((f) => f.status === "info");
   const section = (title, list) => (list.length ? `<h3 style="font-size:16px;margin:22px 0 6px">${title}</h3>${findingsHtml(list)}` : "");
+  // Score is recomputed from ONLY the findings the owner approved, so an unticked (wrong) finding
+  // can't still drag the number down. Missing checks are excluded, per the methodology page.
+  const s = scoreFindings(findings);
+  const scoreBlock = s.score == null ? "" : `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:18px 0;background:#F1F5FB;border-radius:10px;width:100%"><tr><td style="padding:16px 18px">
+<p style="margin:0;font-size:13px;color:#64748B">Website basics score</p>
+<p style="margin:2px 0 6px;font-size:30px;font-weight:800;color:#101D35">${s.score}<span style="font-size:16px;color:#64748B">/100</span></p>
+<p style="margin:0;font-size:13px;color:#64748B">Based on ${s.coverage.checksAssessed} checks across ${s.coverage.categoriesAssessed} of ${s.coverage.categoriesTotal} categories. Anything we couldn't check is left out, not counted against you. This is our score, not a Google metric. <a href="${SITE}/visibility-report-methodology/">How it works</a>.</p>
+</td></tr></table>`;
+  const btn = (href, label, primary) => `<a href="${href}" style="display:inline-block;margin:0 8px 8px 0;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px;${primary ? "background:#1769D2;color:#fff" : "border:1.5px solid #1769D2;color:#1769D2"}">${label}</a>`;
+  const websiteIssues = fix.some((f) => ["viewport", "https", "speed", "tel_link"].includes(f.key));
   const body = `<p>Hi ${esc(name)},</p>
-<p>Here's the audit of <strong>${esc(data.url)}</strong> you asked for. We checked the things that matter most when a homeowner finds you on their phone. Every point below comes from your actual homepage${findings.some((f) => /PageSpeed/.test(f.label)) ? " or Google's own PageSpeed test" : ""}.</p>
+<p>Here's the Visibility Report review of <strong>${esc(data.url)}</strong> you asked for. We checked the things that matter most when a homeowner finds you on their phone. Every point below comes from your actual homepage${findings.some((f) => /PageSpeed/.test(f.label)) ? " or Google's own PageSpeed test" : ""}, and a person has checked it.</p>
 ${personalNote ? `<p style="border-left:3px solid #1769D2;padding-left:12px;white-space:pre-wrap">${esc(personalNote)}<br><span style="color:#64748B">— Levi</span></p>` : ""}
+${scoreBlock}
 ${section("Worth fixing", fix)}${section("What's already working", good)}${section("For reference", info)}
-<p>If you'd like help with any of this, reply to this email. Happy to talk it through.</p>`;
-  return wrapTransactionalHtml(body, { preheader: `Your website audit for ${data.url}` });
+<h3 style="font-size:16px;margin:26px 0 8px">Want help with any of this?</h3>
+<p>Reply to this email, or pick a time to talk it through. No obligation.</p>
+<p>${btn(BOOKING_URL, "Discuss My Visibility Report", true)}${btn(SITE + "/services/", "Explore Recommended Services", false)}${websiteIssues ? btn(SITE + "/preview/", "Request My Free Website Preview", false) : ""}</p>`;
+  return wrapTransactionalHtml(body, { preheader: `Your Visibility Report review for ${data.url}` });
 }
 
 export default async function handler(req, res) {
@@ -71,7 +89,7 @@ ${findingsHtml(data.findings, { checkboxes: true })}
   if (!stampRes.ok) return page(res, 502, "Couldn't save", "<h1>Couldn't update the draft in Brevo, so nothing was sent.</h1><p>Try again in a minute.</p>");
   const sendRes = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST", headers: H(apiKey),
-    body: JSON.stringify({ sender: FROM, to: [{ email: data.email }], subject: `Your website audit: ${String(data.url).replace(/^https?:\/\//, "").replace(/\/$/, "")}`.slice(0, 150), htmlContent: reportEmailHtml(data, findings, personalNote), tags: ["audit-report"] }),
+    body: JSON.stringify({ sender: FROM, to: [{ email: data.email }], subject: `Your Visibility Report review: ${String(data.url).replace(/^https?:\/\//, "").replace(/\/$/, "")}`.slice(0, 150), htmlContent: reportEmailHtml(data, findings, personalNote), tags: ["audit-report"] }),
   });
   if (!sendRes.ok) { await put(note.text); return page(res, 502, "Send failed", `<h1>Brevo didn't accept the email (HTTP ${sendRes.status}).</h1><p>Nothing was sent. The draft is unchanged, so you can try again.</p>`); }
   console.log(JSON.stringify({ at: new Date().toISOString(), job: "review", action: "audit_sent", findings: findings.length }));

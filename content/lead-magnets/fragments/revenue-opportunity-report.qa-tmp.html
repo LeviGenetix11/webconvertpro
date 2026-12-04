@@ -1,0 +1,148 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><!-- Shared style block for all WebConvertPro lead-magnet PDFs. Copy this <style> into each document's <head> so the whole library reads as one coherent system. Keep it in sync if you add a new component class here. -->
+<style>
+  :root {
+    --ink: #101D35; --ink-deep: #080F1E; --ink-soft: #64748B;
+    --paper: #F7F9FC; --mist: #EEF1F6; --line: #E2E8F0;
+    --cobalt: #1769D2; --green: #65B83F; --mint: #DCF3E3; --mint-ink: #1B6E34;
+    --display: "Plus Jakarta Sans", Arial, sans-serif;
+    --body: "Inter", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--body); color: var(--ink); font-size: 11.5pt; line-height: 1.5; }
+  h1, h2, h3, h4 { font-family: var(--display); color: var(--ink); margin: 0 0 10px; }
+  p { margin: 0 0 10px; }
+  .page { min-height: 11in; padding: 48px 56px; page-break-after: always; position: relative; }
+  .page:last-child { page-break-after: auto; }
+  .eyebrow { display: block; font-size: 9.5pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-bottom: 10px; }
+  .footer-row { position: absolute; bottom: 24px; left: 56px; right: 56px; display: flex; justify-content: space-between; font-size: 8.5pt; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: 8px; }
+
+  .cover { background: linear-gradient(160deg, var(--ink-deep) 0%, var(--ink) 65%); color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .brand { font-family: var(--display); font-weight: 800; font-size: 14pt; }
+  .cover .brand span { color: var(--green); }
+  .cover h1 { color: #fff; font-size: 32pt; line-height: 1.14; margin: 160px 0 16px; max-width: 9.5in; }
+  .cover .sub { color: #C3CCDD; font-size: 13pt; max-width: 7in; margin-bottom: 0; }
+  .cover .trades { color: #8A97B2; font-size: 10pt; margin-top: 40px; }
+  .cover .kicker { color: var(--green); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 9.5pt; margin-bottom: 8px; }
+
+  .toc ol { margin: 0; padding-left: 22px; }
+  .toc li { margin-bottom: 7px; font-size: 10.8pt; }
+  .toc .part-label { font-family: var(--display); font-weight: 700; color: var(--cobalt); margin: 18px 0 6px; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+  .how-to-use { background: var(--mist); border-radius: 12px; padding: 18px 20px; margin-bottom: 20px; font-size: 10.5pt; }
+  .honesty-note { border-left: 3px solid var(--green); padding-left: 14px; font-size: 10pt; color: var(--ink-soft); }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 10pt; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--mist); font-family: var(--display); font-weight: 700; }
+  td.center, th.center { text-align: center; }
+
+  .pillars, .cards-2, .cards-4 { display: grid; gap: 10px; margin: 12px 0; }
+  .pillars { grid-template-columns: 1fr 1fr; }
+  .cards-2 { grid-template-columns: 1fr 1fr; }
+  .cards-4 { grid-template-columns: 1fr 1fr; }
+  .card { background: var(--mist); border-radius: 10px; padding: 12px 14px; font-size: 10pt; }
+  .card strong { display: block; font-family: var(--display); margin-bottom: 4px; color: var(--ink); }
+
+  .numlist { counter-reset: n; list-style: none; padding: 0; margin: 10px 0; }
+  .numlist li { counter-increment: n; position: relative; padding: 6px 0 6px 30px; border-bottom: 1px solid var(--line); font-size: 10.5pt; }
+  .numlist li::before { content: counter(n); position: absolute; left: 0; top: 6px; width: 20px; height: 20px; border-radius: 50%; background: var(--cobalt); color: #fff; font-size: 9pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+  .checklist { list-style: none; padding: 0; margin: 10px 0; columns: 2; column-gap: 24px; }
+  .checklist li { font-size: 10pt; margin-bottom: 8px; padding-left: 20px; position: relative; break-inside: avoid; }
+  .checklist li::before { content: "\2610"; position: absolute; left: 0; color: var(--cobalt); }
+  .checklist.single { columns: 1; }
+
+  .callout { background: var(--mint); border-radius: 10px; padding: 12px 16px; font-size: 10pt; color: var(--mint-ink); margin: 10px 0; }
+  .stat-cite { font-size: 8.5pt; color: var(--ink-soft); }
+  .week { border-left: 3px solid var(--cobalt); padding-left: 14px; margin-bottom: 14px; }
+  .week h4 { font-size: 11.5pt; margin-bottom: 4px; }
+
+  /* Worksheet / fill-in-blank fields, for printable workbooks */
+  .wfield { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; font-size: 10.5pt; }
+  .wfield .label { min-width: 230px; font-weight: 600; }
+  .wfield .line { flex: 1; border-bottom: 1px solid var(--ink-soft); min-height: 1.2em; }
+  .wbox { border: 1.5px dashed var(--line); border-radius: 10px; padding: 14px 16px; min-height: 70px; margin-bottom: 12px; font-size: 10pt; color: var(--ink-soft); }
+  .wbox .wlabel { font-weight: 700; color: var(--ink); display: block; margin-bottom: 6px; font-size: 10pt; }
+
+  /* Completion tracker bar */
+  .tracker { display: flex; gap: 4px; margin: 10px 0 16px; }
+  .tracker span { flex: 1; height: 10px; border-radius: 4px; background: var(--line); }
+
+  /* Scoring badge */
+  .score-badge { display: inline-block; background: var(--cobalt); color: #fff; font-family: var(--display); font-weight: 700; border-radius: 8px; padding: 4px 10px; font-size: 10pt; }
+  .sample-tag { display: inline-block; background: var(--mint); color: var(--mint-ink); font-size: 8.5pt; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 6px; padding: 3px 9px; margin-left: 8px; }
+</style>
+</head><body><div class="page cover">
+  <div class="brand">Web<span>Convert</span>Pro</div>
+  <div>
+    <span class="kicker">Worksheet</span>
+    <h1>Website Revenue Opportunity Report</h1>
+    <p class="sub">A plain-language look at how small improvements to your website's conversion rate can add up &mdash; and a worksheet to run your own numbers.</p>
+    <p class="trades">Roofing &middot; Landscaping &middot; Renovations &middot; HVAC &middot; Plumbing &middot; Electrical &middot; Painting &middot; Decks &amp; fencing</p>
+  </div>
+</div>
+
+<div class="page">
+  <span class="eyebrow">The concepts</span>
+  <h2>Five numbers that decide your website's value</h2>
+  <div class="cards-2">
+    <div class="card"><strong>Website traffic</strong>How many people visit your site each month &mdash; from search, social, referrals or ads.</div>
+    <div class="card"><strong>Inquiry conversion rate</strong>The share of visitors who actually call, text or submit a quote request.</div>
+    <div class="card"><strong>Sales closing rate</strong>The share of inquiries that become paying jobs.</div>
+    <div class="card"><strong>Average job value</strong>What a typical job is worth to your business.</div>
+  </div>
+  <div class="callout">Revenue is not profit. Revenue is what comes in before materials, labour and overhead are subtracted. Treat every number in this guide as a revenue estimate, never a profit estimate.</div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 2</span></div>
+</div>
+
+<div class="page">
+  <span class="eyebrow">The math</span>
+  <h2>How it fits together</h2>
+  <table>
+    <tr><th>Step</th><th>Formula</th></tr>
+    <tr><td>Estimated inquiries</td><td>Monthly visitors &times; inquiry conversion rate</td></tr>
+    <tr><td>Estimated customers</td><td>Estimated inquiries &times; sales closing rate</td></tr>
+    <tr><td>Estimated revenue</td><td>Estimated customers &times; average job value</td></tr>
+    <tr><td>Potential revenue difference</td><td>Target scenario revenue &minus; current scenario revenue</td></tr>
+  </table>
+  <p>A website that converts 2% of its visitors into inquiries and one that converts 5% can look identical to a homeowner scrolling through it &mdash; the difference is in details: how fast it loads, how obvious the next step is, and how much it's trusted. Small, specific changes to those details are usually what moves the conversion rate, not more traffic.</p>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 3</span></div>
+</div>
+
+<div class="page">
+  <span class="eyebrow">Worksheet</span>
+  <h2>Run your own numbers</h2>
+  <div class="wfield"><span class="label">Monthly website visitors</span><span class="line"></span></div>
+  <div class="wfield"><span class="label">Current inquiry conversion rate</span><span class="line"></span></div>
+  <div class="wfield"><span class="label">Target inquiry conversion rate</span><span class="line"></span></div>
+  <div class="wfield"><span class="label">Sales closing rate</span><span class="line"></span></div>
+  <div class="wfield"><span class="label">Average job value</span><span class="line"></span></div>
+  <div class="wfield"><span class="label">Current monthly marketing spend <span style="font-weight:400">(optional)</span></span><span class="line"></span></div>
+  <div class="callout">Prefer to see this calculated instantly as you adjust the numbers? Use the live calculator at webconvertpro.com/tools/website-opportunity-calculator &mdash; same formulas, real-time results, no email required.</div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 4</span></div>
+</div>
+
+<div class="page">
+  <span class="eyebrow">Illustrative scenarios <span class="sample-tag">Example only</span></span>
+  <h2>What the math can look like</h2>
+  <p style="font-size:9.5pt;color:var(--ink-soft)">The numbers below are a hypothetical example to show how the formulas work &mdash; not a forecast, and not based on any specific business. Your own results depend entirely on the real numbers you enter on the worksheet above.</p>
+  <table>
+    <tr><th>Scenario</th><th>Conversion rate</th><th>Monthly inquiries<br><span style="font-weight:400;font-size:8.5pt">(500 visitors)</span></th><th>Monthly customers<br><span style="font-weight:400;font-size:8.5pt">(30% close rate)</span></th><th>Monthly revenue<br><span style="font-weight:400;font-size:8.5pt">($3,500 job value)</span></th></tr>
+    <tr><td>Conservative (current)</td><td>2.0%</td><td>10</td><td>3</td><td>$10,500</td></tr>
+    <tr><td>Moderate (target)</td><td>3.5%</td><td>17.5</td><td>5.25</td><td>$18,375</td></tr>
+    <tr><td>Optimistic (target)</td><td>5.0%</td><td>25</td><td>7.5</td><td>$26,250</td></tr>
+  </table>
+  <p style="font-size:9pt;color:var(--ink-soft)">In this illustrative example, moving from 2.0% to 3.5% conversion &mdash; with no change in traffic or spend &mdash; represents roughly $7,875 more estimated monthly revenue. Again: hypothetical, not a guarantee.</p>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 5</span></div>
+</div>
+
+<div class="page">
+  <span class="eyebrow">Next steps</span>
+  <h2>Explore your own website's potential</h2>
+  <p>The live calculator lets you adjust every number above in real time and see your own current-versus-target comparison &mdash; no email required to see your results.</p>
+  <div class="callout"><strong style="display:block;font-family:var(--display);margin-bottom:4px">Try the website opportunity calculator</strong>webconvertpro.com/tools/website-opportunity-calculator</div>
+  <p style="font-size:9.5pt;color:var(--ink-soft);margin-top:24px">&copy; WebConvertPro. These are hypothetical scenarios based on the numbers you choose to enter, not a forecast or a guarantee of actual business results.</p>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 6</span></div>
+</div>
+</body></html>

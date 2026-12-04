@@ -1,0 +1,158 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><!-- Shared style block for all WebConvertPro lead-magnet PDFs. Copy this <style> into each document's <head> so the whole library reads as one coherent system. Keep it in sync if you add a new component class here. -->
+<style>
+  :root {
+    --ink: #101D35; --ink-deep: #080F1E; --ink-soft: #64748B;
+    --paper: #F7F9FC; --mist: #EEF1F6; --line: #E2E8F0;
+    --cobalt: #1769D2; --green: #65B83F; --mint: #DCF3E3; --mint-ink: #1B6E34;
+    --display: "Plus Jakarta Sans", Arial, sans-serif;
+    --body: "Inter", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--body); color: var(--ink); font-size: 11.5pt; line-height: 1.5; }
+  h1, h2, h3, h4 { font-family: var(--display); color: var(--ink); margin: 0 0 10px; }
+  p { margin: 0 0 10px; }
+  .page { min-height: 11in; padding: 48px 56px; page-break-after: always; position: relative; }
+  .page:last-child { page-break-after: auto; }
+  .eyebrow { display: block; font-size: 9.5pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-bottom: 10px; }
+  .footer-row { position: absolute; bottom: 24px; left: 56px; right: 56px; display: flex; justify-content: space-between; font-size: 8.5pt; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: 8px; }
+
+  .cover { background: linear-gradient(160deg, var(--ink-deep) 0%, var(--ink) 65%); color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .brand { font-family: var(--display); font-weight: 800; font-size: 14pt; }
+  .cover .brand span { color: var(--green); }
+  .cover h1 { color: #fff; font-size: 32pt; line-height: 1.14; margin: 160px 0 16px; max-width: 9.5in; }
+  .cover .sub { color: #C3CCDD; font-size: 13pt; max-width: 7in; margin-bottom: 0; }
+  .cover .trades { color: #8A97B2; font-size: 10pt; margin-top: 40px; }
+  .cover .kicker { color: var(--green); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 9.5pt; margin-bottom: 8px; }
+
+  .toc ol { margin: 0; padding-left: 22px; }
+  .toc li { margin-bottom: 7px; font-size: 10.8pt; }
+  .toc .part-label { font-family: var(--display); font-weight: 700; color: var(--cobalt); margin: 18px 0 6px; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+  .how-to-use { background: var(--mist); border-radius: 12px; padding: 18px 20px; margin-bottom: 20px; font-size: 10.5pt; }
+  .honesty-note { border-left: 3px solid var(--green); padding-left: 14px; font-size: 10pt; color: var(--ink-soft); }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 10pt; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--mist); font-family: var(--display); font-weight: 700; }
+  td.center, th.center { text-align: center; }
+
+  .pillars, .cards-2, .cards-4 { display: grid; gap: 10px; margin: 12px 0; }
+  .pillars { grid-template-columns: 1fr 1fr; }
+  .cards-2 { grid-template-columns: 1fr 1fr; }
+  .cards-4 { grid-template-columns: 1fr 1fr; }
+  .card { background: var(--mist); border-radius: 10px; padding: 12px 14px; font-size: 10pt; }
+  .card strong { display: block; font-family: var(--display); margin-bottom: 4px; color: var(--ink); }
+
+  .numlist { counter-reset: n; list-style: none; padding: 0; margin: 10px 0; }
+  .numlist li { counter-increment: n; position: relative; padding: 6px 0 6px 30px; border-bottom: 1px solid var(--line); font-size: 10.5pt; }
+  .numlist li::before { content: counter(n); position: absolute; left: 0; top: 6px; width: 20px; height: 20px; border-radius: 50%; background: var(--cobalt); color: #fff; font-size: 9pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+  .checklist { list-style: none; padding: 0; margin: 10px 0; columns: 2; column-gap: 24px; }
+  .checklist li { font-size: 10pt; margin-bottom: 8px; padding-left: 20px; position: relative; break-inside: avoid; }
+  .checklist li::before { content: "\2610"; position: absolute; left: 0; color: var(--cobalt); }
+  .checklist.single { columns: 1; }
+
+  .callout { background: var(--mint); border-radius: 10px; padding: 12px 16px; font-size: 10pt; color: var(--mint-ink); margin: 10px 0; }
+  .stat-cite { font-size: 8.5pt; color: var(--ink-soft); }
+  .week { border-left: 3px solid var(--cobalt); padding-left: 14px; margin-bottom: 14px; }
+  .week h4 { font-size: 11.5pt; margin-bottom: 4px; }
+
+  /* Worksheet / fill-in-blank fields, for printable workbooks */
+  .wfield { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; font-size: 10.5pt; }
+  .wfield .label { min-width: 230px; font-weight: 600; }
+  .wfield .line { flex: 1; border-bottom: 1px solid var(--ink-soft); min-height: 1.2em; }
+  .wbox { border: 1.5px dashed var(--line); border-radius: 10px; padding: 14px 16px; min-height: 70px; margin-bottom: 12px; font-size: 10pt; color: var(--ink-soft); }
+  .wbox .wlabel { font-weight: 700; color: var(--ink); display: block; margin-bottom: 6px; font-size: 10pt; }
+
+  /* Completion tracker bar */
+  .tracker { display: flex; gap: 4px; margin: 10px 0 16px; }
+  .tracker span { flex: 1; height: 10px; border-radius: 4px; background: var(--line); }
+
+  /* Scoring badge */
+  .score-badge { display: inline-block; background: var(--cobalt); color: #fff; font-family: var(--display); font-weight: 700; border-radius: 8px; padding: 4px 10px; font-size: 10pt; }
+  .sample-tag { display: inline-block; background: var(--mint); color: var(--mint-ink); font-size: 8.5pt; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 6px; padding: 3px 9px; margin-left: 8px; }
+</style>
+</head><body><div class="page cover">
+  <div class="brand">Web<span>Convert</span>Pro</div>
+  <div>
+    <span class="kicker">Printable checklist</span>
+    <h1>Contractor Website Essentials Checklist</h1>
+    <p class="sub">A concise, actionable checklist for what a home improvement website needs to actually turn visitors into enquiries.</p>
+    <p class="trades">Roofing &middot; Landscaping &middot; Renovations &middot; HVAC &middot; Plumbing &middot; Electrical &middot; Painting &middot; Decks &amp; fencing</p>
+  </div>
+</div>
+
+<div class="page">
+  <span class="eyebrow">Essential</span>
+  <h2>Start here &mdash; the non-negotiables</h2>
+  <p>If any of these are missing, fix them before anything else on this list.</p>
+  <ul class="checklist single">
+    <li>Professional homepage that states what you do, where you work, and how to get a quote &mdash; in one screen, no scrolling required</li>
+    <li>Mobile responsive &mdash; readable without zooming, tappable phone number, usable one-thumb menu</li>
+    <li>Clear business positioning &mdash; a homeowner can tell in five seconds whether you serve their trade and their area</li>
+    <li>Contact information visible: phone, email and service area, not buried in a footer</li>
+    <li>At least one clear call to action per page &mdash; "Get my free quote," not a generic "Submit"</li>
+    <li>A working quote request form, tested on an actual phone</li>
+  </ul>
+
+  <span class="eyebrow" style="margin-top:18px">Recommended</span>
+  <h2>What separates an average site from a good one</h2>
+  <ul class="checklist single">
+    <li>A dedicated page per main service, with inclusions, process and areas served</li>
+    <li>A real project gallery, organized by service, with genuine finished-work photos</li>
+    <li>Service areas named explicitly &mdash; the actual towns and regions you serve</li>
+    <li>Authentic testimonials or reviews, ideally linked to their real source</li>
+    <li>Page loading performance fast enough that a visitor on a cellular connection doesn't give up waiting</li>
+    <li>Business information consistent with your Google Business Profile and other listings</li>
+  </ul>
+
+  <span class="eyebrow" style="margin-top:18px">Advanced</span>
+  <h2>Worth doing once the basics are solid</h2>
+  <ul class="checklist single">
+    <li>Basic on-page search engine optimization &mdash; titles and headings written for what people actually search</li>
+    <li>HTTPS security (the padlock in the browser bar) &mdash; standard on any modern hosting</li>
+    <li>Analytics in place so you know which pages and channels actually produce enquiries</li>
+    <li>Accessibility basics: readable text size, sufficient colour contrast, a keyboard can reach every link</li>
+    <li>A maintenance plan &mdash; someone responsible for keeping photos, services and hours current</li>
+  </ul>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 2</span></div>
+</div>
+
+<div class="page">
+  <span class="eyebrow">Self-assessment</span>
+  <h2>Score your own website</h2>
+  <p>Go through the three lists on the previous page. For each item, mark whether it's in place.</p>
+  <div class="wfield"><span class="label">Essential items in place (out of 6)</span><span class="line"></span></div>
+  <div class="wfield"><span class="label">Recommended items in place (out of 6)</span><span class="line"></span></div>
+  <div class="wfield"><span class="label">Advanced items in place (out of 5)</span><span class="line"></span></div>
+  <div class="callout">If you scored below 6 on Essentials, that's where to focus first &mdash; the Recommended and Advanced items matter far less if the basics aren't solid.</div>
+  <h3 style="margin-top:22px">My top five website improvements</h3>
+  <div class="wbox"><span class="wlabel">1.</span></div>
+  <div class="wbox"><span class="wlabel">2.</span></div>
+  <div class="wbox"><span class="wlabel">3.</span></div>
+  <div class="wbox"><span class="wlabel">4.</span></div>
+  <div class="wbox"><span class="wlabel">5.</span></div>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 3</span></div>
+</div>
+
+<div class="page">
+  <span class="eyebrow">What this actually looks like</span>
+  <h2>An outdated site vs. a modern one</h2>
+  <table>
+    <tr><th>A typical outdated contractor site</th><th>A modern, conversion-ready site</th></tr>
+    <tr><td>Generic "Welcome to our website" homepage</td><td>Headline names your service and your city</td></tr>
+    <tr><td>Phone number buried in the footer, or an image instead of text</td><td>Click-to-call button visible on every screen</td></tr>
+    <tr><td>One long services page trying to rank for everything</td><td>A dedicated page per service and per city</td></tr>
+    <tr><td>Stock photos of unfamiliar buildings</td><td>Real photos of your own finished work</td></tr>
+    <tr><td>Slow to load, not built for a phone</td><td>Fast, mobile-first, tested on a real connection</td></tr>
+  </table>
+  <p style="font-size:9pt;color:var(--ink-soft)">Illustrative comparison based on common patterns we see across contractor websites &mdash; not a specific client.</p>
+
+  <h2 style="margin-top:28px">See your new website before you commit</h2>
+  <p>If your top five improvements add up to a full rebuild rather than a few fixes, you can see a free, working homepage preview built around your own business &mdash; your logo, your services, your service area &mdash; before you pay anything.</p>
+  <div class="callout"><strong style="display:block;font-family:var(--display);margin-bottom:4px">Get your free website preview</strong>webconvertpro.com/preview</div>
+  <p style="font-size:9.5pt;color:var(--ink-soft);margin-top:24px">&copy; WebConvertPro. General educational information, not a guarantee of search ranking, enquiry volume or revenue for any specific business.</p>
+  <div class="footer-row"><span>WebConvertPro.com</span><span>Page 4</span></div>
+</div>
+</body></html>

@@ -2,55 +2,163 @@
   "buildCommand": "npm run build",
   "outputDirectory": "_site",
   "redirects": [
-    { "source": "/website-design", "destination": "/web-design/", "permanent": true },
-    { "source": "/website-in-a-day/", "destination": "/starter/", "permanent": true },
-    { "source": "/free-website-preview", "destination": "/preview/", "permanent": true },
-    { "source": "/free-website-preview/", "destination": "/preview/", "permanent": true },
-    { "source": "/visibility-assessment", "destination": "/free-visibility-assessment/", "permanent": true },
-    { "source": "/website-in-a-day", "destination": "/starter/", "permanent": true },
-    { "source": "/thank-you/website-preview", "destination": "/preview/thanks/", "permanent": false },
-    { "source": "/thank-you/website-audit", "destination": "/free-website-audit/thanks/", "permanent": false },
-    { "source": "/thank-you/local-seo", "destination": "/local-seo-audit/thanks/", "permanent": false },
-    { "source": "/thank-you/directory-scan", "destination": "/directory-scan/thanks/", "permanent": false },
-    { "source": "/thank-you/branding", "destination": "/branding-preview/thanks/", "permanent": false }
+    {
+      "source": "/website-design",
+      "destination": "/web-design/",
+      "permanent": true
+    },
+    {
+      "source": "/website-in-a-day/",
+      "destination": "/starter/",
+      "permanent": true
+    },
+    {
+      "source": "/free-website-preview",
+      "destination": "/preview/",
+      "permanent": true
+    },
+    {
+      "source": "/free-website-preview/",
+      "destination": "/preview/",
+      "permanent": true
+    },
+    {
+      "source": "/visibility-assessment",
+      "destination": "/free-visibility-report/",
+      "permanent": true
+    },
+    {
+      "source": "/free-visibility-assessment",
+      "destination": "/free-visibility-report/",
+      "permanent": true
+    },
+    {
+      "source": "/free-visibility-assessment/",
+      "destination": "/free-visibility-report/",
+      "permanent": true
+    },
+    {
+      "source": "/visibility-report",
+      "destination": "/free-visibility-report/",
+      "permanent": true
+    },
+    {
+      "source": "/website-in-a-day",
+      "destination": "/starter/",
+      "permanent": true
+    },
+    {
+      "source": "/thank-you/website-preview",
+      "destination": "/preview/thanks/",
+      "permanent": false
+    },
+    {
+      "source": "/thank-you/website-audit",
+      "destination": "/free-website-audit/thanks/",
+      "permanent": false
+    },
+    {
+      "source": "/thank-you/local-seo",
+      "destination": "/local-seo-audit/thanks/",
+      "permanent": false
+    },
+    {
+      "source": "/thank-you/directory-scan",
+      "destination": "/directory-scan/thanks/",
+      "permanent": false
+    },
+    {
+      "source": "/thank-you/branding",
+      "destination": "/branding-preview/thanks/",
+      "permanent": false
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
-        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" }
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://www.googletagmanager.com https://connect.facebook.net https://analytics.tiktok.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://connect.facebook.net https://www.facebook.com https://analytics.tiktok.com https://*.tiktok.com; frame-src https://www.googletagmanager.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
       ]
     },
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=604800" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
       ]
     },
     {
       "source": "/assets/css/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
       ]
     },
     {
       "source": "/assets/js/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
       ]
     },
     {
       "source": "/api/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "no-store" }
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
       ]
     }
   ],
   "crons": [
-    { "path": "/api/check-bookings", "schedule": "0 12 * * *" }
-  ]
+    {
+      "path": "/api/check-bookings",
+      "schedule": "0 12 * * *"
+    }
+  ],
+  "functions": {
+    "api/submit-lead.js": {
+      "maxDuration": 60
+    },
+    "api/quick-check.js": {
+      "maxDuration": 30
+    },
+    "api/review.js": {
+      "maxDuration": 30
+    }
+  }
 }

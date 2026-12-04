@@ -18,8 +18,5 @@
     "playwright": "^1.65.1",
     "sharp": "^0.35.5",
     "vercel": "^68.1.0"
-  },
-  "dependencies": {
-    "@vercel/functions": "^3.12.1"
   }
 }

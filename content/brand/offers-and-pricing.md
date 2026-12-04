@@ -53,7 +53,7 @@ Organic content creation is included in Growth Partner's bundle, so it's now fra
 - Upgrade Starter to Growth or Growth Partner within 90 days of launch: pay the difference. `// TODO(Levi): confirm the 90-day upgrade-and-pay-the-difference policy explicitly covers upgrading all the way to Growth Partner, not just to Growth.`
 
 ## The hooks (updated 2026-12-04)
-1. **Free Online Visibility Assessment** is now the primary, site-wide offer: a personalised review of how easily customers can find and trust the business online, with recommendations within two business days. Free, no commitment. It works for every prospect, with or without a website.
+1. **Free Online Visibility Report** is now the primary, site-wide offer: a personalised review of how easily customers can find and trust the business online, with recommendations within two business days. Free, no commitment. It works for every prospect, with or without a website.
 2. **"We build your new website first. You see it before you pay."** is still the hook for anyone who needs a website. It's the secondary offer site-wide and the main one on website-specific pages.
 
 **Services without a fixed public price** (Content & Blog Marketing, Website Optimization, standalone Business Directory Listings) are quoted after the free assessment. Never invent a price for them. Directory listings management and local SEO are included in Growth and Growth Partner. Local SEO support is also available to Starter clients, starting at $299/month.
